@@ -82,9 +82,10 @@ export default function CookiesPage() {
           <p>
             Before advertising is activated, MovieNest will update its disclosures and implement
             the consent controls required by the advertising provider and applicable law. Google
-            requires publishers serving ads to users in the European Economic Area, United Kingdom
-            and Switzerland to use a Google-certified consent management platform integrated with
-            the IAB Transparency and Consent Framework for the relevant consent requirements.
+            requires publishers serving personalised ads to users in the European Economic Area,
+            United Kingdom and Switzerland to use a Google-certified consent management platform
+            integrated with the IAB Transparency and Consent Framework. Other consent and disclosure
+            duties may still apply to non-personalised advertising under local law.
             The current MovieNest preference panel manages the existing Analytics opt-in only; it is
             not a Google-certified advertising CMP.
           </p>
