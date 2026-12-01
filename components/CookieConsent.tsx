@@ -109,7 +109,12 @@ export default function CookieConsent() {
     const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
 
     if (existing) {
-      if (existing.dataset.loaded === 'true') analyticsLoaded.current = true;
+      if (existing.dataset.loaded === 'true') {
+        analyticsLoaded.current = true;
+        window.gtag?.('event', 'page_view', {
+          page_path: window.location.pathname + window.location.search,
+        });
+      }
       return;
     }
 
