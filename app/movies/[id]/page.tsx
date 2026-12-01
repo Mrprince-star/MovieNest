@@ -11,17 +11,18 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const revalidate = 3600;
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const movie = await getDetails('movie', params.id);
+  const { id } = await params;
+  const movie = await getDetails('movie', id);
   if (!movie) return {};
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : '';
   return {
     title: `${movie.title} (${year}) — Review & Info`,
     description: movie.overview?.slice(0, 155),
     alternates: {
-      canonical: `/movies/${params.id}`,
+      canonical: `/movies/${id}`,
     },
     openGraph: {
       title: `${movie.title} (${year})`,
@@ -32,10 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function MovieDetailPage({ params }: Props) {
-  const movie = await getDetails('movie', params.id);
+  const { id } = await params;
+  const movie = await getDetails('movie', id);
   if (!movie) notFound();
 
-  const movieId = Number(params.id);
+  const movieId = Number(id);
   const catalogEntry = findCatalogEntry('movie', movieId);
   const reviewEntry = getReview(movieId);
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : null;
