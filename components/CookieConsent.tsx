@@ -178,8 +178,9 @@ export default function CookieConsent() {
                   Cookie preferences
                 </h2>
                 <p id="cookie-consent-description" className="mt-2 text-sm leading-relaxed text-bone/75">
-                  MovieNest uses essential browser storage to remember your preferences and watchlist.
-                  With your permission, Google Analytics helps us understand how the website is used.
+                  MovieNest stores your privacy choice and titles you deliberately add to your
+                  watchlist on this device. With your permission, Google Analytics helps us understand
+                  how the website is used.
                   You can reject optional analytics and still use the site.
                 </p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-soft">
