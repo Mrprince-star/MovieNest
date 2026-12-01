@@ -5,6 +5,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
 import { SITE } from '@/lib/config';
+import { AUTHOR } from '@/lib/author';
 
 const display = Bebas_Neue({
   subsets: ['latin'],
@@ -55,9 +56,10 @@ const ownerJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Prince Theophilus',
-  url: SITE.url,
+  url: `${SITE.url}${AUTHOR.profilePath}`,
+  image: AUTHOR.imageUrl,
   description: 'Individual owner and operator of MovieNest, based in Nigeria.',
-  sameAs: [SITE.telegramUrl],
+  sameAs: [AUTHOR.externalProfileUrl],
 };
 
 const websiteJsonLd = {
