@@ -34,8 +34,9 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       { title: "STARZ — Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
       { title: "Box Office Mojo — Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
+      { title: "The Numbers — Michael (2026) box-office data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
       { title: "Box Office Mojo — Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
-      { title: "The Numbers — Michael (2026) home-entertainment release", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
+      { title: "The Numbers — Michael (2026) box-office and home-entertainment data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
       { title: "Tom's Guide — Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
     ],
     sections: [
@@ -47,7 +48,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Those are US release details, not a promise that the same services or dates apply in Nigeria. Streaming rights are licensed territory by territory, and a title appearing on a US service page does not establish that it is available in another country. Check the catalogue and storefront shown in your own region before subscribing or paying to rent."
       ] },
       { heading: "How big was its box-office run?", paragraphs: [
-        "Box Office Mojo's current all-release figures put Michael at approximately $1.029 billion worldwide: about $372.3 million in the United States and Canada and $656.4 million internationally. Its reported domestic opening weekend was about $97.2 million. For comparison, Box Office Mojo lists Bohemian Rhapsody at approximately $911.1 million worldwide. Box-office databases can differ slightly as territories and re-releases are reconciled, so these are tracker figures rather than audited studio accounts.",
+        "As checked on December 1, 2026, Box Office Mojo lists Michael at $1,028,703,388 worldwide, including $372,303,388 in the United States and Canada and $656,400,000 internationally; its domestic opening was $97,206,874. The Numbers reports a lower worldwide total of $1,021,426,595, illustrating why a box-office figure should always be tied to its tracker and check date. For a like-for-like comparison within Box Office Mojo, Bohemian Rhapsody is listed at approximately $911.1 million worldwide. These are database estimates and reported grosses, not audited studio accounts.",
         "The distinction matters: the film's achievement is not simply that it earned a billion dollars. It converted a story centred on one globally recognised performer and an exceptionally familiar catalogue of songs into a major theatrical event across many markets. The international share of its reported gross is also substantial, showing that its audience was not confined to North America."
       ] },
       { heading: "A box-office record is not the same as a critical consensus", paragraphs: [
@@ -67,6 +68,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ["box office", "spider-man", "news"],
     featureMovieId: 969681,
     sources: [
+      { title: "Reuters — Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
       { title: "Sony Group — Spider-Man: Brand New Day box-office announcement", url: "https://www.sony.com/en/SonyInfo/blog/2026/08/04/" },
       { title: "Associated Press — final North American opening-weekend report", url: "https://apnews.com/article/40c065a34256c04f9b977eba64ad6d50" },
       { title: "Box Office Mojo — Avengers: Endgame", url: "https://www.boxofficemojo.com/title/tt4154796/" },
@@ -142,7 +144,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Sony Pictures — Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
       { title: "Sony Pictures CEEMA — regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
       { title: "Supergirl — official movie site", url: "https://www.supergirlmovie.com/" },
-      { title: "Warner Bros. Home Entertainment — Supergirl digital release announcement", url: "https://justlovemovies.com/2026/07/23/warner-bros-discovery-home-entertainment-announces-supergirl/" }
+      { title: "Warner Bros. Entertainment — Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" }
     ],
     sections: [
       { paragraphs: [
@@ -151,7 +153,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { heading: "Spider-Man: Brand New Day", paragraphs: [
         "Sony announced October 6, 2026 as the digital home-entertainment date for Spider-Man: Brand New Day. Sony's current US film page lists Apple TV, Prime Video, Fandango and Sony Pictures Core among the digital retailers. Sony's CEEMA page also lists regional services for parts of the Middle East and Africa, including Starzplay and other local providers.",
         "The retailer list is not identical in every country. In Nigeria, open the relevant storefront and confirm the title is available in your account region before paying. The existence of a US listing does not guarantee the same catalogue or price in Nigeria.",
-        "For the film's cast and trailer, see our <a href='/movies/969681' class='text-gold hover:text-gold-light'>Spider-Man: Brand New Day movie page</a>."
+        "For the film's cast and trailer, see our <a href='/movies/969681' class='text-gold hover:text-gold-light'>Spider-Man: Brand New Day movie page</a>. You can also read our <a href='/blog/spider-man-brand-new-day-box-office-record-avengers-endgame' class='text-gold hover:text-gold-light'>report on its domestic opening-weekend record</a>."
       ] },
       { heading: "Supergirl (2026)", paragraphs: [
         "Supergirl, directed by Craig Gillespie and starring Milly Alcock, opened in North American cinemas on June 26, 2026. Warner Bros. announced a North American digital release for July 28, followed by 4K UHD, Blu-ray and DVD on September 8. The official Supergirl movie site now labels the film as available on digital.",
