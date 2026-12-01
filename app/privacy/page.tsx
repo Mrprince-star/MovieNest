@@ -131,10 +131,10 @@ export default function PrivacyPage() {
           <p>
             Before we activate Google AdSense or another advertising service, we will update this
             policy and implement the consent and privacy controls required for the service and the
-            visitor's location. In particular, Google requires publishers serving ads in the EEA,
-            United Kingdom and Switzerland to use a Google-certified consent management platform
-            integrated with the IAB Transparency and Consent Framework for the relevant consent
-            requirements. The current MovieNest preference panel is for the site's existing Analytics
+            visitor's location. In particular, Google requires publishers serving personalised ads
+            to users in the EEA, United Kingdom and Switzerland to use a Google-certified consent
+            management platform integrated with the IAB Transparency and Consent Framework. Other
+            consent and disclosure duties may still apply to non-personalised advertising under local law. The current MovieNest preference panel is for the site's existing Analytics
             opt-in; it is not represented as a Google-certified advertising CMP. See our
             <Link href="/cookies" className="text-gold"> Cookie Policy</Link> for more information.
           </p>
