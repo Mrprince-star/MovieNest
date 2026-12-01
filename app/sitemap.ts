@@ -5,6 +5,16 @@ import { getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE
 
 export const revalidate = 3600;
 
+const BLOG_PAGE_SIZE = 12;
+
+function getAdditionalPageRoutes(path: string, postCount: number, lastModified?: Date): MetadataRoute.Sitemap {
+  const totalPages = Math.ceil(postCount / BLOG_PAGE_SIZE);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => ({
+    url: `${SITE.url}${path}?page=${index + 2}`,
+    ...(lastModified ? { lastModified } : {}),
+  }));
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Omit lastModified where the site has no reliable content-change date.
   const staticRoutes = ['', '/movies', '/tv', '/genres', '/blog', '/about', '/contact', '/privacy', '/terms', '/dmca'].map(
@@ -53,32 +63,53 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestUpdate = (matchingPosts: typeof posts) =>
     new Date(Math.max(...matchingPosts.map((post) => new Date(post.updatedDate ?? post.publishedDate).getTime())));
 
-  const categoryRoutes = getCategories().filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS).map((item) => {
-    const matchingPosts = posts.filter((post) => post.category === item.name);
-    return {
-      url: `${SITE.url}/blog/category/${item.slug}`,
-      lastModified: latestUpdate(matchingPosts),
-    };
-  });
+  const categoryRoutes = getCategories()
+    .filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS)
+    .flatMap((item) => {
+      const matchingPosts = posts.filter((post) => post.category === item.name);
+      const lastModified = latestUpdate(matchingPosts);
+      const path = `/blog/category/${item.slug}`;
+      return [
+        { url: `${SITE.url}${path}`, lastModified },
+        ...getAdditionalPageRoutes(path, matchingPosts.length, lastModified),
+      ];
+    });
 
-  const tagRoutes = getTags().filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS).map((item) => {
-    const matchingPosts = posts.filter((post) => post.tags.includes(item.name));
-    return {
-      url: `${SITE.url}/blog/tag/${item.slug}`,
-      lastModified: latestUpdate(matchingPosts),
-    };
-  });
+  const tagRoutes = getTags()
+    .filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS)
+    .flatMap((item) => {
+      const matchingPosts = posts.filter((post) => post.tags.includes(item.name));
+      const lastModified = latestUpdate(matchingPosts);
+      const path = `/blog/tag/${item.slug}`;
+      return [
+        { url: `${SITE.url}${path}`, lastModified },
+        ...getAdditionalPageRoutes(path, matchingPosts.length, lastModified),
+      ];
+    });
 
-  const archiveRoutes = getArchives().map((item) => {
+  const archiveRoutes = getArchives().flatMap((item) => {
     const matchingPosts = posts.filter((post) => {
       const date = new Date(post.publishedDate);
       return date.getUTCFullYear() === Number(item.year) && date.getUTCMonth() + 1 === Number(item.month);
     });
-    return {
-      url: `${SITE.url}/blog/archive/${item.year}/${item.month}`,
-      lastModified: latestUpdate(matchingPosts),
-    };
+    const lastModified = latestUpdate(matchingPosts);
+    const path = `/blog/archive/${item.year}/${item.month}`;
+    return [
+      { url: `${SITE.url}${path}`, lastModified },
+      ...getAdditionalPageRoutes(path, matchingPosts.length, lastModified),
+    ];
   });
 
-  return [...staticRoutes, ...genreRoutes, ...titleRoutes, ...blogRoutes, ...categoryRoutes, ...tagRoutes, ...archiveRoutes];
+  const blogPaginationRoutes = getAdditionalPageRoutes('/blog', posts.length);
+
+  return [
+    ...staticRoutes,
+    ...genreRoutes,
+    ...titleRoutes,
+    ...blogRoutes,
+    ...blogPaginationRoutes,
+    ...categoryRoutes,
+    ...tagRoutes,
+    ...archiveRoutes,
+  ];
 }
