@@ -25,6 +25,9 @@ export type BlogPost = {
   featureMovieId?: number;
 };
 
+// Keep thin category/tag archives out of search results until they offer enough choice.
+export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
+
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "michael-jackson-biopic-starz-streaming-date-billion-dollar-record",
