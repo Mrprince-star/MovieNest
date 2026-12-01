@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!movie) return {};
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : '';
   return {
-    title: `${movie.title} (${year}) — Review & Info`,
+    title: `${movie.title} (${year}): Review & Info`,
     description: movie.overview?.slice(0, 155),
     alternates: {
       canonical: `/movies/${id}`,
@@ -128,7 +128,7 @@ export default async function MovieDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
                 >
-                  Download — {catalogEntry.source}
+                  Download: {catalogEntry.source}
                 </a>
               ) : (
                 <a

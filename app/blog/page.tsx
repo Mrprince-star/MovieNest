@@ -12,7 +12,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const { page: pageParam } = await searchParams;
   const currentPage = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
   return {
-    title: currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog',
+    title: currentPage > 1 ? `Blog: Page ${currentPage}` : 'Blog',
     description: 'Guides, lists, and deep dives on movies and TV from MovieNest.',
     alternates: { canonical: currentPage > 1 ? `/blog?page=${currentPage}` : '/blog' },
   };

@@ -44,17 +44,17 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/936075-michael',
     },
     sources: [
-      { title: "STARZ — Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
-      { title: "Box Office Mojo — Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
-      { title: "Box Office Mojo — Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
-      { title: "The Numbers — Michael (2026) box-office and home-entertainment data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
-      { title: "Tom's Guide — Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
+      { title: "STARZ: Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
+      { title: "Box Office Mojo: Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
+      { title: "Box Office Mojo: Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
+      { title: "The Numbers: Michael (2026) box-office and home-entertainment data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
+      { title: "Tom's Guide: Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
     ],
   },
   {
     slug: "spider-man-brand-new-day-box-office-record-avengers-endgame",
     title: "Spider-Man: Brand New Day Beat Avengers: Endgame's Domestic Opening Record",
-    description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record does—and does not—mean.",
+    description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record means, and what it does not mean.",
     publishedDate: "2026-08-04",
     updatedDate: "2026-12-01",
     category: "Film & Box Office",
@@ -66,11 +66,11 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/969681-spider-man-brand-new-day',
     },
     sources: [
-      { title: "Reuters — Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
-      { title: "Sony Group — Spider-Man: Brand New Day box-office announcement", url: "https://www.sony.com/en/SonyInfo/blog/2026/08/04/" },
-      { title: "Associated Press — final North American opening-weekend report", url: "https://apnews.com/article/40c065a34256c04f9b977eba64ad6d50" },
-      { title: "Box Office Mojo — Avengers: Endgame", url: "https://www.boxofficemojo.com/title/tt4154796/" },
-      { title: "Sony Pictures — Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" }
+      { title: "Reuters: Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
+      { title: "Sony Group: Spider-Man: Brand New Day box-office announcement", url: "https://www.sony.com/en/SonyInfo/blog/2026/08/04/" },
+      { title: "Associated Press: final North American opening-weekend report", url: "https://apnews.com/article/40c065a34256c04f9b977eba64ad6d50" },
+      { title: "Box Office Mojo: Avengers: Endgame", url: "https://www.boxofficemojo.com/title/tt4154796/" },
+      { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" }
     ],
   },
   {
@@ -88,12 +88,12 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/1368337-the-odyssey',
     },
     sources: [
-      { title: "Universal Pictures Home Entertainment — The Odyssey release announcement", url: "https://www.universalpicturesathome.com/press-release/the-odyssey-press-release" },
-      { title: "Amazon — The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
-      { title: "Peacock — Obsession", url: "https://www.peacocktv.com/stream-movies/obsession" },
-      { title: "What's on Netflix — Obsession US streaming date", url: "https://www.whats-on-netflix.com/news/obsession-netflix-release-date/" },
-      { title: "Paramount Press Express — Avatar Aang release announcement", url: "https://www.paramountpressexpress.com/paramount-plus/shows/avatar-aang-the-last-airbender/releases/?view=113032-yip-yip-avatar-aang-the-last-airbender-premieres-july-25-globally-on-paramount" },
-      { title: "Prime Video — The Devil's Mouth", url: "https://www.primevideo.com/detail/0STZE8PTP4X3KY6LTBU93B8OE1" }
+      { title: "Universal Pictures Home Entertainment: The Odyssey release announcement", url: "https://www.universalpicturesathome.com/press-release/the-odyssey-press-release" },
+      { title: "Amazon: The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
+      { title: "Peacock: Obsession", url: "https://www.peacocktv.com/stream-movies/obsession" },
+      { title: "What's on Netflix: Obsession US streaming date", url: "https://www.whats-on-netflix.com/news/obsession-netflix-release-date/" },
+      { title: "Paramount Press Express: Avatar Aang release announcement", url: "https://www.paramountpressexpress.com/paramount-plus/shows/avatar-aang-the-last-airbender/releases/?view=113032-yip-yip-avatar-aang-the-last-airbender-premieres-july-25-globally-on-paramount" },
+      { title: "Prime Video: The Devil's Mouth", url: "https://www.primevideo.com/detail/0STZE8PTP4X3KY6LTBU93B8OE1" }
     ],
   },
   {
@@ -111,10 +111,10 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/1081003-supergirl',
     },
     sources: [
-      { title: "Sony Pictures — Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
-      { title: "Sony Pictures CEEMA — regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
-      { title: "Supergirl — official movie site", url: "https://www.supergirlmovie.com/" },
-      { title: "Warner Bros. Entertainment — Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" }
+      { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
+      { title: "Sony Pictures CEEMA: regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
+      { title: "Supergirl: official movie site", url: "https://www.supergirlmovie.com/" },
+      { title: "Warner Bros. Entertainment: Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" }
     ],
   },
   {
@@ -134,13 +134,13 @@ export const BLOG_POSTS: BlogPost[] = [
       licenseUrl: 'https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).jpg#Licensing',
     },
     sources: [
-      { title: "Library of Congress — Copyright Horror Stories (Night of the Living Dead)", url: "https://blogs.loc.gov/copyright/2020/10/copyright-horror-stories/" },
-      { title: "Library of Congress — Night of the Living Dead copyright record", url: "https://www.loc.gov/item/91783945/" },
-      { title: "Maryland State Library Resource Center — Public-domain movies and copyright basics", url: "https://www.slrc.info/research/guides/movie-public-performance-rights/public-domain-movies" },
-      { title: "Library of Congress — The Phantom of the Opera (1925) record", url: "https://www.loc.gov/item/91732008/" },
-      { title: "AFI Catalog — The Phantom of the Opera", url: "https://catalog.afi.com/Film/11345-THE-PHANTOM-OF-THE-OPERA?cxt=ymal" },
-      { title: "US Copyright Office — How to Investigate the Copyright Status of a Work", url: "https://www.copyright.gov/circs/circ22.pdf" },
-      { title: "Library of Congress — public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" }
+      { title: "Library of Congress: Copyright Horror Stories (Night of the Living Dead)", url: "https://blogs.loc.gov/copyright/2020/10/copyright-horror-stories/" },
+      { title: "Library of Congress: Night of the Living Dead copyright record", url: "https://www.loc.gov/item/91783945/" },
+      { title: "Maryland State Library Resource Center: Public-domain movies and copyright basics", url: "https://www.slrc.info/research/guides/movie-public-performance-rights/public-domain-movies" },
+      { title: "Library of Congress: The Phantom of the Opera (1925) record", url: "https://www.loc.gov/item/91732008/" },
+      { title: "AFI Catalog: The Phantom of the Opera", url: "https://catalog.afi.com/Film/11345-THE-PHANTOM-OF-THE-OPERA?cxt=ymal" },
+      { title: "US Copyright Office: How to Investigate the Copyright Status of a Work", url: "https://www.copyright.gov/circs/circ22.pdf" },
+      { title: "Library of Congress: public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" }
     ],
   },
 ];
