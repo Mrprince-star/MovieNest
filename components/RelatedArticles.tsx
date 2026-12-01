@@ -1,24 +1,18 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
-import { getDetails, IMG } from '@/lib/tmdb';
 
 type Props = {
   posts: BlogPost[];
   title?: string;
 };
 
-export default async function RelatedArticles({ posts, title = 'Related Articles' }: Props) {
+export default function RelatedArticles({ posts, title = 'Related Articles' }: Props) {
   if (posts.length === 0) return null;
 
-  const cards = await Promise.all(posts.slice(0, 6).map(async (post) => {
-    let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
-    if (!post.coverImage && post.featureMovieId) {
-      const movie = await getDetails('movie', String(post.featureMovieId));
-      if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w342');
-      else if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
-    }
-    return { ...post, image };
+  const cards = posts.slice(0, 6).map((post) => ({
+    ...post,
+    image: post.coverImage?.src ?? '/placeholder-backdrop.svg',
   }));
 
   return (
