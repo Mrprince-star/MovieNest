@@ -26,6 +26,8 @@ export type BlogPost = {
 };
 
 // Keep thin category/tag archives out of search results until they offer enough choice.
+export const BLOG_PAGE_SIZE = 12;
+
 export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
