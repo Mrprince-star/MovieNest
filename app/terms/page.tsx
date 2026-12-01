@@ -167,7 +167,7 @@ export default function TermsPage() {
         <section>
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">11. Privacy</h2>
           <p>
-            Your use of the Website is also subject to our <Link href="/privacy" className="text-gold">Privacy Policy</Link>
+            Your use of the Website is also subject to our <Link href="/privacy" className="text-gold">Privacy Policy</Link>{' '}
             and <Link href="/cookies" className="text-gold">Cookie Policy</Link>, which explain how
             information and storage technologies are handled.
           </p>
