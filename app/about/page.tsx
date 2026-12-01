@@ -113,8 +113,8 @@ export default function AboutPage() {
           <h2 className="font-display text-2xl tracking-wide text-gold">Contact and Policies</h2>
           <p>
             MovieNest is owned by Prince Theophilus. For editorial feedback, corrections, privacy
-            requests, advertising enquiries or copyright concerns, please use our <Link href="/contact" className="text-gold">Contact page</Link>.
-            You can also review our <Link href="/privacy" className="text-gold">Privacy Policy</Link>,
+            requests, advertising enquiries or copyright concerns, please use our <Link href="/contact" className="text-gold">Contact page</Link>.{' '}
+            You can also review our <Link href="/privacy" className="text-gold">Privacy Policy</Link>,{' '}
             <Link href="/cookies" className="text-gold"> Cookie Policy</Link> and <Link href="/terms" className="text-gold">Terms of Service</Link>.
           </p>
         </section>

@@ -66,7 +66,7 @@ export default function CookiesPage() {
             When enabled, Google Analytics may use cookies or similar technologies and process
             information such as device and browser details, approximate location, pages viewed and
             interactions. For details, read
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold"> Google's Privacy Policy</a>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold">Google's Privacy Policy</a>{' '}
             and <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-gold">Google Analytics opt-out information</a>.
           </p>
         </section>
@@ -91,7 +91,7 @@ export default function CookiesPage() {
           </p>
           <p>
             You can read Google's publisher requirements at
-            <a href="https://support.google.com/adsense/answer/13554116" target="_blank" rel="noopener noreferrer" className="text-gold"> Google AdSense consent management requirements</a>.
+            <a href="https://support.google.com/adsense/answer/13554116" target="_blank" rel="noopener noreferrer" className="text-gold">Google AdSense consent management requirements</a>.
           </p>
         </section>
 
@@ -107,7 +107,7 @@ export default function CookiesPage() {
           </p>
           <p>
             Relevant information is available in Google's
-            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold"> Privacy Policy</a>
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold">Privacy Policy</a>{' '}
             and the <a href="https://www.themoviedb.org/privacy-policy" target="_blank" rel="noopener noreferrer" className="text-gold">TMDB Privacy Policy</a>.
           </p>
         </section>
@@ -135,7 +135,7 @@ export default function CookiesPage() {
             We may update this policy when site technologies, analytics settings, advertising
             arrangements or legal requirements change. The effective date above identifies the
             current version. Questions can be sent to
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}
             or through our <Link href="/contact" className="text-gold">Contact page</Link>.
           </p>
         </section>
