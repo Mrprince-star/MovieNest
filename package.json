@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "check:no-em-dash": "node scripts/check-no-em-dash.mjs"
+    "check:no-em-dash": "node scripts/check-no-em-dash.mjs",
+    "check:blog": "node scripts/check-blog-integrity.mjs"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.0",
