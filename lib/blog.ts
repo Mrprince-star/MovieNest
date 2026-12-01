@@ -164,8 +164,8 @@ export const BLOG_POSTS: BlogPost[] = [
   }
   {
     slug: "best-public-domain-horror-movies-free-legal",
-    title: "5 Classic Horror Films in the US Public Domain — and the Rights Caveats to Know",
-    description: "A cautious guide to five classic horror films whose original versions are in the US public domain, why that status is country-specific, and why a modern copy may still contain protected material.",
+    title: "3 Horror Classics with Documented Public-Domain Histories in the US",
+    description: "A careful guide to three classic horror films with documented US public-domain histories, and why the exact version and country still matter.",
     publishedDate: "2026-08-03",
     updatedDate: "2026-12-01",
     tags: ["public domain", "horror", "classic movies"],
@@ -173,35 +173,32 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       { title: "Library of Congress — Copyright Horror Stories (Night of the Living Dead)", url: "https://blogs.loc.gov/copyright/2020/10/copyright-horror-stories/" },
       { title: "Library of Congress — Night of the Living Dead copyright record", url: "https://www.loc.gov/item/91783945/" },
-      { title: "Library of Congress — public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" },
-      { title: "US Copyright Office — How Long Does Copyright Protection Last?", url: "https://www.copyright.gov/help/faq/faq-duration.html" },
+      { title: "Maryland State Library Resource Center — Public-domain movies and copyright basics", url: "https://www.slrc.info/research/guides/movie-public-performance-rights/public-domain-movies" },
+      { title: "Library of Congress — The Phantom of the Opera (1925) record", url: "https://www.loc.gov/item/91732008/" },
+      { title: "AFI Catalog — The Phantom of the Opera", url: "https://catalog.afi.com/Film/11345-THE-PHANTOM-OF-THE-OPERA?cxt=ymal" },
       { title: "US Copyright Office — How to Investigate the Copyright Status of a Work", url: "https://www.copyright.gov/circs/circ22.pdf" },
-      { title: "Cornell University Library — Copyright Term and the Public Domain", url: "https://guides.library.cornell.edu/copyright/publicdomain" }
+      { title: "Library of Congress — public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" }
     ],
     sections: [
       { paragraphs: [
-        "Old horror films are often described online as free to download, but that phrase can hide several different legal questions. This guide is deliberately narrower: it discusses the original films from a United States copyright perspective. It is not a legal clearance for MovieNest to host or distribute a particular file, and US public-domain status does not automatically settle the law in Nigeria or any other country.",
-        "A film can also contain several rights layers. The original picture, a newly recorded soundtrack, translated intertitles, colourisation, commentary and a modern restoration may not all have the same status. An archive's public-domain label is useful evidence to investigate, but it is not a court ruling or a substitute for checking the exact copy."
+        "Old horror films are often described online as free to download, but that phrase can hide several different legal questions. This guide focuses on three films with documented public-domain histories under United States copyright law. It is not legal clearance for MovieNest to host or distribute a particular file, and a US conclusion does not automatically settle the law in Nigeria or any other country.",
+        "A film can also contain several rights layers. The original picture, a newly recorded soundtrack, translated intertitles, colourisation, commentary and a modern restoration may not all have the same status. An archive's public-domain label is a useful lead to investigate, not a court ruling or a substitute for checking the exact copy."
       ] },
       { heading: "1. Night of the Living Dead (1968)", paragraphs: [
         "The Library of Congress explains that a production error left the film's new title card without the copyright notice required under the US law in force at the time. The Copyright Office's record for the original black-and-white film notes that its registration was cancelled because it had been published before 1978 without a notice. This is a documented reason for the original version's US public-domain status.",
         "Do not assume every version is free to reuse. The Library of Congress record separately identifies later colourised versions with their own copyright registrations. If you are assessing a copy, make sure it is the original black-and-white film and not a later altered edition. See our <a href='/movies/963' class='text-gold hover:text-gold-light'>Night of the Living Dead page</a> for the film overview."
       ] },
-      { heading: "2. Nosferatu (1922)", paragraphs: [
-        "F. W. Murnau's silent vampire film was first released in 1922. In the United States, films published before 1931 have entered the public domain as their copyright terms expired by January 1, 2026. That US status does not mean every restoration, replacement score, subtitle track or digital master is free of separate rights."
+      { heading: "2. Carnival of Souls (1962)", paragraphs: [
+        "The Maryland State Library Resource Center identifies Carnival of Souls as a US public-domain film and explains that it was released without a valid copyright notice. That is a different route from the expiry of an old copyright term: under the law then in force, a missing or defective notice could cause a published film to lose protection. The film is best known for its eerie atmosphere, sparse dialogue and ghostly imagery.",
+        "This conclusion concerns the original film's US status. A later release may contain a new score, restoration work, subtitles or other additions that have separate rights. Check the edition rather than relying on the title alone."
       ] },
-      { heading: "3. The Cabinet of Dr. Caligari (1920)", paragraphs: [
-        "Robert Wiene's expressionist horror film is another early silent feature whose original 1920 publication falls before the US 1931 public-domain cutoff. Its painted sets and distorted architecture remain a major part of its influence on horror cinema. When choosing a copy, distinguish the underlying silent film from newly added music, restoration work or other additions."
-      ] },
-      { heading: "4. Häxan (1922)", paragraphs: [
-        "Benjamin Christensen's hybrid of silent horror, historical reconstruction and documentary-style storytelling was released in 1922. Its original film is within the same pre-1931 US public-domain category. Different releases may contain different intertitles, edits, scores or restoration work, so the rights status of one edition should not be assumed to cover every edition."
-      ] },
-      { heading: "5. The Phantom of the Opera (1925)", paragraphs: [
-        "The 1925 silent adaptation starring Lon Chaney is another pre-1931 classic whose original film has entered the US public domain. Later restorations and presentations can add material that has its own rights, including a newly composed or recorded score. Check which version a distributor or archive is actually offering."
+      { heading: "3. The Phantom of the Opera (1925)", paragraphs: [
+        "The Library of Congress records the 1925 Lon Chaney film as a United States production distributed by Universal Pictures. Its original 1925 film copyright term has now expired under the US term rules for older published works. The AFI Catalog records the original 1925 release and distinguishes it from the later 1929 re-edited version.",
+        "The version matters here too. The Library of Congress record identifies a 1984 revised edition with a newly added musical score and its own registration. A public-domain conclusion about the original silent film should not be treated as permission to copy every later presentation or soundtrack."
       ] },
       { heading: "Why the country and the exact copy matter", paragraphs: [
-        "The US Copyright Office explains that copyright duration depends on publication history, authorship and other facts. The Library of Congress also warns that it does not maintain a definitive list of public-domain films and recommends checking the Copyright Office records when a particular title's status matters. For some older US films, missing notice or a failure to renew under historic rules can be relevant; neither explanation should be applied automatically to every film.",
-        "MovieNest is operated from Nigeria, so a US-only conclusion is not enough to establish that a file can safely be hosted or distributed from our site. Before adding a downloadable copy, the exact film version, soundtrack, restoration, source licence and applicable Nigerian rights position need to be checked. We therefore do not promise that every copy labelled public domain online is safe to download, redistribute or monetise.",
+        "The US Copyright Office explains that copyright status depends on publication history, authorship, notice and other facts. The Library of Congress says it does not maintain a definitive list of public-domain films and recommends checking Copyright Office records when a particular title's status matters. Historic rules about missing notices and renewal deadlines apply only in the circumstances specified by the law; they should not be applied automatically to every old film.",
+        "MovieNest is operated from Nigeria, so a US-only conclusion is not enough to establish that a file can safely be hosted or distributed from our site. Before adding a downloadable copy, the exact film version, soundtrack, restoration, source licence and applicable Nigerian rights position need to be checked. We do not promise that every copy labelled public domain online is safe to download, redistribute or monetise.",
         "For more recent horror releases, browse our <a href='/genres/27' class='text-gold hover:text-gold-light'>horror genre page</a>."
       ] }
     ]
