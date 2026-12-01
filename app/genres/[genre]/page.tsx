@@ -4,26 +4,28 @@ import { getByGenre, GENRES, toTVGenreId } from '@/lib/tmdb';
 
 export const revalidate = 3600;
 
-type Props = { params: { genre: string } };
+type Props = { params: Promise<{ genre: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const name = GENRES[Number(params.genre)] ?? 'Genre';
+  const { genre } = await params;
+  const name = GENRES[Number(genre)] ?? 'Genre';
   return {
     title: `${name} Movies & TV Series`,
     description: `Browse ${name.toLowerCase()} movies and TV series reviews, trailers, and downloads on MovieNest.`,
     alternates: {
-      canonical: `/genres/${params.genre}`,
+      canonical: `/genres/${genre}`,
     },
   };
 }
 
 export default async function GenrePage({ params }: Props) {
-  const genreId = Number(params.genre);
+  const { genre } = await params;
+  const genreId = Number(genre);
   const name = GENRES[genreId] ?? 'Genre';
   const tvGenreId = toTVGenreId(genreId);
 
   const [movies, shows] = await Promise.all([
-    getByGenre('movie', params.genre),
+    getByGenre('movie', genre),
     tvGenreId ? getByGenre('tv', String(tvGenreId)) : Promise.resolve([]),
   ]);
 
