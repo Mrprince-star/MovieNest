@@ -2,12 +2,25 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
+import MichaelArticle from '@/content/michael-jackson-biopic-starz-streaming-date-billion-dollar-record.mdx';
+import SpiderManArticle from '@/content/spider-man-brand-new-day-box-office-record-avengers-endgame.mdx';
+import OdysseyArticle from '@/content/where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026.mdx';
+import HomeViewingArticle from '@/content/where-to-watch-spider-man-brand-new-day-supergirl-2026.mdx';
+import PublicDomainArticle from '@/content/best-public-domain-horror-movies-free-legal.mdx';
+import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { getDetails, IMG } from '@/lib/tmdb';
 import { SITE } from '@/lib/config';
 import { AUTHOR } from '@/lib/author';
 import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
+
+const articleContent = {
+  'michael-jackson-biopic-starz-streaming-date-billion-dollar-record': MichaelArticle,
+  'spider-man-brand-new-day-box-office-record-avengers-endgame': SpiderManArticle,
+  'where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026': OdysseyArticle,
+  'where-to-watch-spider-man-brand-new-day-supergirl-2026': HomeViewingArticle,
+  'best-public-domain-horror-movies-free-legal': PublicDomainArticle,
+};
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -31,9 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.description,
-    alternates: {
-      canonical: `/blog/${slug}`,
-    },
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
       title: post.title,
       description: post.description,
@@ -51,11 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     robots: {
       index: true,
       follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-      },
+      googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
     },
   };
 }
@@ -64,7 +71,11 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
-  const relatedPosts = getRelatedPosts(post.slug, 6);
+
+  const ArticleContent = articleContent[slug as keyof typeof articleContent];
+  if (!ArticleContent) notFound();
+
+  const relatedPosts = getRelatedPostsForArticle(post.slug);
 
   let heroImage: string | null = post.coverImage?.src ?? null;
   if (!heroImage && post.featureMovieId) {
@@ -93,10 +104,7 @@ export default async function BlogPostPage({ params }: Props) {
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
-      logo: {
-        '@type': 'ImageObject',
-        url: `${SITE.url}/logo.png`,
-      },
+      logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` },
     },
   };
 
@@ -110,7 +118,7 @@ export default async function BlogPostPage({ params }: Props) {
       {heroImage && (
         <figure>
           <div className="relative h-56 w-full overflow-hidden bg-panel sm:h-80 lg:h-96">
-            <Image src={heroImage} alt={post.coverImage?.alt ?? ""} fill priority sizes="100vw" className="object-cover" />
+            <Image src={heroImage} alt={post.coverImage?.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
           </div>
           {post.coverImage && (post.coverImage.caption || post.coverImage.creator || post.coverImage.licenseName) && (
@@ -147,17 +155,11 @@ export default async function BlogPostPage({ params }: Props) {
             </p>
             <p className="text-xs font-mono text-slate-soft">
               Published <time dateTime={post.publishedDate}>{new Date(post.publishedDate).toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-                timeZone: 'UTC',
+                year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
               })}</time>
               {post.updatedDate && (
                 <> · Updated <time dateTime={post.updatedDate}>{new Date(post.updatedDate).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  timeZone: 'UTC',
+                  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
                 })}</time></>
               )}
             </p>
@@ -165,47 +167,12 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
 
         <header className="mb-8">
-          <h1 className="mb-4 font-display text-3xl leading-[1.08] tracking-wide sm:text-5xl">
-            {post.title}
-          </h1>
-          <p className="text-base leading-relaxed text-bone/70 sm:text-lg">
-            {post.description}
-          </p>
+          <h1 className="mb-4 font-display text-3xl leading-[1.08] tracking-wide sm:text-5xl">{post.title}</h1>
+          <p className="text-base leading-relaxed text-bone/70 sm:text-lg">{post.description}</p>
         </header>
 
         <div className="space-y-7 text-[15px] leading-7 text-bone/80 sm:space-y-8 sm:text-base sm:leading-8">
-          {post.sections.map((section, i) => (
-            <section key={i}>
-              {section.heading && (
-                <h2 className="mb-3 font-display text-xl leading-tight tracking-wide text-gold sm:text-2xl">
-                  {section.heading}
-                </h2>
-              )}
-              {section.paragraphs.map((p, j) => (
-                <p key={j} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: p }} />
-              ))}
-              {section.images?.map((image) => (
-                <figure key={image.src} className="my-7 overflow-hidden rounded-xl border border-gold/10 bg-panel">
-                  <div className="relative aspect-[16/9] w-full">
-                    <Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
-                  </div>
-                  {(image.caption || image.creator || image.sourceUrl || image.licenseName) && (
-                    <figcaption className="space-y-1 px-3 py-2 text-xs leading-relaxed text-bone/60 sm:px-4">
-                      {image.caption && <p>{image.caption}</p>}
-                      <p>
-                        {image.creator && <span>Image: {image.creator}. </span>}
-                        {image.sourceUrl && <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Source</a>}
-                        {image.licenseName && <span> · </span>}
-                        {image.licenseName && (image.licenseUrl
-                          ? <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">{image.licenseName}</a>
-                          : <span>{image.licenseName}</span>)}
-                      </p>
-                    </figcaption>
-                  )}
-                </figure>
-              ))}
-            </section>
-          ))}
+          <ArticleContent />
         </div>
 
         {post.sources && post.sources.length > 0 && (
@@ -216,12 +183,7 @@ export default async function BlogPostPage({ params }: Props) {
             <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-bone/70 marker:text-gold">
               {post.sources.map((source) => (
                 <li key={source.url}>
-                  <a
-                    href={source.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold"
-                  >
+                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold">
                     {source.title}
                   </a>
                 </li>
@@ -232,9 +194,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         <div className="mb-8 mt-10 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
-            <span key={tag} className="rounded-full border border-gold/10 bg-panel px-3 py-1 text-xs text-bone/60">
-              {tag}
-            </span>
+            <span key={tag} className="rounded-full border border-gold/10 bg-panel px-3 py-1 text-xs text-bone/60">{tag}</span>
           ))}
         </div>
 
@@ -242,10 +202,27 @@ export default async function BlogPostPage({ params }: Props) {
           <ShareButtons url={`${SITE.url}/blog/${post.slug}`} title={post.title} />
         </div>
 
-        {relatedPosts.length > 0 && (
-          <RelatedArticles posts={relatedPosts} title="Related Articles" />
-        )}
+        {relatedPosts.length > 0 && <RelatedArticles posts={relatedPosts} title="Related Articles" />}
       </article>
     </div>
   );
+}
+
+function getRelatedPostsForArticle(slug: string) {
+  return getAllPosts()
+    .filter((post) => post.slug !== slug)
+    .map((post) => ({
+      post,
+      relevance: post.tags.reduce(
+        (score, tag) => score + (getPostBySlug(slug)?.tags.includes(tag) ? 1 : 0),
+        0
+      ),
+    }))
+    .filter(({ relevance }) => relevance > 0)
+    .sort((a, b) =>
+      b.relevance - a.relevance ||
+      new Date(b.post.publishedDate).getTime() - new Date(a.post.publishedDate).getTime()
+    )
+    .slice(0, 6)
+    .map(({ post }) => post);
 }
