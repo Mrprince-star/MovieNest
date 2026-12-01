@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { getDetails, IMG } from '@/lib/tmdb';
 import { SITE } from '@/lib/config';
+import { AUTHOR } from '@/lib/author';
 import ShareButtons from '@/components/ShareButtons';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -78,8 +79,12 @@ export default async function BlogPostPage({ params }: Props) {
     image: heroImage ? [heroImage] : undefined,
     datePublished: post.publishedDate,
     author: {
-      '@type': 'Organization',
-      name: SITE.name,
+      '@type': 'Person',
+      '@id': `${SITE.url}${AUTHOR.profilePath}`,
+      name: AUTHOR.name,
+      url: `${SITE.url}${AUTHOR.profilePath}`,
+      image: AUTHOR.imageUrl,
+      sameAs: [AUTHOR.externalProfileUrl],
     },
     publisher: {
       '@type': 'Organization',
@@ -110,13 +115,29 @@ export default async function BlogPostPage({ params }: Props) {
           ← Back to Blog
         </Link>
 
-        <p className="text-xs font-mono text-slate-soft mb-3">
-          {new Date(post.publishedDate).toLocaleDateString('en-US', {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-          })}
-        </p>
+        <div className="flex items-center gap-3 mb-5">
+          <Image
+            src={AUTHOR.imageUrl}
+            alt=""
+            width={40}
+            height={40}
+            unoptimized
+            className="w-10 h-10 rounded-full object-cover border border-gold/30"
+          />
+          <div>
+            <p className="text-sm text-bone">
+              By <Link href={AUTHOR.profilePath} className="text-gold hover:text-gold-light underline underline-offset-4">{AUTHOR.name}</Link>
+            </p>
+            <p className="text-xs font-mono text-slate-soft">
+              Published {new Date(post.publishedDate).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                timeZone: 'UTC',
+              })}
+            </p>
+          </div>
+        </div>
         <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-8">{post.title}</h1>
 
         <div className="space-y-8 text-bone/80 leading-relaxed">
