@@ -4,16 +4,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
-import { getDetails, IMG } from '@/lib/tmdb';
-
-export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Guides, lists, and deep dives on movies and TV from MovieNest.',
-  alternates: { canonical: '/blog' },
-};
 
 const PAGE_SIZE = 12;
 type Props = { searchParams: Promise<{ page?: string }> };
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const { page: pageParam } = await searchParams;
+  const currentPage = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
+  return {
+    title: currentPage > 1 ? `Blog — Page ${currentPage}` : 'Blog',
+    description: 'Guides, lists, and deep dives on movies and TV from MovieNest.',
+    alternates: { canonical: currentPage > 1 ? `/blog?page=${currentPage}` : '/blog' },
+  };
+}
 
 export default async function BlogIndexPage({ searchParams }: Props) {
   const { page: pageParam } = await searchParams;
@@ -25,15 +28,9 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const pagePosts = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const featured = currentPage === 1 ? pagePosts[0] : undefined;
   const listPosts = featured ? pagePosts.slice(1) : pagePosts;
-  const images = await Promise.all(pagePosts.map(async (post) => {
-    let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
-    if (!post.coverImage && post.featureMovieId) {
-      const movie = await getDetails('movie', String(post.featureMovieId));
-      if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
-      else if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w500');
-    }
-    return image;
-  }));
+  // Blog archives use editorial cover art when supplied, otherwise a local placeholder.
+  // They do not need per-article TMDB detail requests to render.
+  const images = pagePosts.map((post) => post.coverImage?.src ?? '/placeholder-backdrop.svg');
   const featuredImage = featured ? images[0] : undefined;
   const listImages = featured ? images.slice(1) : images;
 
