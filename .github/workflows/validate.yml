@@ -27,6 +27,9 @@ jobs:
       - name: Enforce no em dashes in site content
         run: npm run check:no-em-dash
 
+      - name: Validate blog content and pagination
+        run: npm run check:blog
+
       - name: Build Next.js application
         run: npm run build
         env:
