@@ -26,7 +26,7 @@ export default async function HomePage() {
       {!isConfigured() && (
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-8">
           <div className="rounded-lg border border-gold/30 bg-panel p-4 text-sm text-bone/80">
-            Movie and show data isn&apos;t loading yet — add your{' '}
+            Movie and show data isn&apos;t loading yet. add your{' '}
             <code className="text-gold">TMDB_API_KEY</code> environment variable in your Vercel
             project settings, then redeploy.
           </div>
