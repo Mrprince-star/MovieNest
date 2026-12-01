@@ -6,13 +6,13 @@ import { getAllPosts, getCategories, getTags, getArchives } from '@/lib/blog';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Omit lastModified where the site has no reliable content-change date.
   const staticRoutes = ['', '/movies', '/tv', '/genres', '/blog', '/about', '/contact', '/privacy', '/terms', '/dmca'].map(
-    (path) => ({ url: `${SITE.url}${path}`, lastModified: new Date() })
+    (path) => ({ url: `${SITE.url}${path}` })
   );
 
   const genreRoutes = GENRE_LIST.map((g) => ({
     url: `${SITE.url}/genres/${g.id}`,
-    lastModified: new Date(),
   }));
 
   const [trending, popularMovies, popularTV] = await Promise.all([
@@ -28,13 +28,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const addMovie = (id: number) => {
     if (seenMovies.has(id)) return;
     seenMovies.add(id);
-    titleRoutes.push({ url: `${SITE.url}/movies/${id}`, lastModified: new Date() });
+    titleRoutes.push({ url: `${SITE.url}/movies/${id}` });
   };
 
   const addTV = (id: number) => {
     if (seenTV.has(id)) return;
     seenTV.add(id);
-    titleRoutes.push({ url: `${SITE.url}/tv/${id}`, lastModified: new Date() });
+    titleRoutes.push({ url: `${SITE.url}/tv/${id}` });
   };
 
   for (const item of trending) {
@@ -50,20 +50,35 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(post.updatedDate ?? post.publishedDate),
   }));
 
-  const categoryRoutes = getCategories().map((item) => ({
-    url: `${SITE.url}/blog/category/${item.slug}`,
-    lastModified: new Date(),
-  }));
+  const latestUpdate = (matchingPosts: typeof posts) =>
+    new Date(Math.max(...matchingPosts.map((post) => new Date(post.updatedDate ?? post.publishedDate).getTime())));
 
-  const tagRoutes = getTags().map((item) => ({
-    url: `${SITE.url}/blog/tag/${item.slug}`,
-    lastModified: new Date(),
-  }));
+  const categoryRoutes = getCategories().map((item) => {
+    const matchingPosts = posts.filter((post) => post.category === item.name);
+    return {
+      url: `${SITE.url}/blog/category/${item.slug}`,
+      lastModified: latestUpdate(matchingPosts),
+    };
+  });
 
-  const archiveRoutes = getArchives().map((item) => ({
-    url: `${SITE.url}/blog/archive/${item.year}/${item.month}`,
-    lastModified: new Date(),
-  }));
+  const tagRoutes = getTags().map((item) => {
+    const matchingPosts = posts.filter((post) => post.tags.includes(item.name));
+    return {
+      url: `${SITE.url}/blog/tag/${item.slug}`,
+      lastModified: latestUpdate(matchingPosts),
+    };
+  });
+
+  const archiveRoutes = getArchives().map((item) => {
+    const matchingPosts = posts.filter((post) => {
+      const date = new Date(post.publishedDate);
+      return date.getUTCFullYear() === Number(item.year) && date.getUTCMonth() + 1 === Number(item.month);
+    });
+    return {
+      url: `${SITE.url}/blog/archive/${item.year}/${item.month}`,
+      lastModified: latestUpdate(matchingPosts),
+    };
+  });
 
   return [...staticRoutes, ...genreRoutes, ...titleRoutes, ...blogRoutes, ...categoryRoutes, ...tagRoutes, ...archiveRoutes];
 }
