@@ -4,6 +4,7 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CookieConsent from '@/components/CookieConsent';
+import BackToTop from '@/components/BackToTop';
 import { SITE } from '@/lib/config';
 import { AUTHOR } from '@/lib/author';
 
@@ -115,6 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="min-h-screen">{children}</main>
         <Footer />
         <CookieConsent />
+        <BackToTop />
       </body>
     </html>
   );
