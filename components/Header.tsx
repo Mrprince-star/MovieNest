@@ -1,136 +1,143 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { GENRE_LIST } from '@/lib/tmdb';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuId = 'movienest-mobile-navigation';
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
+
+  const isActive = (href: string) =>
+    pathname === href || (href !== '/' && pathname.startsWith(`${href}/`));
+
+  const navClass = (href: string) =>
+    `transition-colors hover:text-gold focus-visible:text-gold ${isActive(href) ? 'text-gold' : 'text-bone/80'}`;
 
   return (
-    <header className="sticky top-0 z-50 bg-ink/90 backdrop-blur border-b border-gold/10">
+    <header className="sticky top-0 z-50 border-b border-gold/10 bg-ink/90 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpen(false)}>
-            <Image src="/logo.png" alt="MovieNest" width={40} height={40} className="rounded-full" />
-            <span className="font-display text-2xl tracking-wide">
+        <div className="flex h-16 items-center justify-between gap-3 sm:gap-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)} aria-label="MovieNest home">
+            <Image src="/logo.png" alt="" width={40} height={40} className="rounded-full" />
+            <span className="font-display text-xl tracking-wide sm:text-2xl">
               MOVIE<span className="gold-text">NEST</span>
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 font-body text-sm text-bone/80">
-            <Link href="/movies" className="hover:text-gold transition-colors">Movies</Link>
-            <Link href="/tv" className="hover:text-gold transition-colors">TV Series</Link>
+          <nav aria-label="Main navigation" className="hidden items-center gap-4 font-body text-sm lg:flex xl:gap-6">
+            <Link href="/movies" aria-current={isActive('/movies') ? 'page' : undefined} className={navClass('/movies')}>Movies</Link>
+            <Link href="/tv" aria-current={isActive('/tv') ? 'page' : undefined} className={navClass('/tv')}>TV Series</Link>
             <div className="group relative">
-              <Link href="/genres" className="hover:text-gold transition-colors">Genres</Link>
-              <div className="absolute left-0 top-full hidden group-hover:grid grid-cols-2 gap-x-4 gap-y-1 bg-panel border border-gold/15 rounded-lg p-4 w-96 shadow-xl">
-                {GENRE_LIST.map((g) => (
-                  <Link key={g.id} href={`/genres/${g.id}`} className="text-bone/70 hover:text-gold text-sm py-1">
-                    {g.name}
+              <Link href="/genres" aria-haspopup="true" aria-current={isActive('/genres') ? 'page' : undefined} className={navClass('/genres')}>Genres</Link>
+              <div className="absolute left-0 top-full hidden w-96 pt-3 group-hover:block group-focus-within:block">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-gold/15 bg-panel p-4 shadow-xl">
+                  {GENRE_LIST.map((g) => (
+                    <Link key={g.id} href={`/genres/${g.id}`} className="py-1 text-sm text-bone/70 transition-colors hover:text-gold">
+                      {g.name}
+                    </Link>
+                  ))}
+                  <Link href="/genres" className="col-span-2 mt-1 border-t border-gold/10 pt-2 text-sm text-gold hover:text-gold-light">
+                    View all genres →
                   </Link>
-                ))}
-                <Link href="/genres" className="text-gold hover:text-gold-light text-sm py-1 col-span-2 border-t border-gold/10 mt-1 pt-2">
-                  View all genres →
-                </Link>
+                </div>
               </div>
             </div>
-            <Link href="/about" className="hover:text-gold transition-colors">About</Link>
-            <Link href="/blog" className="hover:text-gold transition-colors">Blog</Link>
-            <Link href="/watchlist" className="hover:text-gold transition-colors">Watchlist</Link>
+            <Link href="/about" aria-current={isActive('/about') ? 'page' : undefined} className={navClass('/about')}>About</Link>
+            <Link href="/blog" aria-current={isActive('/blog') ? 'page' : undefined} className={navClass('/blog')}>Blog</Link>
+            <Link href="/watchlist" aria-current={isActive('/watchlist') ? 'page' : undefined} className={navClass('/watchlist')}>Watchlist</Link>
           </nav>
 
-          <form action="/search" className="hidden sm:flex items-center">
+          <form action="/search" role="search" className="hidden items-center sm:flex">
             <input
-              type="text"
+              type="search"
               name="q"
               placeholder="Search movies & shows"
-              aria-label="Search"
-              className="w-56 rounded-l-full bg-panel border border-gold/15 px-4 py-2 text-sm text-bone placeholder:text-slate-soft focus:outline-none focus:border-gold/60"
+              aria-label="Search movies and shows"
+              className="w-40 rounded-l-full border border-gold/15 bg-panel px-4 py-2 text-sm text-bone placeholder:text-slate-soft focus:border-gold/60 focus:outline-none lg:w-48 xl:w-56"
             />
-            <button
-              type="submit"
-              className="rounded-r-full bg-gold text-ink px-4 py-2 text-sm font-medium hover:bg-gold-light transition-colors"
-            >
+            <button type="submit" className="rounded-r-full bg-gold px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold-light">
               Search
             </button>
           </form>
 
           <button
+            ref={menuButtonRef}
             type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            onClick={() => setOpen((value) => !value)}
+            aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={open}
-            className="md:hidden inline-flex flex-col items-center justify-center gap-1.5 w-10 h-10 rounded-full border border-gold/20 hover:border-gold/60 transition-colors shrink-0"
+            aria-controls={menuId}
+            className="inline-flex h-10 w-10 shrink-0 flex-col items-center justify-center gap-1.5 rounded-full border border-gold/20 transition-colors hover:border-gold/60 focus-visible:outline-offset-4 lg:hidden"
           >
-            <span
-              className={`block h-0.5 w-5 bg-bone transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`}
-            />
+            <span className={`block h-0.5 w-5 bg-bone transition-transform ${open ? 'translate-y-2 rotate-45' : ''}`} />
             <span className={`block h-0.5 w-5 bg-bone transition-opacity ${open ? 'opacity-0' : ''}`} />
-            <span
-              className={`block h-0.5 w-5 bg-bone transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`}
-            />
+            <span className={`block h-0.5 w-5 bg-bone transition-transform ${open ? '-translate-y-2 -rotate-45' : ''}`} />
           </button>
         </div>
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-gold/10 bg-ink/95 backdrop-blur px-4 sm:px-6 py-4">
-          <form action="/search" className="flex items-center mb-4">
+        <div id={menuId} className="border-t border-gold/10 bg-ink/95 px-4 py-4 backdrop-blur sm:px-6 lg:hidden">
+          <form action="/search" role="search" className="mb-4 flex items-center">
             <input
-              type="text"
+              type="search"
               name="q"
               placeholder="Search movies & shows"
-              aria-label="Search"
-              className="flex-1 rounded-l-full bg-panel border border-gold/15 px-4 py-2 text-sm text-bone placeholder:text-slate-soft focus:outline-none focus:border-gold/60"
+              aria-label="Search movies and shows"
+              className="min-w-0 flex-1 rounded-l-full border border-gold/15 bg-panel px-4 py-2 text-sm text-bone placeholder:text-slate-soft focus:border-gold/60 focus:outline-none"
             />
-            <button
-              type="submit"
-              className="rounded-r-full bg-gold text-ink px-4 py-2 text-sm font-medium hover:bg-gold-light transition-colors"
-            >
+            <button type="submit" className="rounded-r-full bg-gold px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-gold-light">
               Search
             </button>
           </form>
 
-          <nav className="flex flex-col gap-1 font-body text-bone/80">
-            <Link href="/movies" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              Movies
-            </Link>
-            <Link href="/tv" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              TV Series
-            </Link>
-            <Link href="/about" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              About
-            </Link>
-            <Link href="/blog" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              Blog
-            </Link>
-            <Link href="/watchlist" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              Watchlist
-            </Link>
-            <Link href="/contact" onClick={() => setOpen(false)} className="py-2 hover:text-gold transition-colors">
-              Contact
-            </Link>
-          </nav>
-
-          <Link
-            href="/genres"
-            onClick={() => setOpen(false)}
-            className="mt-4 mb-3 inline-flex items-center gap-1.5 rounded-full bg-gold/15 border border-gold/50 px-4 py-2 text-xs font-semibold text-gold uppercase tracking-wider hover:bg-gold hover:text-ink transition-colors"
-          >
-            Genres — View All →
-          </Link>
-          <div className="flex flex-wrap gap-2">
-            {GENRE_LIST.map((g) => (
-              <Link
-                key={g.id}
-                href={`/genres/${g.id}`}
-                onClick={() => setOpen(false)}
-                className="rounded-full border border-gold/20 px-3 py-1.5 text-xs text-bone/80 hover:border-gold hover:text-gold transition-colors"
-              >
-                {g.name}
+          <nav aria-label="Mobile navigation" className="grid grid-cols-2 gap-x-4 gap-y-1 font-body text-sm">
+            {[
+              { label: 'Movies', href: '/movies' },
+              { label: 'TV Series', href: '/tv' },
+              { label: 'About', href: '/about' },
+              { label: 'Blog', href: '/blog' },
+              { label: 'Watchlist', href: '/watchlist' },
+              { label: 'Contact', href: '/contact' },
+            ].map((item) => (
+              <Link key={item.href} href={item.href} onClick={() => setOpen(false)} aria-current={isActive(item.href) ? 'page' : undefined} className={`rounded-md py-2 transition-colors hover:text-gold focus-visible:text-gold ${isActive(item.href) ? 'text-gold' : 'text-bone/80'}`}>
+                {item.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="mt-4 border-t border-gold/10 pt-4">
+            <Link href="/genres" onClick={() => setOpen(false)} className="mb-3 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-gold/50 bg-gold/15 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-gold transition-colors hover:bg-gold hover:text-ink">
+              Browse all genres →
+            </Link>
+            <div className="flex flex-wrap gap-2">
+              {GENRE_LIST.map((g) => (
+                <Link key={g.id} href={`/genres/${g.id}`} onClick={() => setOpen(false)} className="rounded-full border border-gold/20 px-3 py-1.5 text-xs text-bone/80 transition-colors hover:border-gold hover:text-gold">
+                  {g.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       )}
