@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getAllPosts, getCategories, getTags, getArchives } from '@/lib/blog';
+import { getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
 import { getDetails, IMG } from '@/lib/tmdb';
 
 export const metadata: Metadata = {
@@ -12,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 const PAGE_SIZE = 12;
-
 type Props = { searchParams: Promise<{ page?: string }> };
 
 export default async function BlogIndexPage({ searchParams }: Props) {
@@ -25,17 +25,17 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const pagePosts = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
   const featured = currentPage === 1 ? pagePosts[0] : undefined;
   const listPosts = featured ? pagePosts.slice(1) : pagePosts;
-  const [featuredImage, ...listImages] = await Promise.all(
-    pagePosts.map(async (post) => {
-      let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
-      if (!post.coverImage && post.featureMovieId) {
-        const movie = await getDetails('movie', String(post.featureMovieId));
-        if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
-        else if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w500');
-      }
-      return image;
-    })
-  );
+  const images = await Promise.all(pagePosts.map(async (post) => {
+    let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
+    if (!post.coverImage && post.featureMovieId) {
+      const movie = await getDetails('movie', String(post.featureMovieId));
+      if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
+      else if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w500');
+    }
+    return image;
+  }));
+  const featuredImage = featured ? images[0] : undefined;
+  const listImages = featured ? images.slice(1) : images;
 
   const categories = getCategories();
   const tags = getTags();
@@ -75,9 +75,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
               <span className="text-xs font-mono text-slate-soft">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</span>
             </div>
             <div className="space-y-3 sm:space-y-4">
-              {listPosts.map((post, index) => (
-                <ArticleRow key={post.slug} post={post} image={listImages[index + (featured ? 1 : 0)]} />
-              ))}
+              {listPosts.map((post, index) => <ArticleRow key={post.slug} post={post} image={listImages[index]} />)}
             </div>
           </section>
 
@@ -85,9 +83,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
             <nav aria-label="Blog pagination" className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-gold/10 pt-5">
               <Link aria-disabled={currentPage === 1} tabIndex={currentPage === 1 ? -1 : 0} className={`rounded-lg border border-gold/20 px-4 py-2 text-sm ${currentPage === 1 ? 'pointer-events-none opacity-40' : 'text-bone hover:border-gold hover:text-gold'}`} href={currentPage === 2 ? '/blog' : `/blog?page=${currentPage - 1}`}>← Previous</Link>
               <div className="flex flex-wrap items-center gap-2">
-                {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => (
-                  <Link key={number} aria-current={number === currentPage ? 'page' : undefined} href={number === 1 ? '/blog' : `/blog?page=${number}`} className={`grid h-9 min-w-9 place-items-center rounded-lg border px-3 text-sm ${number === currentPage ? 'border-gold bg-gold/10 text-gold' : 'border-gold/15 text-bone/70 hover:border-gold hover:text-gold'}`}>{number}</Link>
-                ))}
+                {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => <Link key={number} aria-current={number === currentPage ? 'page' : undefined} href={number === 1 ? '/blog' : `/blog?page=${number}`} className={`grid h-9 min-w-9 place-items-center rounded-lg border px-3 text-sm ${number === currentPage ? 'border-gold bg-gold/10 text-gold' : 'border-gold/15 text-bone/70 hover:border-gold hover:text-gold'}`}>{number}</Link>)}
               </div>
               <Link aria-disabled={currentPage === totalPages} tabIndex={currentPage === totalPages ? -1 : 0} className={`rounded-lg border border-gold/20 px-4 py-2 text-sm ${currentPage === totalPages ? 'pointer-events-none opacity-40' : 'text-bone hover:border-gold hover:text-gold'}`} href={`/blog?page=${currentPage + 1}`}>Next →</Link>
             </nav>
@@ -110,7 +106,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   );
 }
 
-function ArticleRow({ post, image }: { post: (typeof import('@/lib/blog'))['BLOG_POSTS'][number]; image?: string }) {
+function ArticleRow({ post, image }: { post: BlogPost; image?: string }) {
   return (
     <Link href={`/blog/${post.slug}`} className="glass-card group flex min-w-0 gap-3 overflow-hidden rounded-xl p-3 transition-colors hover:border-gold/30 sm:gap-5 sm:p-4">
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-panel sm:h-32 sm:w-44">
@@ -129,7 +125,7 @@ function ArticleRow({ post, image }: { post: (typeof import('@/lib/blog'))['BLOG
   );
 }
 
-function ArchivePanel({ title, children }: { title: string; children: React.ReactNode }) {
+function ArchivePanel({ title, children }: { title: string; children: ReactNode }) {
   return <section className="rounded-xl border border-gold/10 bg-panel/50 p-4" aria-label={title}><h2 className="mb-2 font-display text-lg tracking-wide text-gold">{title}</h2>{children}</section>;
 }
 
