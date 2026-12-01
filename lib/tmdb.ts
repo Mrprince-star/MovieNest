@@ -43,13 +43,24 @@ export function toTVGenreId(movieGenreId: number): number | null {
   return MOVIE_TO_TV_GENRE[movieGenreId] ?? null;
 }
 
+function normalizeTMDBText(value: unknown): unknown {
+  if (typeof value === 'string') return value.replaceAll('\u2014', ' - ');
+  if (Array.isArray(value)) return value.map(normalizeTMDBText);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, nestedValue]) => [key, normalizeTMDBText(nestedValue)])
+    );
+  }
+  return value;
+}
+
 async function tmdb(path: string, params: Record<string, string> = {}) {
   if (!API_KEY) return null;
   const qs = new URLSearchParams({ api_key: API_KEY, ...params }).toString();
   try {
-    const res = await fetch(`${BASE}${path}?${qs}`, { next: { revalidate: 3600 } });
+    const res = await fetch(BASE + path + '?' + qs, { next: { revalidate: 3600 } });
     if (!res.ok) return null;
-    return res.json();
+    return normalizeTMDBText(await res.json());
   } catch {
     return null;
   }
