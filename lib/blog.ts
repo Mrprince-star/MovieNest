@@ -89,7 +89,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "For cast, synopsis and trailer details, visit our <a href='/movies/969681' class='text-gold hover:text-gold-light'>Spider-Man: Brand New Day movie page</a>. For the separate home-viewing guide, see <a href='/blog/where-to-watch-spider-man-brand-new-day-supergirl-2026' class='text-gold hover:text-gold-light'>where to watch Spider-Man: Brand New Day and Supergirl</a>."
       ] }
     ]
-  }
+  },
   {
     slug: "where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026",
     title: "Where to Watch The Odyssey, Obsession, Avatar Aang and The Devil's Mouth",
@@ -129,7 +129,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "You can find cast and trailer information on our <a href='/movies/1368337' class='text-gold hover:text-gold-light'>The Odyssey page</a> and browse more titles through our <a href='/genres/27' class='text-gold hover:text-gold-light'>horror collection</a>."
       ] }
     ]
-  }
+  },
   {
     slug: "where-to-watch-spider-man-brand-new-day-supergirl-2026",
     title: "Where to Watch Spider-Man: Brand New Day and Supergirl at Home",
@@ -163,7 +163,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "For that reason, we avoid publishing an unconfirmed Netflix or HBO Max date as fact. If a studio or service announces a confirmed subscription date for your region, the guide can be updated with that specific information."
       ] }
     ]
-  }
+  },
   {
     slug: "best-public-domain-horror-movies-free-legal",
     title: "3 Horror Classics with Documented Public-Domain Histories in the US",
