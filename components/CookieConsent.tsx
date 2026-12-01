@@ -123,9 +123,10 @@ export default function CookieConsent() {
     script.async = true;
     script.src = `https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`;
     script.onload = () => {
+      script.dataset.loaded = 'true';
+      if (window[gaDisabledKey] === true) return;
       window.gtag?.('js', new Date());
       window.gtag?.('config', SITE.gaMeasurementId, { send_page_view: false });
-      script.dataset.loaded = 'true';
       analyticsLoaded.current = true;
       window.gtag?.('event', 'page_view', {
         page_path: window.location.pathname + window.location.search,
