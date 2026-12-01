@@ -34,7 +34,6 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       { title: "STARZ — Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
       { title: "Box Office Mojo — Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
-      { title: "The Numbers — Michael (2026) box-office data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
       { title: "Box Office Mojo — Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
       { title: "The Numbers — Michael (2026) box-office and home-entertainment data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
       { title: "Tom's Guide — Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
