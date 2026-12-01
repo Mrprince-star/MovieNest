@@ -40,7 +40,7 @@ export default function PrivacyPage() {
             <li><strong>Technical and usage information:</strong> information such as IP address, browser and device characteristics, approximate location derived from network information, pages viewed, referral information, timestamps and interactions. Analytics providers may collect some of this information.</li>
             <li><strong>Watchlist information:</strong> titles you choose to save are stored in local storage in your browser on your device. The feature does not require a MovieNest account and the list is not designed to sync between devices.</li>
             <li><strong>Cookie and consent preferences:</strong> your optional analytics choice and the time it was saved, stored in your browser's local storage so the site can remember your decision.</li>
-            <li><strong>Cookie and similar technology information:</strong> identifiers stored by analytics or other technologies, where those technologies are enabled and permitted.
+            <li><strong>Cookie and similar technology information:</strong> identifiers stored by analytics or other technologies, where those technologies are enabled and permitted.</li>
           </ul>
           <p>
             Please do not submit sensitive personal information through the contact form unless it is
