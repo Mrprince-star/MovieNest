@@ -110,6 +110,11 @@ export default function CookieConsent() {
 
     if (existing) {
       if (existing.dataset.loaded === 'true') {
+        if (existing.dataset.configured !== 'true') {
+          window.gtag?.('js', new Date());
+          window.gtag?.('config', SITE.gaMeasurementId, { send_page_view: false });
+          existing.dataset.configured = 'true';
+        }
         analyticsLoaded.current = true;
         window.gtag?.('event', 'page_view', {
           page_path: window.location.pathname + window.location.search,
@@ -127,6 +132,7 @@ export default function CookieConsent() {
       if (window[gaDisabledKey] === true) return;
       window.gtag?.('js', new Date());
       window.gtag?.('config', SITE.gaMeasurementId, { send_page_view: false });
+      script.dataset.configured = 'true';
       analyticsLoaded.current = true;
       window.gtag?.('event', 'page_view', {
         page_path: window.location.pathname + window.location.search,
