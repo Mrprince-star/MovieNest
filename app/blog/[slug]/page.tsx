@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  let imageUrl: string | undefined;
-  if (post.featureMovieId) {
+  let imageUrl: string | undefined = post.coverImage?.src;
+  if (!imageUrl && post.featureMovieId) {
     const movie = await getDetails('movie', String(post.featureMovieId));
     if (movie?.backdrop_path) {
       imageUrl = IMG.backdrop(movie.backdrop_path, 'w1280');
@@ -66,8 +66,8 @@ export default async function BlogPostPage({ params }: Props) {
   if (!post) notFound();
   const relatedPosts = getRelatedPosts(post.slug, 6);
 
-  let heroImage: string | null = null;
-  if (post.featureMovieId) {
+  let heroImage: string | null = post.coverImage?.src ?? null;
+  if (!heroImage && post.featureMovieId) {
     const movie = await getDetails('movie', String(post.featureMovieId));
     if (movie?.backdrop_path) {
       heroImage = IMG.backdrop(movie.backdrop_path, 'w1280');
@@ -108,10 +108,23 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       {heroImage && (
-        <div className="relative h-56 w-full overflow-hidden sm:h-80 lg:h-96">
-          <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
-        </div>
+        <figure>
+          <div className="relative h-56 w-full overflow-hidden bg-panel sm:h-80 lg:h-96">
+            <Image src={heroImage} alt={post.coverImage?.alt ?? ""} fill priority sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+          </div>
+          {post.coverImage && (post.coverImage.caption || post.coverImage.creator || post.coverImage.licenseName) && (
+            <figcaption className="mx-auto max-w-3xl px-4 pt-2 text-xs leading-relaxed text-bone/55 sm:px-6 lg:px-8">
+              {post.coverImage.caption && <span>{post.coverImage.caption} </span>}
+              {post.coverImage.creator && <span>Image: {post.coverImage.creator}. </span>}
+              {post.coverImage.sourceUrl && <a href={post.coverImage.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Source</a>}
+              {post.coverImage.licenseName && <span> · </span>}
+              {post.coverImage.licenseName && (post.coverImage.licenseUrl
+                ? <a href={post.coverImage.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">{post.coverImage.licenseName}</a>
+                : <span>{post.coverImage.licenseName}</span>)}
+            </figcaption>
+          )}
+        </figure>
       )}
 
       <article className={`mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${heroImage ? '-mt-12 relative sm:-mt-16' : 'pt-10 sm:pt-12'}`}>
@@ -170,6 +183,26 @@ export default async function BlogPostPage({ params }: Props) {
               )}
               {section.paragraphs.map((p, j) => (
                 <p key={j} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: p }} />
+              ))}
+              {section.images?.map((image) => (
+                <figure key={image.src} className="my-7 overflow-hidden rounded-xl border border-gold/10 bg-panel">
+                  <div className="relative aspect-[16/9] w-full">
+                    <Image src={image.src} alt={image.alt} fill sizes="(max-width: 768px) 100vw, 768px" className="object-cover" />
+                  </div>
+                  {(image.caption || image.creator || image.sourceUrl || image.licenseName) && (
+                    <figcaption className="space-y-1 px-3 py-2 text-xs leading-relaxed text-bone/60 sm:px-4">
+                      {image.caption && <p>{image.caption}</p>}
+                      <p>
+                        {image.creator && <span>Image: {image.creator}. </span>}
+                        {image.sourceUrl && <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Source</a>}
+                        {image.licenseName && <span> · </span>}
+                        {image.licenseName && (image.licenseUrl
+                          ? <a href={image.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">{image.licenseName}</a>
+                          : <span>{image.licenseName}</span>)}
+                      </p>
+                    </figcaption>
+                  )}
+                </figure>
               ))}
             </section>
           ))}
