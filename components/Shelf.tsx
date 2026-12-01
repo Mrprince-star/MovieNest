@@ -23,19 +23,16 @@ type Props = {
 export default function Shelf({ id, heading, items, seeAllHref, fallbackMediaType = 'movie' }: Props) {
   if (!items?.length) return null;
   return (
-    <section id={id} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex items-end justify-between mb-4">
-        <h2 className="font-display text-2xl sm:text-3xl tracking-wide">{heading}</h2>
+    <section id={id} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <h2 className="font-display text-2xl tracking-wide sm:text-3xl">{heading}</h2>
         {seeAllHref && (
-          <Link
-            href={seeAllHref}
-            className="section-link"
-          >
+          <Link href={seeAllHref} className="section-link shrink-0">
             See all <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
-      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+      <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 md:grid-cols-6">
         {items.slice(0, 12).map((item) => (
           <MovieCard
             key={item.id}

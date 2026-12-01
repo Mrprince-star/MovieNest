@@ -106,63 +106,68 @@ export default async function BlogPostPage({ params }: Props) {
       />
 
       {heroImage && (
-        <div className="relative w-full h-64 sm:h-80 lg:h-96 overflow-hidden">
-          <Image src={heroImage} alt={post.title} fill priority className="object-cover" />
+        <div className="relative h-56 w-full overflow-hidden sm:h-80 lg:h-96">
+          <Image src={heroImage} alt="" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
         </div>
       )}
 
-      <div className={`mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${heroImage ? '-mt-16 relative' : 'pt-12'}`}>
+      <article className={`mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${heroImage ? '-mt-12 relative sm:-mt-16' : 'pt-10 sm:pt-12'}`}>
         <Link href="/blog" className="back-link mb-6">
           <span aria-hidden="true">←</span> Back to blog
         </Link>
 
-        <div className="flex items-center gap-3 mb-5">
+        <div className="mb-5 flex items-center gap-3">
           <Image
             src={AUTHOR.imageUrl}
             alt=""
             width={40}
             height={40}
             unoptimized
-            className="w-10 h-10 rounded-full object-cover border border-gold/30"
+            className="h-10 w-10 rounded-full border border-gold/30 object-cover"
           />
           <div>
             <p className="text-sm text-bone">
-              By <Link href={AUTHOR.profilePath} className="text-gold hover:text-gold-light underline underline-offset-4">{AUTHOR.name}</Link>
+              By <Link href={AUTHOR.profilePath} className="text-gold underline underline-offset-4 hover:text-gold-light">{AUTHOR.name}</Link>
             </p>
             <p className="text-xs font-mono text-slate-soft">
-              Published {new Date(post.publishedDate).toLocaleDateString('en-US', {
+              Published <time dateTime={post.publishedDate}>{new Date(post.publishedDate).toLocaleDateString('en-US', {
                 year: 'numeric',
                 month: 'long',
                 day: 'numeric',
                 timeZone: 'UTC',
-              })}
+              })}</time>
             </p>
           </div>
         </div>
-        <h1 className="font-display text-4xl sm:text-5xl tracking-wide mb-8">{post.title}</h1>
 
-        <div className="space-y-8 text-bone/80 leading-relaxed">
+        <header className="mb-8">
+          <h1 className="mb-4 font-display text-3xl leading-[1.08] tracking-wide sm:text-5xl">
+            {post.title}
+          </h1>
+          <p className="text-base leading-relaxed text-bone/70 sm:text-lg">
+            {post.description}
+          </p>
+        </header>
+
+        <div className="space-y-7 text-[15px] leading-7 text-bone/80 sm:space-y-8 sm:text-base sm:leading-8">
           {post.sections.map((section, i) => (
-            <div key={i}>
+            <section key={i}>
               {section.heading && (
-                <h2 className="font-display text-2xl tracking-wide text-gold mb-3">
+                <h2 className="mb-3 font-display text-xl leading-tight tracking-wide text-gold sm:text-2xl">
                   {section.heading}
                 </h2>
               )}
               {section.paragraphs.map((p, j) => (
-                <p key={j} className="mb-4" dangerouslySetInnerHTML={{ __html: p }} />
+                <p key={j} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: p }} />
               ))}
-            </div>
+            </section>
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-10 mb-8">
+        <div className="mb-8 mt-10 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-full bg-panel border border-gold/10 px-3 py-1 text-xs text-bone/60"
-            >
+            <span key={tag} className="rounded-full border border-gold/10 bg-panel px-3 py-1 text-xs text-bone/60">
               {tag}
             </span>
           ))}
@@ -175,7 +180,7 @@ export default async function BlogPostPage({ params }: Props) {
         {relatedPosts.length > 0 && (
           <RelatedArticles posts={relatedPosts} title="Related Articles" />
         )}
-      </div>
+      </article>
     </div>
   );
 }
