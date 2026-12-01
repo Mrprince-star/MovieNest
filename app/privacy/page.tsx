@@ -39,7 +39,8 @@ export default function PrivacyPage() {
             <li><strong>Contact information:</strong> your name, email address, selected subject and message when you submit the contact form.</li>
             <li><strong>Technical and usage information:</strong> information such as IP address, browser and device characteristics, approximate location derived from network information, pages viewed, referral information, timestamps and interactions. Analytics providers may collect some of this information.</li>
             <li><strong>Watchlist information:</strong> titles you choose to save are stored in local storage in your browser on your device. The feature does not require a MovieNest account and the list is not designed to sync between devices.</li>
-            <li><strong>Cookie and similar technology information:</strong> identifiers or preferences stored by analytics, advertising or other technologies, where those technologies are enabled and permitted.</li>
+            <li><strong>Cookie and consent preferences:</strong> your optional analytics choice and the time it was saved, stored in your browser's local storage so the site can remember your decision.</li>
+            <li><strong>Cookie and similar technology information:</strong> identifiers stored by analytics or other technologies, where those technologies are enabled and permitted.
           </ul>
           <p>
             Please do not submit sensitive personal information through the contact form unless it is
@@ -65,16 +66,18 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">3. Google Analytics</h2>
           <p>
-            The website code currently includes Google Analytics 4 using the measurement ID configured
-            for MovieNest. Google Analytics is used to understand how visitors find and use the site.
-            Depending on its configuration and your settings, Google may process information such as
-            online identifiers, device and browser details, approximate location, pages and events.
-            Google Analytics may use cookies or similar technologies.
+            MovieNest uses Google Analytics 4 to understand how visitors find and use the site. The
+            Google Analytics tag is not loaded when you first visit. The site sets Google's Consent
+            Mode defaults to denied and loads the Analytics tag only after you choose to allow
+            analytics in the cookie preference panel. If you later withdraw that choice, MovieNest
+            updates the consent state and disables further Analytics collection.
           </p>
           <p>
-            You can manage cookies through your browser and, where offered, through the site's consent
-            controls. Browser-level blocking may not provide the same choices as a dedicated consent
-            interface. More information is available in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold">Google's Privacy Policy</a>
+            When enabled with your permission, Google Analytics may process online identifiers,
+            device and browser details, approximate location, page views and interactions, and may use
+            cookies or similar technologies. You can change your choice at any time using Cookie
+            Settings in the footer. You can also use browser controls. More information is available
+            in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-gold">Google's Privacy Policy</a>
             and <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="text-gold">Google Analytics opt-out browser add-on</a>.
           </p>
         </section>
@@ -112,11 +115,10 @@ export default function PrivacyPage() {
         <section>
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">6. Advertising and Google AdSense</h2>
           <p>
-            At the time this policy was reviewed, the website layout code inspected for MovieNest
-            loads Google Analytics but does not include an active Google AdSense ad-serving script.
-            If advertising is introduced or enabled, this policy will be updated to describe the
-            relevant advertising providers and technologies. An ads.txt entry alone does not mean
-            that advertisements are currently being served.
+            At the time this policy was reviewed, MovieNest does not load an active Google AdSense
+            ad-serving script or another advertising tag. The website has an ads.txt file, but that
+            file alone does not mean advertisements are being served. The cookie preference panel
+            currently does not enable advertising cookies or advertising personalisation.
           </p>
           <p>
             If Google AdSense or another advertising provider is used, that provider may use cookies,
@@ -127,13 +129,14 @@ export default function PrivacyPage() {
             their own privacy policies.
           </p>
           <p>
-            Where consent or another legal basis is required, advertising technologies should be
-            configured to respect the applicable choice before they are used. Visitors in the EEA,
-            United Kingdom and Switzerland may be shown a consent message and, where required for
-            personalised advertising, a Google-certified consent management platform integrated
-            with the IAB Transparency and Consent Framework. Visitors in certain US states may have
-            additional opt-out rights. See our <Link href="/cookies" className="text-gold">Cookie Policy</Link>
-            for more information.
+            Before we activate Google AdSense or another advertising service, we will update this
+            policy and implement the consent and privacy controls required for the service and the
+            visitor's location. In particular, Google requires publishers serving ads in the EEA,
+            United Kingdom and Switzerland to use a Google-certified consent management platform
+            integrated with the IAB Transparency and Consent Framework for the relevant consent
+            requirements. The current MovieNest preference panel is for the site's existing Analytics
+            opt-in; it is not represented as a Google-certified advertising CMP. See our
+            <Link href="/cookies" className="text-gold"> Cookie Policy</Link> for more information.
           </p>
           <p>
             You can learn how Google uses information from sites and apps that use its services at
