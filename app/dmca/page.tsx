@@ -133,7 +133,7 @@ export default function DMCAPage() {
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">7. Contact</h2>
           <p>
             Send copyright notices and related questions to
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}
             or use the <Link href="/contact" className="text-gold">Contact page</Link> and select
             “Copyright / Takedown Notice”.
           </p>
