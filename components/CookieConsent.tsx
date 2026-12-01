@@ -162,17 +162,6 @@ export default function CookieConsent() {
 
   return (
     <>
-      {!open && (
-        <button
-          type="button"
-          onClick={openSettings}
-          className="fixed bottom-4 left-4 z-[60] rounded-full border border-gold/40 bg-panel px-4 py-2 text-xs font-medium text-bone shadow-xl hover:border-gold hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
-          aria-label="Open cookie preferences"
-        >
-          Cookie settings
-        </button>
-      )}
-
       {open && (
         <div className="fixed inset-x-0 bottom-0 z-[70] px-3 pb-3 sm:px-5 sm:pb-5" role="presentation">
           <section
