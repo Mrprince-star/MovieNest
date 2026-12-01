@@ -19,16 +19,16 @@ async function scan(directory) {
     if (!entry.isFile() || !textExtensions.has(path.extname(entry.name).toLowerCase())) continue;
 
     const content = await readFile(fullPath, 'utf8');
-    content.split(/\\r?\\n/).forEach((line, index) => {
-      if (line.includes('\\u2014')) violations.push({ file: path.relative(root, fullPath), line: index + 1 });
+    content.split(/\r?\n/).forEach((line, index) => {
+      if (line.includes('\u2014')) violations.push({ file: path.relative(root, fullPath), line: index + 1 });
     });
   }
 }
 
 await scan(root);
 if (violations.length) {
-  console.error('Em dashes are not allowed in MovieNest source or content:');
-  for (const item of violations) console.error(`- ${item.file}:${item.line}`);
+  console.error('Em dashes are not allowed in MovieNest text files:');
+  for (const item of violations) console.error(\`- \${item.file}:\${item.line}\`);
   process.exitCode = 1;
 } else {
   console.log('No em dashes found in MovieNest text files.');
