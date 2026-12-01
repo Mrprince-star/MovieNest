@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 import { SITE } from '@/lib/config';
 
 export default function Footer() {
@@ -43,6 +44,7 @@ export default function Footer() {
             <li><Link href="/cookies" className="hover:text-gold">Cookie Policy</Link></li>
             <li><Link href="/terms" className="hover:text-gold">Terms of Service</Link></li>
             <li><Link href="/dmca" className="hover:text-gold">Copyright / Takedown</Link></li>
+            <li><CookieSettingsButton /></li>
           </ul>
         </div>
       </div>
