@@ -204,7 +204,7 @@ export default function PrivacyPage() {
           <p>
             Visitors in Nigeria may have rights under the Nigeria Data Protection Act 2023 and
             applicable regulations. To make a request, email
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold"> ${SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
             with the subject “Privacy Request”. Please describe the request and provide enough
             information for us to locate the relevant interaction. We may need to verify your
             identity before acting. We will respond within the period required by applicable law.
