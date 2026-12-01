@@ -1,6 +1,7 @@
 import Link from 'next/link';
+import { BLOG_PAGE_SIZE } from '@/lib/blog';
 
-export const BLOG_ARCHIVE_PAGE_SIZE = 12;
+export const BLOG_ARCHIVE_PAGE_SIZE = BLOG_PAGE_SIZE;
 
 export function getArchivePageNumber(value?: string): number {
   const parsed = Number.parseInt(value ?? '1', 10);
