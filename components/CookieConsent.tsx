@@ -14,6 +14,7 @@ type ConsentPreferences = {
 };
 
 const CONSENT_KEY = 'movienest_cookie_consent_v1';
+const CONSENT_MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
 
 declare global {
   interface Window {
@@ -61,7 +62,10 @@ export default function CookieConsent() {
           parsed.version === 1 &&
           parsed.necessary === true &&
           typeof parsed.analytics === 'boolean' &&
-          parsed.advertising === false
+          parsed.advertising === false &&
+          typeof parsed.updatedAt === 'string' &&
+          Date.now() - Date.parse(parsed.updatedAt) < CONSENT_MAX_AGE_MS &&
+          Date.now() >= Date.parse(parsed.updatedAt)
         ) {
           const valid: ConsentPreferences = {
             version: 1,
@@ -252,7 +256,7 @@ export default function CookieConsent() {
                 disabled={saving}
                 className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-[#0b0e14] hover:bg-[#e4c989] disabled:opacity-50"
               >
-                Accept all
+                Allow analytics
               </button>
             </div>
             <p className="mt-4 text-[11px] leading-relaxed text-slate-soft">
