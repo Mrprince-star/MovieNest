@@ -8,7 +8,6 @@ import OdysseyArticle from '@/content/where-to-watch-the-odyssey-obsession-avata
 import HomeViewingArticle from '@/content/where-to-watch-spider-man-brand-new-day-supergirl-2026.mdx';
 import PublicDomainArticle from '@/content/best-public-domain-horror-movies-free-legal.mdx';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
-import { getDetails, IMG } from '@/lib/tmdb';
 import { SITE } from '@/lib/config';
 import { AUTHOR } from '@/lib/author';
 import ShareButtons from '@/components/ShareButtons';
@@ -33,13 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  let imageUrl: string | undefined = post.coverImage?.src;
-  if (!imageUrl && post.featureMovieId) {
-    const movie = await getDetails('movie', String(post.featureMovieId));
-    if (movie?.backdrop_path) {
-      imageUrl = IMG.backdrop(movie.backdrop_path, 'w1280');
-    }
-  }
+  const imageUrl = post.coverImage?.src;
 
   return {
     title: post.title,
@@ -77,13 +70,8 @@ export default async function BlogPostPage({ params }: Props) {
 
   const relatedPosts = getRelatedPostsForArticle(post.slug);
 
-  let heroImage: string | null = post.coverImage?.src ?? null;
-  if (!heroImage && post.featureMovieId) {
-    const movie = await getDetails('movie', String(post.featureMovieId));
-    if (movie?.backdrop_path) {
-      heroImage = IMG.backdrop(movie.backdrop_path, 'w1280');
-    }
-  }
+  // Only show an article hero when an editorial image with known provenance exists.
+  const heroImage: string | null = post.coverImage?.src ?? null;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
