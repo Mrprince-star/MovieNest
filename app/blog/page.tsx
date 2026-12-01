@@ -59,8 +59,8 @@ export default async function BlogIndexPage() {
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold/90 sm:text-xs">
                     {post.tags[0] ?? 'MovieNest'}
                   </span>
-                  <time dateTime={post.publishedDate} className="text-[11px] font-mono text-slate-soft">
-                    {new Date(post.publishedDate).toLocaleDateString('en-US', {
+                  <time dateTime={post.updatedDate ?? post.publishedDate} className="text-[11px] font-mono text-slate-soft">
+                    {post.updatedDate ? 'Updated' : 'Published'} {new Date(post.updatedDate ?? post.publishedDate).toLocaleDateString('en-US', {
                       month: 'short',
                       day: 'numeric',
                       year: 'numeric',

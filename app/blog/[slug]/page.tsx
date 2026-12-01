@@ -39,6 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.description,
       type: 'article',
       publishedTime: post.publishedDate,
+      modifiedTime: post.updatedDate ?? post.publishedDate,
       images: imageUrl ? [{ url: imageUrl, width: 1280, height: 720 }] : undefined,
     },
     twitter: {
@@ -80,6 +81,7 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     image: heroImage ? [heroImage] : undefined,
     datePublished: post.publishedDate,
+    dateModified: post.updatedDate ?? post.publishedDate,
     author: {
       '@type': 'Person',
       '@id': `${SITE.url}${AUTHOR.profilePath}`,
@@ -137,6 +139,14 @@ export default async function BlogPostPage({ params }: Props) {
                 day: 'numeric',
                 timeZone: 'UTC',
               })}</time>
+              {post.updatedDate && (
+                <> · Updated <time dateTime={post.updatedDate}>{new Date(post.updatedDate).toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                  timeZone: 'UTC',
+                })}</time></>
+              )}
             </p>
           </div>
         </div>
@@ -164,6 +174,28 @@ export default async function BlogPostPage({ params }: Props) {
             </section>
           ))}
         </div>
+
+        {post.sources && post.sources.length > 0 && (
+          <section className="mb-8 mt-10 border-t border-gold/10 pt-6" aria-labelledby="article-sources-heading">
+            <h2 id="article-sources-heading" className="mb-3 font-display text-xl tracking-wide text-gold sm:text-2xl">
+              Sources &amp; further reading
+            </h2>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-bone/70 marker:text-gold">
+              {post.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-gold/40 underline-offset-4 transition-colors hover:text-gold"
+                  >
+                    {source.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mb-8 mt-10 flex flex-wrap gap-2">
           {post.tags.map((tag) => (
