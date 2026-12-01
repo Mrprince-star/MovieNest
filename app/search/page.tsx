@@ -7,10 +7,11 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-type Props = { searchParams: { q?: string } };
+type Props = { searchParams: Promise<{ q?: string }> };
 
 export default async function SearchPage({ searchParams }: Props) {
-  const query = searchParams.q?.trim() ?? '';
+  const { q } = await searchParams;
+  const query = q?.trim() ?? '';
   const results = query ? await searchMulti(query) : [];
 
   return (
