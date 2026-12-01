@@ -1,11 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/config';
 import { GENRE_LIST, getPopular, getTrending } from '@/lib/tmdb';
-import { getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
+import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 export const revalidate = 3600;
 
-const BLOG_PAGE_SIZE = 12;
 
 function getAdditionalPageRoutes(path: string, postCount: number, lastModified?: Date): MetadataRoute.Sitemap {
   const totalPages = Math.ceil(postCount / BLOG_PAGE_SIZE);
