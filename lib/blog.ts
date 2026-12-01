@@ -5,9 +5,23 @@
 // class="foo"), wrap that string in backticks, not double quotes, or the
 // build will break on the first embedded quote mark.
 
+export type ArticleImage = {
+  /** Local /public path or an approved remote image URL. */
+  src: string;
+  /** Describe the visible image; do not use the caption as alt text. */
+  alt: string;
+  caption?: string;
+  creator?: string;
+  sourceUrl?: string;
+  licenseName?: string;
+  licenseUrl?: string;
+};
+
 export type BlogSection = {
   heading?: string;
   paragraphs: string[];
+  /** Optional editorial images displayed after this section's text. */
+  images?: ArticleImage[];
 };
 
 export type BlogPost = {
@@ -16,9 +30,13 @@ export type BlogPost = {
   description: string;
   publishedDate: string; // ISO format
   updatedDate?: string; // ISO format; set only after a substantive editorial update
+  /** Primary archive category. Tags remain available for related-article matching. */
+  category?: string;
   tags: string[];
   sources?: { title: string; url: string }[];
-  featureMovieId?: number; // TMDB movie id used for the post's hero/OG image
+  /** Preferred editorial cover image; TMDB remains a legacy fallback during migration. */
+  coverImage?: ArticleImage;
+  featureMovieId?: number;
   sections: BlogSection[];
 };
 
@@ -29,6 +47,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "Where to watch Michael (2026), what its box-office figures show, and why its record-breaking run matters.",
     publishedDate: "2026-08-04",
     updatedDate: "2026-12-01",
+    category: "Film & Box Office",
     tags: ["where to watch", "biopic", "box office"],
     featureMovieId: 936075,
     sources: [
@@ -64,6 +83,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record does—and does not—mean.",
     publishedDate: "2026-08-04",
     updatedDate: "2026-12-01",
+    category: "Film & Box Office",
     tags: ["box office", "spider-man", "news"],
     featureMovieId: 969681,
     sources: [
@@ -97,6 +117,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "A refreshed guide to the official home-viewing options for four 2026 releases, with a reminder that streaming catalogues differ by country.",
     publishedDate: "2026-08-03",
     updatedDate: "2026-12-01",
+    category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide"],
     featureMovieId: 1368337,
     sources: [
@@ -137,6 +158,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "Both 2026 superhero films have moved beyond their opening theatrical windows. Here are the officially announced digital options and the regional availability caveats.",
     publishedDate: "2026-08-03",
     updatedDate: "2026-12-01",
+    category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide"],
     featureMovieId: 969681,
     sources: [
@@ -171,6 +193,7 @@ export const BLOG_POSTS: BlogPost[] = [
     description: "A careful guide to three classic horror films with documented US public-domain histories, and why the exact version and country still matter.",
     publishedDate: "2026-08-03",
     updatedDate: "2026-12-01",
+    category: "Film History",
     tags: ["public domain", "horror", "classic movies"],
     featureMovieId: 963,
     sources: [
