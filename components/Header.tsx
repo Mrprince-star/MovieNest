@@ -50,7 +50,7 @@ export default function Header() {
             <Link href="/tv" aria-current={isActive('/tv') ? 'page' : undefined} className={navClass('/tv')}>TV Series</Link>
             <div className="group relative">
               <Link href="/genres" aria-haspopup="true" aria-current={isActive('/genres') ? 'page' : undefined} className={navClass('/genres')}>Genres</Link>
-              <div className="absolute left-0 top-full hidden w-96 pt-3 group-hover:block group-focus-within:block">
+              <div className="absolute left-0 top-full z-20 hidden w-96 pt-3 group-hover:block group-focus-within:block">
                 <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-lg border border-gold/15 bg-panel p-4 shadow-xl">
                   {GENRE_LIST.map((g) => (
                     <Link key={g.id} href={`/genres/${g.id}`} className="py-1 text-sm text-bone/70 transition-colors hover:text-gold">
