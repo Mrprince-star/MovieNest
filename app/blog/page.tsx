@@ -17,8 +17,8 @@ export default async function BlogIndexPage() {
 
   const postsWithImages = await Promise.all(
     posts.map(async (post) => {
-      let image = '/placeholder-backdrop.svg';
-      if (post.featureMovieId) {
+      let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
+      if (!post.coverImage && post.featureMovieId) {
         const movie = await getDetails('movie', String(post.featureMovieId));
         if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
         else if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w500');
@@ -57,7 +57,7 @@ export default async function BlogIndexPage() {
               <div className="flex flex-1 flex-col p-4 sm:p-5">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold/90 sm:text-xs">
-                    {post.tags[0] ?? 'MovieNest'}
+                    {post.category ?? post.tags[0] ?? 'MovieNest'}
                   </span>
                   <time dateTime={post.updatedDate ?? post.publishedDate} className="text-[11px] font-mono text-slate-soft">
                     {post.updatedDate ? 'Updated' : 'Published'} {new Date(post.updatedDate ?? post.publishedDate).toLocaleDateString('en-US', {
