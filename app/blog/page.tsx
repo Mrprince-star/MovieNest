@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import BlogArchivePagination from '@/components/BlogArchivePagination';
-import { BLOG_BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
+import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
 type Props = { searchParams: Promise<{ page?: string }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
