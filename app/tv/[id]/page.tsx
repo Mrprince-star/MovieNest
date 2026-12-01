@@ -66,14 +66,14 @@ export default async function TVDetailPage({ params }: Props) {
       <div className="relative">
         {show.backdrop_path && (
           <div className="absolute inset-0 h-96 overflow-hidden">
-            <Image src={IMG.backdrop(show.backdrop_path)} alt="" fill className="object-cover opacity-25" />
+            <Image src={IMG.backdrop(show.backdrop_path)} alt="" fill sizes="100vw" className="object-cover opacity-25" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/90 to-ink/40" />
           </div>
         )}
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 grid md:grid-cols-[280px_1fr] gap-8">
           <div className="glass-card rounded-xl overflow-hidden aspect-[2/3] relative shrink-0 w-full max-w-[280px]">
-            <Image src={IMG.poster(show.poster_path)} alt={show.name} fill className="object-cover" />
+            <Image src={IMG.poster(show.poster_path)} alt={show.name} fill sizes="(max-width: 767px) min(280px, 80vw), 280px" className="object-cover" />
           </div>
 
           <div>
