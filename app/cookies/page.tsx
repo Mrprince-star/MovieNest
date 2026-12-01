@@ -107,7 +107,7 @@ export default function CookiesPage() {
             We may update this policy when site technologies, analytics settings, advertising
             arrangements or legal requirements change. The effective date above identifies the
             current version. Questions can be sent to
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold"> ${SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
             or through our <Link href="/contact" className="text-gold">Contact page</Link>.
           </p>
         </section>
