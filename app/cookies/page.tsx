@@ -35,16 +35,16 @@ export default function CookiesPage() {
         <section>
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">2. Essential Site Storage</h2>
           <p>
-            MovieNest uses browser local storage for two site features. The watchlist stores the
-            titles you choose to save on your device; it is not a cloud account and does not sync
-            between devices. A separate consent preference record remembers whether you allowed
-            optional analytics and when you made that choice. These records are stored in your
-            browser and can be cleared through your browser's site-data controls.
+            MovieNest uses browser local storage for two purposes. A consent preference record
+            remembers whether you allowed optional Analytics and when you made that choice. The
+            watchlist stores titles only when you choose to save them; it is a user-requested feature,
+            not a cloud account, and it does not sync between devices. These records are stored in
+            your browser and can be cleared through your browser's site-data controls.
           </p>
           <p>
-            Essential storage is used to provide features you request and to remember your privacy
-            choice. The watchlist may be lost if you clear site data, change browser profiles or use
-            another device.
+            The consent record allows the site to remember your privacy choice. Watchlist storage is
+            used when you deliberately use the watchlist feature. Your watchlist may be lost if you
+            clear site data, change browser profiles or use another device.
           </p>
         </section>
 
