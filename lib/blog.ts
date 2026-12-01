@@ -37,7 +37,12 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-01",
     category: "Film & Box Office",
     tags: ["where to watch", "biopic", "box office"],
-    featureMovieId: 936075,
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg',
+      alt: 'Michael (2026) film backdrop featuring Jaafar Jackson as Michael Jackson',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/936075-michael',
+    },
     sources: [
       { title: "STARZ — Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
       { title: "Box Office Mojo — Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
@@ -54,7 +59,12 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-01",
     category: "Film & Box Office",
     tags: ["box office", "spider-man", "news"],
-    featureMovieId: 969681,
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/jenQoCLJ4FEfFGZS13op91jlxjy.jpg',
+      alt: 'Spider-Man in an action scene from Spider-Man: Brand New Day',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/969681-spider-man-brand-new-day',
+    },
     sources: [
       { title: "Reuters — Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
       { title: "Sony Group — Spider-Man: Brand New Day box-office announcement", url: "https://www.sony.com/en/SonyInfo/blog/2026/08/04/" },
@@ -71,7 +81,12 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-01",
     category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide"],
-    featureMovieId: 1368337,
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/m3Pom6pbD51bBv3syz8NMHda3fz.jpg',
+      alt: 'The Odyssey (2026) film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1368337-the-odyssey',
+    },
     sources: [
       { title: "Universal Pictures Home Entertainment — The Odyssey release announcement", url: "https://www.universalpicturesathome.com/press-release/the-odyssey-press-release" },
       { title: "Amazon — The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
@@ -89,7 +104,12 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-01",
     category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide"],
-    featureMovieId: 969681,
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/54KIfdTEzOliHDKx0OkzYGqAICx.jpg',
+      alt: 'Supergirl (2026) film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1081003-supergirl',
+    },
     sources: [
       { title: "Sony Pictures — Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
       { title: "Sony Pictures CEEMA — regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
@@ -105,7 +125,14 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-01",
     category: "Film History",
     tags: ["public domain", "horror", "classic movies"],
-    featureMovieId: 963,
+    coverImage: {
+      src: 'https://upload.wikimedia.org/wikipedia/commons/2/2d/The_Phantom_of_the_Opera_%281925%29.jpg',
+      alt: 'Original 1925 theatrical poster for The Phantom of the Opera',
+      caption: '1925 film poster by Universal Pictures. Wikimedia Commons identifies this file as public domain in the United States.',
+      sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).jpg',
+      licenseName: 'Public domain (US)',
+      licenseUrl: 'https://commons.wikimedia.org/wiki/File:The_Phantom_of_the_Opera_(1925).jpg#Licensing',
+    },
     sources: [
       { title: "Library of Congress — Copyright Horror Stories (Night of the Living Dead)", url: "https://blogs.loc.gov/copyright/2020/10/copyright-horror-stories/" },
       { title: "Library of Congress — Night of the Living Dead copyright record", url: "https://www.loc.gov/item/91783945/" },
