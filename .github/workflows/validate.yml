@@ -24,6 +24,9 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Enforce no em dashes in site content
+        run: npm run check:no-em-dash
+
       - name: Build Next.js application
         run: npm run build
         env:
