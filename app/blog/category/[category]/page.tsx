@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import BlogArchiveList from '@/components/BlogArchiveList';
-import { getAllPosts, getCategories } from '@/lib/blog';
+import { getAllPosts, getCategories, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -13,7 +13,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const item = getCategories().find((entry) => entry.slug === category);
-  return item ? { title: `${item.name} Articles`, description: `MovieNest articles filed under ${item.name}.`, alternates: { canonical: `/blog/category/${category}` } } : {};
+  return item ? {
+    title: `${item.name} Articles`,
+    description: `MovieNest articles filed under ${item.name}.`,
+    alternates: { canonical: `/blog/category/${category}` },
+    robots: {
+      index: item.count >= MIN_INDEXABLE_ARCHIVE_POSTS,
+      follow: true,
+      googleBot: { index: item.count >= MIN_INDEXABLE_ARCHIVE_POSTS, follow: true },
+    },
+  } : {};
 }
 
 export default async function CategoryArchivePage({ params }: Props) {
