@@ -51,13 +51,12 @@ export const metadata: Metadata = {
   },
 };
 
-const organizationJsonLd = {
+const ownerJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE.name,
+  '@type': 'Person',
+  name: 'Prince Theophilus',
   url: SITE.url,
-  logo: `${SITE.url}/logo.png`,
-  description: SITE.description,
+  description: 'Individual owner and operator of MovieNest, based in Nigeria.',
   sameAs: [SITE.telegramUrl],
 };
 
@@ -66,6 +65,10 @@ const websiteJsonLd = {
   '@type': 'WebSite',
   name: SITE.name,
   url: SITE.url,
+  publisher: {
+    '@type': 'Person',
+    name: 'Prince Theophilus',
+  },
   potentialAction: {
     '@type': 'SearchAction',
     target: {
@@ -82,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ownerJsonLd) }}
         />
         <script
           type="application/ld+json"
