@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       <div className={`mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${heroImage ? '-mt-16 relative' : 'pt-12'}`}>
-        <Link href="/blog" className="text-sm text-gold hover:text-gold-light mb-6 inline-block">
+        <Link href="/blog" className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/5 px-3.5 py-2 text-sm text-bone/80 transition-colors hover:border-gold/60 hover:bg-gold/10 hover:text-gold">
           ← Back to Blog
         </Link>
 
