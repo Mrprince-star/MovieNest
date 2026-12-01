@@ -58,9 +58,9 @@ export default function CookiesPage() {
           </p>
           <p>
             If you later withdraw permission, MovieNest updates the Google consent state and disables
-            further Analytics collection. Your choice is remembered in your browser. You can change
-            it at any time by selecting “Cookie Settings” in the website footer. If browser storage
-            is unavailable or cleared, you may be asked to make a choice again.
+            further Analytics collection. Your choice is remembered in your browser for up to 180 days.
+            You can change it at any time by selecting “Cookie Settings” in the website footer. If
+            browser storage is unavailable or cleared, you may be asked to make a choice again.
           </p>
           <p>
             When enabled, Google Analytics may use cookies or similar technologies and process
