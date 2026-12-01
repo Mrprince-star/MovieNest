@@ -12,8 +12,8 @@ export default async function RelatedArticles({ posts, title = 'Related Articles
   if (posts.length === 0) return null;
 
   const cards = await Promise.all(posts.slice(0, 6).map(async (post) => {
-    let image = '/placeholder-backdrop.svg';
-    if (post.featureMovieId) {
+    let image = post.coverImage?.src ?? '/placeholder-backdrop.svg';
+    if (!post.coverImage && post.featureMovieId) {
       const movie = await getDetails('movie', String(post.featureMovieId));
       if (movie?.poster_path) image = IMG.poster(movie.poster_path, 'w342');
       else if (movie?.backdrop_path) image = IMG.backdrop(movie.backdrop_path, 'w780');
