@@ -84,11 +84,28 @@ export default function AboutPage() {
             The Movie Database (TMDB). This product uses the TMDB API but is not endorsed or certified
             by TMDB. TMDB does not sponsor or endorse MovieNest.
           </p>
+          <div className="flex flex-col gap-3 rounded-xl border border-gold/10 bg-panel/40 p-4 sm:flex-row sm:items-center">
+            <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" aria-label="The Movie Database website">
+              <img
+                src="https://www.themoviedb.org/assets/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg"
+                alt="The Movie Database (TMDB)"
+                width="140"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                className="h-10 w-auto object-contain"
+              />
+            </a>
+            <p className="text-sm">
+              This product uses the TMDB API but is not endorsed or certified by TMDB.
+              <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" className="ml-1 text-gold">Visit TMDB</a>.
+              See TMDB's <a href="https://www.themoviedb.org/about/logos-attribution" target="_blank" rel="noopener noreferrer" className="text-gold">official logo and attribution guidelines</a>.
+            </p>
+          </div>
           <p>
             TMDB data and images are subject to TMDB's own terms, attribution rules and applicable
             licences. Our use of TMDB material is not a claim of ownership, and this notice does not
-            replace any permission or commercial licence that may be required. For more information,
-            visit <a href="https://www.themoviedb.org" target="_blank" rel="noopener noreferrer" className="text-gold">The Movie Database</a>.
+            replace any permission or commercial licence that may be required.
           </p>
         </section>
 
