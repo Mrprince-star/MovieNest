@@ -29,9 +29,9 @@ export default function Shelf({ id, heading, items, seeAllHref, fallbackMediaTyp
         {seeAllHref && (
           <Link
             href={seeAllHref}
-            className="inline-flex items-center gap-1 rounded-full bg-gold/15 border border-gold/50 px-4 py-1.5 text-sm font-semibold text-gold hover:bg-gold hover:text-ink transition-colors"
+            className="section-link"
           >
-            See all →
+            See all <span aria-hidden="true">→</span>
           </Link>
         )}
       </div>
