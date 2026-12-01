@@ -43,7 +43,7 @@ export function toTVGenreId(movieGenreId: number): number | null {
   return MOVIE_TO_TV_GENRE[movieGenreId] ?? null;
 }
 
-function normalizeTMDBText(value: unknown): unknown {
+function normalizeTMDBText(value: any): any {
   if (typeof value === 'string') return value.replaceAll('\u2014', ' - ');
   if (Array.isArray(value)) return value.map(normalizeTMDBText);
   if (value && typeof value === 'object') {
