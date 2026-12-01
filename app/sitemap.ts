@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/config';
 import { GENRE_LIST, getPopular, getTrending } from '@/lib/tmdb';
-import { getAllPosts, getCategories, getTags, getArchives } from '@/lib/blog';
+import { getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 export const revalidate = 3600;
 
@@ -53,7 +53,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const latestUpdate = (matchingPosts: typeof posts) =>
     new Date(Math.max(...matchingPosts.map((post) => new Date(post.updatedDate ?? post.publishedDate).getTime())));
 
-  const categoryRoutes = getCategories().map((item) => {
+  const categoryRoutes = getCategories().filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS).map((item) => {
     const matchingPosts = posts.filter((post) => post.category === item.name);
     return {
       url: `${SITE.url}/blog/category/${item.slug}`,
@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  const tagRoutes = getTags().map((item) => {
+  const tagRoutes = getTags().filter((item) => item.count >= MIN_INDEXABLE_ARCHIVE_POSTS).map((item) => {
     const matchingPosts = posts.filter((post) => post.tags.includes(item.name));
     return {
       url: `${SITE.url}/blog/tag/${item.slug}`,
