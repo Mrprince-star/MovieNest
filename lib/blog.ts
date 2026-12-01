@@ -57,7 +57,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "If you are looking for the film at home, first decide whether you want a one-off digital rental or purchase, or a subscription service. Then confirm the exact title, price and territory on the retailer's own page. Our <a href='/movies/936075' class='text-gold hover:text-gold-light'>Michael movie page</a> brings together its cast and trailer information; it is not a substitute for checking a local licensed viewing service."
       ] }
     ]
-  }
+  },
   {
     slug: "spider-man-brand-new-day-box-office-record-avengers-endgame",
     title: "Spider-Man: Brand New Day Beat Avengers: Endgame's Domestic Opening Record",
