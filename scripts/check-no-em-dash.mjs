@@ -28,7 +28,7 @@ async function scan(directory) {
 await scan(root);
 if (violations.length) {
   console.error('Em dashes are not allowed in MovieNest text files:');
-  for (const item of violations) console.error(\`- \${item.file}:\${item.line}\`);
+  for (const item of violations) console.error('- ' + item.file + ':' + item.line);
   process.exitCode = 1;
 } else {
   console.log('No em dashes found in MovieNest text files.');
