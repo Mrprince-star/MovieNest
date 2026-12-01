@@ -2,9 +2,7 @@
 // Add a new article by creating a matching .mdx file and registering its metadata here.
 
 export type ArticleImage = {
-  /** Local /public path or an approved remote image URL. */
   src: string;
-  /** Describe the visible image; do not use the caption as alt text. */
   alt: string;
   caption?: string;
   creator?: string;
@@ -23,7 +21,7 @@ export type BlogPost = {
   tags: string[];
   sources?: { title: string; url: string }[];
   coverImage?: ArticleImage;
-  /** Legacy TMDB image fallback; remove when editorial cover art is supplied. */
+  /** Legacy TMDB image fallback; remove after editorial cover art is supplied. */
   featureMovieId?: number;
 };
 
@@ -119,35 +117,56 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export function getAllPosts(): BlogPost[] {
   return [...BLOG_POSTS].sort(
-    (a, b) =>
-      new Date(b.publishedDate).getTime() -
-      new Date(a.publishedDate).getTime()
+    (a, b) => new Date(b.publishedDate).getTime() - new Date(a.publishedDate).getTime()
   );
 }
 
 export function getRelatedPosts(currentSlug: string, limit = 6): BlogPost[] {
   const current = getPostBySlug(currentSlug);
   if (!current) return [];
-
   return getAllPosts()
     .filter((post) => post.slug !== currentSlug)
     .map((post) => ({
       post,
-      relevance: post.tags.reduce(
-        (score, tag) => score + (current.tags.includes(tag) ? 1 : 0),
-        0
-      ),
+      relevance: post.tags.reduce((score, tag) => score + (current.tags.includes(tag) ? 1 : 0), 0),
     }))
     .filter(({ relevance }) => relevance > 0)
-    .sort(
-      (a, b) =>
-        b.relevance - a.relevance ||
-        new Date(b.post.publishedDate).getTime() - new Date(a.post.publishedDate).getTime()
-    )
+    .sort((a, b) => b.relevance - a.relevance || new Date(b.post.publishedDate).getTime() - new Date(a.post.publishedDate).getTime())
     .slice(0, limit)
     .map(({ post }) => post);
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
+export function slugifyArchiveLabel(value: string): string {
+  return value.toLowerCase().trim().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
+export function getCategories() {
+  const counts = new Map<string, number>();
+  for (const post of BLOG_POSTS) {
+    if (post.category) counts.set(post.category, (counts.get(post.category) ?? 0) + 1);
+  }
+  return [...counts.entries()].map(([name, count]) => ({ name, slug: slugifyArchiveLabel(name), count })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getTags() {
+  const counts = new Map<string, number>();
+  for (const post of BLOG_POSTS) for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts.entries()].map(([name, count]) => ({ name, slug: slugifyArchiveLabel(name), count })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+export function getArchives() {
+  const counts = new Map<string, number>();
+  for (const post of BLOG_POSTS) {
+    const date = new Date(post.publishedDate);
+    const key = `${date.getUTCFullYear()}/${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return [...counts.entries()].map(([key, count]) => {
+    const [year, month] = key.split('/');
+    return { year, month, count };
+  }).sort((a, b) => b.year.localeCompare(a.year) || b.month.localeCompare(a.month));
 }
