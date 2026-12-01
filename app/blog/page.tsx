@@ -3,9 +3,8 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
-
-const PAGE_SIZE = 12;
+import BlogArchivePagination from '@/components/BlogArchivePagination';
+import { BLOG_BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
 type Props = { searchParams: Promise<{ page?: string }> };
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
@@ -22,10 +21,10 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const { page: pageParam } = await searchParams;
   const currentPage = Math.max(1, Number.parseInt(pageParam ?? '1', 10) || 1);
   const posts = getAllPosts();
-  const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(posts.length / BLOG_PAGE_SIZE));
   if (currentPage > totalPages) notFound();
 
-  const pagePosts = posts.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+  const pagePosts = posts.slice((currentPage - 1) * BLOG_PAGE_SIZE, currentPage * BLOG_PAGE_SIZE);
   const featured = currentPage === 1 ? pagePosts[0] : undefined;
   const listPosts = featured ? pagePosts.slice(1) : pagePosts;
   // Blog archives use editorial cover art when supplied, otherwise a local placeholder.
@@ -76,15 +75,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
             </div>
           </section>
 
-          {totalPages > 1 && (
-            <nav aria-label="Blog pagination" className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-gold/10 pt-5">
-              <Link aria-disabled={currentPage === 1} tabIndex={currentPage === 1 ? -1 : 0} className={`rounded-lg border border-gold/20 px-4 py-2 text-sm ${currentPage === 1 ? 'pointer-events-none opacity-40' : 'text-bone hover:border-gold hover:text-gold'}`} href={currentPage === 2 ? '/blog' : `/blog?page=${currentPage - 1}`}>← Previous</Link>
-              <div className="flex flex-wrap items-center gap-2">
-                {Array.from({ length: totalPages }, (_, index) => index + 1).map((number) => <Link key={number} aria-current={number === currentPage ? 'page' : undefined} href={number === 1 ? '/blog' : `/blog?page=${number}`} className={`grid h-9 min-w-9 place-items-center rounded-lg border px-3 text-sm ${number === currentPage ? 'border-gold bg-gold/10 text-gold' : 'border-gold/15 text-bone/70 hover:border-gold hover:text-gold'}`}>{number}</Link>)}
-              </div>
-              <Link aria-disabled={currentPage === totalPages} tabIndex={currentPage === totalPages ? -1 : 0} className={`rounded-lg border border-gold/20 px-4 py-2 text-sm ${currentPage === totalPages ? 'pointer-events-none opacity-40' : 'text-bone hover:border-gold hover:text-gold'}`} href={`/blog?page=${currentPage + 1}`}>Next →</Link>
-            </nav>
-          )}
+          <BlogArchivePagination basePath="/blog" currentPage={currentPage} totalPages={totalPages} />
         </div>
 
         <aside className="space-y-6">
