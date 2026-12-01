@@ -20,7 +20,6 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
-    [key: string]: unknown;
   }
 }
 
@@ -104,7 +103,8 @@ export default function CookieConsent() {
       return;
     }
 
-    (window as unknown as Record<string, unknown>)[`ga-disable-${SITE.gaMeasurementId}`] = false;
+    const gaDisabledKey = `ga-disable-${SITE.gaMeasurementId}`;
+    (window as unknown as Record<string, unknown>)[gaDisabledKey] = false;
     const scriptId = 'movienest-google-analytics';
     const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
 
