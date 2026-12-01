@@ -197,7 +197,7 @@ export default function TermsPage() {
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">14. Contact</h2>
           <p>
             Questions about these Terms may be sent to Prince Theophilus at
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}
             or through our <Link href="/contact" className="text-gold">Contact page</Link>.
           </p>
         </section>
