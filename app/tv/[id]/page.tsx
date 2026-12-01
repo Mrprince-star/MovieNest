@@ -10,17 +10,18 @@ import ShareButtons from '@/components/ShareButtons';
 
 export const revalidate = 3600;
 
-type Props = { params: { id: string } };
+type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const show = await getDetails('tv', params.id);
+  const { id } = await params;
+  const show = await getDetails('tv', id);
   if (!show) return {};
   const year = show.first_air_date ? new Date(show.first_air_date).getFullYear() : '';
   return {
     title: `${show.name} (${year}) — Review & Info`,
     description: show.overview?.slice(0, 155),
     alternates: {
-      canonical: `/tv/${params.id}`,
+      canonical: `/tv/${id}`,
     },
     openGraph: {
       title: `${show.name} (${year})`,
@@ -31,10 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function TVDetailPage({ params }: Props) {
-  const show = await getDetails('tv', params.id);
+  const { id } = await params;
+  const show = await getDetails('tv', id);
   if (!show) notFound();
 
-  const showId = Number(params.id);
+  const showId = Number(id);
   const catalogEntry = findCatalogEntry('tv', showId);
   const year = show.first_air_date ? new Date(show.first_air_date).getFullYear() : null;
   const trailer = show.videos?.results?.find(

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CookieSettingsButton from '@/components/CookieSettingsButton';
 import { SITE } from '@/lib/config';
 
 export default function Footer() {
@@ -11,6 +12,7 @@ export default function Footer() {
             MOVIE<span className="gold-text">NEST</span>
           </p>
           <p className="text-slate-soft">{SITE.brandTagline}</p>
+          <p className="text-xs text-slate-soft mt-3">Independently operated by Prince Theophilus, Nigeria.</p>
         </div>
         <div>
           <p className="text-gold mb-3 font-medium">Browse</p>
@@ -36,16 +38,18 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <p className="text-gold mb-3 font-medium">Legal</p>
+          <p className="text-gold mb-3 font-medium">Policies</p>
           <ul className="space-y-2 text-bone/70">
             <li><Link href="/privacy" className="hover:text-gold">Privacy Policy</Link></li>
+            <li><Link href="/cookies" className="hover:text-gold">Cookie Policy</Link></li>
             <li><Link href="/terms" className="hover:text-gold">Terms of Service</Link></li>
-            <li><Link href="/dmca" className="hover:text-gold">DMCA / Copyright</Link></li>
+            <li><Link href="/dmca" className="hover:text-gold">Copyright / Takedown</Link></li>
+            <li><CookieSettingsButton /></li>
           </ul>
         </div>
       </div>
       <div className="border-t border-gold/10 py-6 text-center text-xs text-slate-soft">
-        © {new Date().getFullYear()} {SITE.name}. Movie data and images provided by TMDB. All rights to underlying films and shows belong to their respective owners.
+        © {new Date().getFullYear()} {SITE.name}. Movie and television data and images are provided in part by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. All rights in third-party films and shows belong to their respective owners.
       </div>
     </footer>
   );
