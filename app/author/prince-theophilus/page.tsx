@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
+import RelatedArticles from '@/components/RelatedArticles';
 import { AUTHOR } from '@/lib/author';
 import { SITE } from '@/lib/config';
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 
 export default function AuthorPage() {
   const posts = getAllPosts();
+  const featuredPosts = posts.slice(0, 6);
   const profileUrl = `${SITE.url}${AUTHOR.profilePath}`;
   const personJsonLd = {
     '@context': 'https://schema.org',
@@ -84,20 +86,14 @@ export default function AuthorPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="font-display text-3xl tracking-wide text-gold mb-5">Articles by Prince</h2>
-          <div className="space-y-4">
-            {posts.map((post) => (
-              <article key={post.slug} className="border-b border-gold/10 pb-4">
-                <p className="text-xs text-slate-soft mb-2">
-                  {new Date(post.publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}
-                </p>
-                <h3 className="text-lg text-bone hover:text-gold">
-                  <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                </h3>
-                <p className="text-sm text-bone/65 mt-2">{post.description}</p>
-              </article>
-            ))}
-          </div>
+          <RelatedArticles posts={featuredPosts} title="Latest Articles by Prince" />
+          {posts.length > 6 && (
+            <div className="mt-7 text-center">
+              <Link href="/blog" className="inline-flex text-sm text-gold hover:text-gold-light underline underline-offset-4">
+                View all articles
+              </Link>
+            </div>
+          )}
         </section>
       </div>
     </div>
