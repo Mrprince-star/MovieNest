@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import BlogArchiveList from '@/components/BlogArchiveList';
-import { getAllPosts, getTags } from '@/lib/blog';
+import { getAllPosts, getTags, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 type Props = { params: Promise<{ tag: string }> };
 
@@ -13,7 +13,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag } = await params;
   const item = getTags().find((entry) => entry.slug === tag);
-  return item ? { title: `Articles tagged ${item.name}`, description: `MovieNest articles tagged ${item.name}.`, alternates: { canonical: `/blog/tag/${tag}` } } : {};
+  return item ? {
+    title: `Articles tagged ${item.name}`,
+    description: `MovieNest articles tagged ${item.name}.`,
+    alternates: { canonical: `/blog/tag/${tag}` },
+    robots: {
+      index: item.count >= MIN_INDEXABLE_ARCHIVE_POSTS,
+      follow: true,
+      googleBot: { index: item.count >= MIN_INDEXABLE_ARCHIVE_POSTS, follow: true },
+    },
+  } : {};
 }
 
 export default async function TagArchivePage({ params }: Props) {
