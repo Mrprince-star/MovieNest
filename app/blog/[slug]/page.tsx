@@ -2,11 +2,12 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { getAllPosts, getPostBySlug } from '@/lib/blog';
+import { getAllPosts, getPostBySlug, getRelatedPosts } from '@/lib/blog';
 import { getDetails, IMG } from '@/lib/tmdb';
 import { SITE } from '@/lib/config';
 import { AUTHOR } from '@/lib/author';
 import ShareButtons from '@/components/ShareButtons';
+import RelatedArticles from '@/components/RelatedArticles';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -62,6 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
+  const relatedPosts = getRelatedPosts(post.slug, 6);
 
   let heroImage: string | null = null;
   if (post.featureMovieId) {
@@ -169,6 +171,10 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="border-t border-gold/10 pt-6">
           <ShareButtons url={`${SITE.url}/blog/${post.slug}`} title={post.title} />
         </div>
+
+        {relatedPosts.length > 0 && (
+          <RelatedArticles posts={relatedPosts} title="Related Articles" />
+        )}
       </div>
     </div>
   );

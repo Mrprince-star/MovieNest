@@ -272,6 +272,29 @@ export function getAllPosts(): BlogPost[] {
   );
 }
 
+export function getRelatedPosts(currentSlug: string, limit = 6): BlogPost[] {
+  const current = getPostBySlug(currentSlug);
+  if (!current) return [];
+
+  return getAllPosts()
+    .filter((post) => post.slug !== currentSlug)
+    .map((post) => ({
+      post,
+      relevance: post.tags.reduce(
+        (score, tag) => score + (current.tags.includes(tag) ? 1 : 0),
+        0
+      ),
+    }))
+    .filter(({ relevance }) => relevance > 0)
+    .sort(
+      (a, b) =>
+        b.relevance - a.relevance ||
+        new Date(b.post.publishedDate).getTime() - new Date(a.post.publishedDate).getTime()
+    )
+    .slice(0, limit)
+    .map(({ post }) => post);
+}
+
 export function getPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }

@@ -16,7 +16,7 @@ export default function PrivacyPage() {
 
       <div className="prose prose-invert max-w-none text-bone/80 leading-relaxed space-y-6">
         <p>
-          This Privacy Policy explains how MovieNest (“MovieNest”, “we”, “us” or “our”) handles
+          This Privacy Policy explains how MovieNest handles
           information when you visit or interact with movienest.faithfulbiz.com.ng. MovieNest is
           independently operated by Prince Theophilus, an individual based in Nigeria. It is not
           presented as a registered company.
