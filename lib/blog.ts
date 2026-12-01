@@ -33,7 +33,9 @@ export const BLOG_POSTS: BlogPost[] = [
     featureMovieId: 936075,
     sources: [
       { title: "STARZ — Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
-      { title: "The Numbers — Michael (2026) box office", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
+      { title: "Box Office Mojo — Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
+      { title: "Box Office Mojo — Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
+      { title: "The Numbers — Michael (2026) home-entertainment release", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
       { title: "Tom's Guide — Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
     ],
     sections: [
@@ -45,7 +47,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "Those are US release details, not a promise that the same services or dates apply in Nigeria. Streaming rights are licensed territory by territory, and a title appearing on a US service page does not establish that it is available in another country. Check the catalogue and storefront shown in your own region before subscribing or paying to rent."
       ] },
       { heading: "How big was its box-office run?", paragraphs: [
-        "The Numbers lists Michael at approximately $1.021 billion worldwide: about $372.3 million in the United States and Canada and $649.1 million internationally. Its reported domestic opening weekend was about $97.2 million. Those figures place it ahead of Bohemian Rhapsody's roughly $911 million worldwide total and make Michael the highest-grossing music biopic in the current box-office records.",
+        "Box Office Mojo's current all-release figures put Michael at approximately $1.029 billion worldwide: about $372.3 million in the United States and Canada and $656.4 million internationally. Its reported domestic opening weekend was about $97.2 million. For comparison, Box Office Mojo lists Bohemian Rhapsody at approximately $911.1 million worldwide. Box-office databases can differ slightly as territories and re-releases are reconciled, so these are tracker figures rather than audited studio accounts.",
         "The distinction matters: the film's achievement is not simply that it earned a billion dollars. It converted a story centred on one globally recognised performer and an exceptionally familiar catalogue of songs into a major theatrical event across many markets. The international share of its reported gross is also substantial, showing that its audience was not confined to North America."
       ] },
       { heading: "A box-office record is not the same as a critical consensus", paragraphs: [
