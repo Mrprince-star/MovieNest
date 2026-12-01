@@ -54,7 +54,7 @@ export default function DMCAPage() {
           <p>
             If you are a copyright owner or authorised representative and believe that content on
             MovieNest infringes your rights, email
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}
             with the subject “Copyright Notice”. Please include enough information for us to identify
             and assess the material:
           </p>
