@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!show) return {};
   const year = show.first_air_date ? new Date(show.first_air_date).getFullYear() : '';
   return {
-    title: `${show.name} (${year}) — Review & Info`,
+    title: `${show.name} (${year}): Review & Info`,
     description: show.overview?.slice(0, 155),
     alternates: {
       canonical: `/tv/${id}`,
@@ -99,7 +99,7 @@ export default async function TVDetailPage({ params }: Props) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
                 >
-                  Download — {catalogEntry.source}
+                  Download: {catalogEntry.source}
                 </a>
               ) : (
                 <a
