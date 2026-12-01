@@ -140,9 +140,9 @@ export default function PrivacyPage() {
           </p>
           <p>
             You can learn how Google uses information from sites and apps that use its services at
-            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-gold"> How Google uses information from sites or apps that use its services</a>.
+            <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-gold">How Google uses information from sites or apps that use its services</a>.{' '}
             Google advertising settings and controls may also be available through
-            <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-gold"> My Ad Center</a>.
+            <a href="https://myadcenter.google.com/" target="_blank" rel="noopener noreferrer" className="text-gold">My Ad Center</a>.
           </p>
         </section>
 
@@ -206,8 +206,8 @@ export default function PrivacyPage() {
           </p>
           <p>
             Visitors in Nigeria may have rights under the Nigeria Data Protection Act 2023 and
-            applicable regulations. To make a request, email
-            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>
+            applicable regulations. To make a request, email{' '}
+            <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}
             with the subject “Privacy Request”. Please describe the request and provide enough
             information for us to locate the relevant interaction. We may need to verify your
             identity before acting. We will respond within the period required by applicable law.
@@ -244,8 +244,8 @@ export default function PrivacyPage() {
           <h2 className="font-display text-2xl tracking-wide text-gold mb-2">13. Contact the Website Owner</h2>
           <p>
             Privacy questions and requests should be directed to Prince Theophilus, owner of MovieNest,
-            at <a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a> or through our
-            <Link href="/contact" className="text-gold"> Contact page</Link>.
+            at{' '}<a href={`mailto:${SITE.contactEmail}`} className="text-gold">{SITE.contactEmail}</a>{' '}or through our{' '}
+            <Link href="/contact" className="text-gold">Contact page</Link>.
           </p>
         </section>
       </div>
