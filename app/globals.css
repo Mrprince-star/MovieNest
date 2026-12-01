@@ -71,3 +71,21 @@ body {
 .nest-texture {
   background-image: radial-gradient(ellipse at 30% 20%, rgba(201,161,92,0.14), transparent 55%);
 }
+
+
+/* Consistent secondary navigation across the site */
+@layer components {
+  .section-link {
+    @apply inline-flex min-h-9 items-center justify-center gap-1.5 rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-xs sm:text-sm font-semibold text-gold transition-colors duration-200 hover:border-gold hover:bg-gold hover:text-ink;
+  }
+
+  .back-link {
+    @apply inline-flex min-h-9 items-center gap-2 rounded-full border border-gold/20 px-3.5 py-2 text-sm text-bone/75 transition-colors duration-200 hover:border-gold/50 hover:bg-gold/10 hover:text-gold;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

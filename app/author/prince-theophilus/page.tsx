@@ -45,7 +45,7 @@ export default function AuthorPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <div className="max-w-3xl mx-auto">
-        <Link href="/blog" className="text-sm text-gold hover:text-gold-light">← Back to Blog</Link>
+        <Link href="/blog" className="back-link"><span aria-hidden="true">←</span> Back to blog</Link>
         <section className="mt-8 rounded-2xl border border-gold/15 bg-panel/50 p-6 sm:p-9">
           <div className="flex flex-col sm:flex-row items-start gap-6">
             <Image
