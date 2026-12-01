@@ -26,7 +26,7 @@ declare global {
 
 function applyConsent(preferences: ConsentPreferences) {
   const gaDisabledKey = `ga-disable-${SITE.gaMeasurementId}`;
-  window[gaDisabledKey] = !preferences.analytics;
+  (window as unknown as Record<string, unknown>)[gaDisabledKey] = !preferences.analytics;
 
   window.gtag?.('consent', 'update', {
     analytics_storage: preferences.analytics ? 'granted' : 'denied',
@@ -104,7 +104,7 @@ export default function CookieConsent() {
       return;
     }
 
-    window[`ga-disable-${SITE.gaMeasurementId}`] = false;
+    (window as unknown as Record<string, unknown>)[`ga-disable-${SITE.gaMeasurementId}`] = false;
     const scriptId = 'movienest-google-analytics';
     const existing = document.getElementById(scriptId) as HTMLScriptElement | null;
 
@@ -129,7 +129,7 @@ export default function CookieConsent() {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`;
     script.onload = () => {
       script.dataset.loaded = 'true';
-      if (window[gaDisabledKey] === true) return;
+      if ((window as unknown as Record<string, unknown>)[gaDisabledKey] === true) return;
       window.gtag?.('js', new Date());
       window.gtag?.('config', SITE.gaMeasurementId, { send_page_view: false });
       script.dataset.configured = 'true';
