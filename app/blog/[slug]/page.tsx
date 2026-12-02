@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
+import AvengersDoomsdayArticle from '@/content/avengers-doomsday-release-date-cast-story.mdx';
 import MichaelArticle from '@/content/michael-jackson-biopic-starz-streaming-date-billion-dollar-record.mdx';
 import SpiderManArticle from '@/content/spider-man-brand-new-day-box-office-record-avengers-endgame.mdx';
 import HomeViewingArticle from '@/content/where-to-watch-six-2026-movies-at-home.mdx';
@@ -13,6 +14,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'avengers-doomsday-release-date-cast-story': AvengersDoomsdayArticle,
   'michael-jackson-biopic-starz-streaming-date-billion-dollar-record': MichaelArticle,
   'spider-man-brand-new-day-box-office-record-avengers-endgame': SpiderManArticle,
   'where-to-watch-six-2026-movies-at-home': HomeViewingArticle,
