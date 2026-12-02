@@ -14,14 +14,14 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   // Nosferatu (1922)
   426: {
     review: [
-      "Nosferatu exists because of a legal loophole, and that history is almost as interesting as the film itself. German studio Prana Film adapted Bram Stoker's Dracula without securing the rights, renaming the count \"Orlok\" and shifting a few plot details in a doomed attempt to dodge a lawsuit. Stoker's widow sued anyway, won, and a court ordered every copy destroyed. A handful of prints survived in other countries, and because of how the original copyright was never properly enforced internationally, the film is now in the public domain in the US. It is free to watch precisely because someone once tried to erase it.",
+      "Nosferatu has an unusual legal history that is almost as interesting as the film itself. German studio Prana Film adapted Bram Stoker's Dracula without securing the rights, renaming the count \"Orlok\" and shifting a few plot details in a doomed attempt to dodge a lawsuit. Stoker's widow sued anyway, won, and a court ordered every copy destroyed. At least one copy survived and later resurfaced in the United States. The original 1922 film is generally treated as public domain in the United States, although that does not mean every restoration or added soundtrack is free of separate rights. Its survival after the German court's destruction order is part of the film's unusual history.",
       "Visually, it's still startling more than a century later. Director F.W. Murnau leaned on expressionist shadow-play rather than makeup or special effects. Count Orlok's silhouette climbing a staircase is one of the most copied images in horror cinema, referenced everywhere from Salem's Lot to SpongeBob. If you've only seen modern vampire films, this is the blueprint they're all quietly borrowing from.",
     ],
     faqs: [
       {
         question: "Is Nosferatu (1922) really public domain and legal to download?",
         answer:
-          "Yes. Due to how its original copyright was handled internationally after a lawsuit from Bram Stoker's estate, Nosferatu is recognized as public domain in the United States, meaning it can be freely and legally downloaded and shared.",
+          "The original 1922 film is generally treated as public domain in the United States, but its legal history is unusual. The Library of Congress explains that Dracula itself was public domain in the United States because required copies had not been deposited with the Copyright Office, which shaped the US legal context around the film. This does not clear later restorations, soundtracks, intertitles or every archive upload, and it does not establish the law in Nigeria. Check the exact file and applicable law before downloading or reusing it.",
       },
       {
         question: "Is Nosferatu the same story as Dracula?",
@@ -46,7 +46,7 @@ export const REVIEWS: Record<number, ReviewEntry> = {
       {
         question: "Is Metropolis actually free and legal to watch or download?",
         answer:
-          "Yes, Metropolis (1927) is in the public domain and can be legally downloaded and shared, which is why you can find it archived on sites like archive.org.",
+          "The Library of Congress explains that Metropolis' US copyright was restored in 1996 under the Uruguay Round Agreements Act after an earlier lapse. The original 1927 film entered the public domain again in the United States on January 1, 2023, when its 95-year term expired. New material in later editions, including some intertitles or music, can have separate rights. This US status does not establish the position in Nigeria or clear a particular archive file for reuse.",
       },
       {
         question: "Why do different versions of Metropolis have different lengths?",
@@ -64,19 +64,19 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   // Night of the Living Dead (1968)
   963: {
     review: [
-      "Night of the Living Dead is public domain by accident, not by design. That accident is why it's one of the most widely available horror films ever made. When distributor Walter Reade Organization changed the film's title before release, they dropped the copyright notice from the new prints. Under the copyright law of the time, that omission meant the film entered the public domain the moment it hit theaters. George Romero, its director, reportedly never saw a dime from its enormous and lasting popularity as a result.",
-      "The film itself essentially invented the modern zombie genre. The slow, shambling, flesh-eating undead did not really exist as a horror archetype before this film. Made on a shoestring budget in black and white, it's also been read by critics for decades as commentary on the social tensions of its era, though Romero himself was often cautious about confirming intentional messaging. Watch it for grainy, low-budget dread rather than gore. Its power lies in atmosphere and pacing, not spectacle.",
+      "Night of the Living Dead has an unusual US copyright history. The Library of Congress records that the original black-and-white version's copyright registration was cancelled because it was published before 1978 without a copyright notice. That explains why the original is generally treated as public domain in the United States. Later colorized versions have separate registrations, so the distinction matters when identifying a specific copy.",
+      "The film helped establish the modern zombie movie as audiences now recognise it. Its combination of a besieged group, escalating distrust and relentless undead attackers became a template that later horror filmmakers repeatedly revisited. Made on a shoestring budget in black and white, it has also been read by critics as commentary on the social tensions of its era, though Romero was cautious about confirming intentional messaging. Watch it for grainy, low-budget dread rather than gore. Its power lies in atmosphere and pacing, not spectacle.",
     ],
     faqs: [
       {
         question: "Why is Night of the Living Dead public domain?",
         answer:
-          "A copyright notice was accidentally omitted from prints when the distributor changed the film's title before release. Under the copyright rules in effect in 1968, that mistake caused the film to enter the public domain immediately.",
+          "The Library of Congress records that the original black-and-white film's US copyright registration was cancelled because it was published before 1978 without a copyright notice. The same record identifies later colorized versions with separate registrations. This is a US-specific history, not a clearance of every version or every country.",
       },
       {
         question: "Is it really free and legal to watch or download?",
         answer:
-          "Yes. Because of its public domain status, it can be legally downloaded, streamed, and shared without restriction, which is why it appears on so many free movie archives.",
+          "The original black-and-white film is treated as public domain in the United States following the notice issue recorded by the Library of Congress. Later colorized versions have separate registrations. This does not establish rights in Nigeria or confirm that every online copy can be downloaded, redistributed or reused.",
       },
       {
         question: "Did this movie invent the modern zombie genre?",
@@ -96,7 +96,7 @@ export const REVIEWS: Record<number, ReviewEntry> = {
       {
         question: "Is His Girl Friday really public domain and free to watch?",
         answer:
-          "Yes. Its copyright was not renewed after the required term, which under the copyright law of the time meant it fell into the public domain and can be legally downloaded and shared today.",
+          "Historical US public-domain references commonly describe the original film as having lost protection after its copyright was not renewed under the law then in force. That does not establish the status of every restoration, soundtrack or upload, or the law in Nigeria. Check the exact copy and applicable law before downloading or reusing it.",
       },
       {
         question: "Why does everyone talk so fast in this movie?",
@@ -115,13 +115,13 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   4808: {
     review: [
       "Charade is often called the best Hitchcock movie Alfred Hitchcock never actually made. It stars Cary Grant and Audrey Hepburn in a Paris set story that slides between comedy, romance, and genuine thriller tension, with a plot involving stolen money and a rotating cast of suspicious characters that keeps you guessing who to trust until the end.",
-      "What makes its public domain status notable is that this is a much glossier, later studio film than most public domain titles. It ended up free due to a clerical error, the copyright notice on early prints was missing the actual word Copyright, just showing the symbol and date, which under the law at the time was enough to invalidate the protection entirely.",
+      "What makes its public domain status notable is that this is a much glossier, later studio film than most public domain titles. Its original US copyright notice omitted the required word or symbol, a defect that caused the original film to enter the public domain in the United States. That conclusion does not automatically clear later editions, sound recordings or rights in other countries.",
     ],
     faqs: [
       {
         question: "Is Charade really public domain and legal to download?",
         answer:
-          "Yes. A printing error on its original copyright notice, missing the required word Copyright, caused it to enter the public domain despite being a major studio release.",
+          "Research on the film's original US release documents a defective copyright notice, which resulted in the original film entering the public domain in the United States. That does not automatically clear later editions, sound recordings or every country's rights. Check the exact version before downloading or reusing it.",
       },
       {
         question: "Why did such a big studio film end up public domain?",
@@ -140,13 +140,13 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   961: {
     review: [
       "The General is widely considered Buster Keaton's masterpiece, and by many critics one of the greatest films ever made, full stop. Keaton performed his own stunts, including sequences involving a full sized moving train, with no special effects trickery, which is part of why the physical comedy still holds up as genuinely impressive rather than dated.",
-      "It's loosely based on a real Civil War era locomotive chase, and while it did not do well on its initial release, its reputation has only grown over the decades. Like many silent films from this era, it fell into the public domain after its copyright was not renewed.",
+      "It's loosely based on a real Civil War era locomotive chase, and while it did not do well on its initial release, its reputation has only grown over the decades. The original film is commonly listed as public domain in US references. That status should not be assumed for every later edition or for every country.",
     ],
     faqs: [
       {
         question: "Is The General really public domain?",
         answer:
-          "Yes, its copyright was not renewed after the required term, placing it in the public domain, which is why it can be freely downloaded and watched today.",
+          "The original film is commonly listed as public domain in US film references, but MovieNest has not independently verified the rights in the specific Internet Archive upload linked here. Rights can differ by country and edition. Check the exact copy and applicable law before downloading, sharing or reusing it.",
       },
       {
         question: "Did Buster Keaton really do his own stunts?",
@@ -165,13 +165,13 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   20367: {
     review: [
       "Detour is proof that a great film does not need a real budget. Shot in about six days on threadbare sets, it tells a bleak, paranoid story of a hitchhiker whose road trip spirals into a nightmare of bad luck and worse decisions. Critic Roger Ebert included it in his Great Movies collection specifically because of how much genuine dread it manages to create despite its obvious limitations.",
-      "Ann Savage's performance as Vera is the film's most talked about element, a genuinely unsettling presence that elevates the material well beyond its budget. Like many films from this era, its copyright was not properly renewed, placing it in the public domain today.",
+      "Ann Savage's performance as Vera is the film's most talked about element, a genuinely unsettling presence that elevates the material well beyond its budget. Like many films from this era, its copyright was not properly renewed, which is why US copyright references commonly identify the original film as public domain. Later editions and other countries can raise separate rights questions.",
     ],
     faqs: [
       {
         question: "Is Detour public domain and free to watch?",
         answer:
-          "Yes, its copyright was not renewed after the required term, which placed it in the public domain and makes it legal to download and share today.",
+          "The original film is commonly listed as public domain in US film references, but MovieNest has not independently verified the rights in the specific Internet Archive upload linked here. Rights can differ by country and edition. Check the exact copy and applicable law before downloading, sharing or reusing it.",
       },
       {
         question: "Why does this film look so rough technically?",
@@ -196,7 +196,7 @@ export const REVIEWS: Record<number, ReviewEntry> = {
       {
         question: "Is A Trip to the Moon public domain?",
         answer:
-          "Yes. Due to its age, made in 1902, it is in the public domain in the United States and can be freely downloaded and shared.",
+          "The 1902 original is in the public domain in the United States due to its age. That statement does not automatically clear later restorations, hand-coloured versions, soundtracks or other additions, and it does not settle the law in every country. Check the exact version before downloading or reusing it.",
       },
       {
         question: "How long is A Trip to the Moon?",
@@ -215,13 +215,13 @@ export const REVIEWS: Record<number, ReviewEntry> = {
   964: {
     review: [
       "The 1925 Phantom of the Opera is best remembered today for one thing above all else, Lon Chaney's makeup. Chaney designed and applied his own ghoulish transformation and kept it a closely guarded secret, reportedly even from the studio, so that the film's unmasking scene genuinely shocked audiences at its premiere in a way that's hard to recreate now that the image is so widely known.",
-      "Based on Gaston Leroux's novel, it predates the famous stage musical by decades and tells a considerably darker, more horror focused version of the story. Like many silent era films, its copyright was not properly renewed, placing it in the public domain today.",
+      "Based on Gaston Leroux's novel, it predates the famous stage musical by decades and tells a considerably darker, more horror focused version of the story. The original 1925 film is in the public domain in the United States after its original US copyright term expired. Later versions with added material, including new scores or edits, can have separate rights. This does not establish the position in Nigeria or clear a particular archive file for reuse.",
     ],
     faqs: [
       {
         question: "Is this Phantom of the Opera public domain?",
         answer:
-          "Yes, its copyright was not renewed after the required term, placing it in the public domain, which is why it can be freely downloaded and watched today.",
+          "The original 1925 film is in the public domain in the United States after its original US copyright term expired. Later versions with added material, including new scores or edits, can have separate rights. This does not establish the position in Nigeria or clear a particular archive file for reuse.",
       },
       {
         question: "Is this the same story as the famous musical?",
