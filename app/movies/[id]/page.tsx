@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!movie) return {};
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : '';
   return {
-    title: `${movie.title} (${year}): Review & Info`,
+    title: `${movie.title} (${year}): ${getReview(Number(id)) ? 'Review and Details' : 'Cast, Trailer and Details'}`,
     description: movie.overview?.slice(0, 155),
     alternates: {
       canonical: `/movies/${id}`,
@@ -120,26 +120,17 @@ export default async function MovieDetailPage({ params }: Props) {
 
             <p className="text-bone/80 leading-relaxed max-w-2xl mb-8">{movie.overview}</p>
 
-            <div className="flex flex-wrap gap-4 mb-6">
+            <div className="flex flex-wrap gap-4 mb-3">
               {catalogEntry ? (
                 <a
-                  href={catalogEntry.downloadUrl}
+                  href={catalogEntry.archiveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
                 >
-                  Download: {catalogEntry.source}
+                  View archive record
                 </a>
-              ) : (
-                <a
-                  href={SITE.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
-                >
-                  Find it on our Telegram
-                </a>
-              )}
+              ) : null}
               {trailer && (
                 <a
                   href={`https://www.youtube.com/watch?v=${trailer.key}`}
@@ -157,6 +148,18 @@ export default async function MovieDetailPage({ params }: Props) {
                 posterPath={movie.poster_path}
               />
             </div>
+            {catalogEntry && (
+              <p className="max-w-2xl text-xs leading-relaxed text-slate-soft mb-6">
+                This opens an external Internet Archive item page, not a MovieNest-hosted download.
+                Internet Archive says it cannot guarantee the copyright status of items in its collections.
+                Check the exact file and the law that applies in your country before downloading or reusing it.
+              </p>
+            )}
+            {!catalogEntry && (
+              <p className="max-w-2xl text-xs leading-relaxed text-slate-soft mb-6">
+                MovieNest does not provide a download or streaming link for this title. Check licensed viewing services available in your region.
+              </p>
+            )}
 
             <div className="mb-10">
               <ShareButtons url={pageUrl} title={movie.title} />
