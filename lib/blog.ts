@@ -146,6 +146,12 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ["avengers", "marvel", "avengers doomsday", "doctor doom", "superhero movies", "film analysis"],
     featureMovieId: 1003596,
     relatedMovieIds: [1003596],
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+      alt: 'Avengers: Doomsday film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1003596',
+    },
     sources: [
       { title: "Disney: Avengers: Doomsday official movie page", url: "https://movies.disney.com/avengers-doomsday" },
       { title: "Disney+: Avengers: Doomsday release date, trailer, cast and viewing guide", url: "https://www.disneyplus.com/explore/articles/avengers-doomsday" },
