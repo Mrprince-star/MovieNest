@@ -20,9 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const movie = await getDetails('movie', id);
   if (!movie) return {};
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : '';
-  const hasOriginalEditorialContent = Boolean(
-    getReview(Number(id)) || getPostsForMovie(Number(id)).length
-  );
+  const hasOriginalEditorialContent = Boolean(getReview(Number(id)));
   return {
     title: `${movie.title} (${year}): ${getReview(Number(id)) ? 'Review and Details' : 'Cast, Trailer and Details'}`,
     description: movie.overview?.slice(0, 155),
