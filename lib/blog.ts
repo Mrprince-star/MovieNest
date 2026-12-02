@@ -61,7 +61,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "Spider-Man: Brand New Day Beat Avengers: Endgame's Domestic Opening Record",
     description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record means, and what it does not mean.",
     publishedDate: "2026-08-04",
-    updatedDate: "2026-12-01",
+    updatedDate: "2026-12-02",
     category: "Film & Box Office",
     tags: ["box office", "spider-man", "news"],
     coverImage: {
