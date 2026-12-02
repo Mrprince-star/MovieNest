@@ -21,7 +21,7 @@ export const REVIEWS: Record<number, ReviewEntry> = {
       {
         question: "Is Nosferatu (1922) really public domain and legal to download?",
         answer:
-          "The original 1922 film is generally treated as public domain in the United States because it was published before 1931. This is a US-only statement about the original film, not every restoration, soundtrack, set of intertitles or copy. It does not establish the legal status in Nigeria. Check the exact file and local law before downloading or reusing it.",
+          "The original 1922 film is generally treated as public domain in the United States, but its legal history is unusual. The Library of Congress explains that Dracula itself was public domain in the United States because required copies had not been deposited with the Copyright Office, which shaped the US legal context around the film. This does not clear later restorations, soundtracks, intertitles or every archive upload, and it does not establish the law in Nigeria. Check the exact file and applicable law before downloading or reusing it.",
       },
       {
         question: "Is Nosferatu the same story as Dracula?",
@@ -46,7 +46,7 @@ export const REVIEWS: Record<number, ReviewEntry> = {
       {
         question: "Is Metropolis actually free and legal to watch or download?",
         answer:
-          "The original 1927 film entered the public domain in the United States in 2023 after its US copyright term expired. New material added to later editions, such as some English intertitles, can have separate copyright. This US status does not establish the position in Nigeria or clear a particular archive file for reuse.",
+          "The Library of Congress explains that Metropolis' US copyright was restored in 1996 under the Uruguay Round Agreements Act after an earlier lapse. The original 1927 film entered the public domain again in the United States on January 1, 2023, when its 95-year term expired. New material in later editions, including some intertitles or music, can have separate rights. This US status does not establish the position in Nigeria or clear a particular archive file for reuse.",
       },
       {
         question: "Why do different versions of Metropolis have different lengths?",
