@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getDetails, IMG } from '@/lib/tmdb';
 import { findCatalogEntry } from '@/lib/catalog';
+import { getPostsForMovie } from '@/lib/blog';
 import { getReview } from '@/lib/reviews';
 import { SITE } from '@/lib/config';
 import Shelf from '@/components/Shelf';
@@ -40,6 +41,7 @@ export default async function MovieDetailPage({ params }: Props) {
   const movieId = Number(id);
   const catalogEntry = findCatalogEntry('movie', movieId);
   const reviewEntry = getReview(movieId);
+  const relatedArticles = getPostsForMovie(movieId);
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : null;
   const trailer = movie.videos?.results?.find(
     (v: any) => v.site === 'YouTube' && v.type === 'Trailer'
@@ -210,6 +212,27 @@ export default async function MovieDetailPage({ params }: Props) {
             ))}
           </div>
         </div>
+      )}
+
+      {relatedArticles.length > 0 && (
+        <section className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 mt-12">
+          <h2 className="font-display text-2xl sm:text-3xl tracking-wide mb-4 text-gold">
+            MovieNest Guides and Analysis
+          </h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {relatedArticles.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/blog/${post.slug}`}
+                className="glass-card rounded-xl border border-gold/10 p-5 transition-colors hover:border-gold/40"
+              >
+                <h3 className="font-display text-xl tracking-wide text-bone">{post.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-bone/70">{post.description}</p>
+                <span className="mt-4 inline-block text-xs font-medium text-gold">Read article</span>
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
       {movie.similar?.results?.length > 0 && (
