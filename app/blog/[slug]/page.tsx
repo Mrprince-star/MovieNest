@@ -4,8 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import MichaelArticle from '@/content/michael-jackson-biopic-starz-streaming-date-billion-dollar-record.mdx';
 import SpiderManArticle from '@/content/spider-man-brand-new-day-box-office-record-avengers-endgame.mdx';
-import OdysseyArticle from '@/content/where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026.mdx';
-import HomeViewingArticle from '@/content/where-to-watch-spider-man-brand-new-day-supergirl-2026.mdx';
+import HomeViewingArticle from '@/content/where-to-watch-six-2026-movies-at-home.mdx';
 import PublicDomainArticle from '@/content/best-public-domain-horror-movies-free-legal.mdx';
 import { getAllPosts, getPostBySlug } from '@/lib/blog';
 import { SITE } from '@/lib/config';
@@ -16,8 +15,7 @@ import RelatedArticles from '@/components/RelatedArticles';
 const articleContent = {
   'michael-jackson-biopic-starz-streaming-date-billion-dollar-record': MichaelArticle,
   'spider-man-brand-new-day-box-office-record-avengers-endgame': SpiderManArticle,
-  'where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026': OdysseyArticle,
-  'where-to-watch-spider-man-brand-new-day-supergirl-2026': HomeViewingArticle,
+  'where-to-watch-six-2026-movies-at-home': HomeViewingArticle,
   'best-public-domain-horror-movies-free-legal': PublicDomainArticle,
 };
 
