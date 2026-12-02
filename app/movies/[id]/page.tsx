@@ -193,6 +193,31 @@ export default async function MovieDetailPage({ params }: Props) {
             ))}
           </div>
 
+          <section className="mt-8 rounded-xl border border-gold/10 bg-panel/30 p-5">
+            <h2 className="font-display text-xl tracking-wide mb-3 text-gold">
+              Sources and Further Reading
+            </h2>
+            <ul className="space-y-2 text-sm">
+              {reviewEntry.sources.map((source) => (
+                <li key={source.url}>
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-bone/80 underline decoration-gold/40 underline-offset-4 hover:text-gold"
+                  >
+                    {source.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-xs leading-relaxed text-slate-soft">
+              These references support the film history and commentary above. They are not legal
+              clearance for a particular film copy, restoration, soundtrack or archive upload.
+              Copyright status can differ by country, including Nigeria.
+            </p>
+          </section>
+
           <h2 className="font-display text-2xl sm:text-3xl tracking-wide mt-10 mb-4 text-gold">
             Frequently Asked Questions
           </h2>
