@@ -20,9 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const movie = await getDetails('movie', id);
   if (!movie) return {};
   const year = movie.release_date ? new Date(movie.release_date).getFullYear() : '';
+  const hasOriginalEditorialContent = Boolean(
+    getReview(Number(id)) || getPostsForMovie(Number(id)).length
+  );
   return {
     title: `${movie.title} (${year}): ${getReview(Number(id)) ? 'Review and Details' : 'Cast, Trailer and Details'}`,
     description: movie.overview?.slice(0, 155),
+    robots: { index: hasOriginalEditorialContent, follow: true },
     alternates: {
       canonical: `/movies/${id}`,
     },
@@ -57,14 +61,7 @@ export default async function MovieDetailPage({ params }: Props) {
     image: IMG.poster(movie.poster_path, 'w500'),
     dateCreated: movie.release_date,
     genre: movie.genres?.map((g: any) => g.name),
-    aggregateRating: movie.vote_average
-      ? {
-          '@type': 'AggregateRating',
-          ratingValue: movie.vote_average,
-          bestRating: 10,
-          ratingCount: movie.vote_count,
-        }
-      : undefined,
+
   };
 
   const faqJsonLd = reviewEntry
