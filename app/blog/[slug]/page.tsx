@@ -76,6 +76,11 @@ export default async function BlogPostPage({ params }: Props) {
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${SITE.url}/blog/${post.slug}`,
+    },
+    inLanguage: 'en',
     headline: post.title,
     description: post.description,
     image: heroImage ? [heroImage] : undefined,
@@ -90,9 +95,10 @@ export default async function BlogPostPage({ params }: Props) {
       sameAs: [AUTHOR.externalProfileUrl],
     },
     publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-      logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` },
+      '@type': 'Person',
+      '@id': `${SITE.url}${AUTHOR.profilePath}`,
+      name: AUTHOR.name,
+      url: `${SITE.url}${AUTHOR.profilePath}`,
     },
   };
 
