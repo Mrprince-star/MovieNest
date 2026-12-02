@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { getDetails, IMG } from '@/lib/tmdb';
-import { findCatalogEntry } from '@/lib/catalog';
 import { SITE } from '@/lib/config';
 import Shelf from '@/components/Shelf';
 import WatchlistButton from '@/components/WatchlistButton';
@@ -18,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!show) return {};
   const year = show.first_air_date ? new Date(show.first_air_date).getFullYear() : '';
   return {
-    title: `${show.name} (${year}): Review & Info`,
+    title: `${show.name} (${year}): Cast, Trailer and Details`,
     description: show.overview?.slice(0, 155),
     alternates: {
       canonical: `/tv/${id}`,
@@ -37,7 +36,6 @@ export default async function TVDetailPage({ params }: Props) {
   if (!show) notFound();
 
   const showId = Number(id);
-  const catalogEntry = findCatalogEntry('tv', showId);
   const year = show.first_air_date ? new Date(show.first_air_date).getFullYear() : null;
   const trailer = show.videos?.results?.find(
     (v: any) => v.site === 'YouTube' && v.type === 'Trailer'
@@ -92,25 +90,6 @@ export default async function TVDetailPage({ params }: Props) {
             <p className="text-bone/80 leading-relaxed max-w-2xl mb-8">{show.overview}</p>
 
             <div className="flex flex-wrap gap-4 mb-6">
-              {catalogEntry ? (
-                <a
-                  href={catalogEntry.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
-                >
-                  Download: {catalogEntry.source}
-                </a>
-              ) : (
-                <a
-                  href={SITE.telegramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
-                >
-                  Find it on our Telegram
-                </a>
-              )}
               {trailer && (
                 <a
                   href={`https://www.youtube.com/watch?v=${trailer.key}`}
@@ -128,6 +107,9 @@ export default async function TVDetailPage({ params }: Props) {
                 posterPath={show.poster_path}
               />
             </div>
+            <p className="max-w-2xl text-xs leading-relaxed text-slate-soft mb-6">
+              MovieNest does not provide a download or streaming link for this series. Check licensed viewing services available in your region.
+            </p>
 
             <div className="mb-10">
               <ShareButtons url={pageUrl} title={show.name} />
