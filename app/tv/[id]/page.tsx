@@ -19,6 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${show.name} (${year}): Cast, Trailer and Details`,
     description: show.overview?.slice(0, 155),
+    robots: { index: false, follow: true },
     alternates: {
       canonical: `/tv/${id}`,
     },
