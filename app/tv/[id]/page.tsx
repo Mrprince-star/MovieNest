@@ -81,7 +81,7 @@ export default async function TVDetailPage({ params }: Props) {
               {year && <span>{year}</span>}
               {show.number_of_seasons ? <span>· {show.number_of_seasons} seasons</span> : null}
               {show.vote_average ? (
-                <span className="text-gold">· ★ {show.vote_average.toFixed(1)}</span>
+                <span className="text-gold">TMDB rating · ★ {show.vote_average.toFixed(1)}</span>
               ) : null}
               {show.genres?.length ? (
                 <span>· {show.genres.map((g: any) => g.name).join(', ')}</span>
