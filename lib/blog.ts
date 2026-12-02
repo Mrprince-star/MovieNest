@@ -23,6 +23,7 @@ export type BlogPost = {
   coverImage?: ArticleImage;
   /** Legacy TMDB image fallback; remove after editorial cover art is supplied. */
   featureMovieId?: number;
+  relatedMovieIds?: number[];
 };
 
 // Keep thin category/tag archives out of search results until they offer enough choice.
@@ -33,6 +34,7 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 export const BLOG_POSTS: BlogPost[] = [
   {
     slug: "michael-jackson-biopic-starz-streaming-date-billion-dollar-record",
+    relatedMovieIds: [936075],
     title: "Michael: Where to Stream the Biopic and How It Became a Billion-Dollar Hit",
     description: "Where to watch Michael (2026), what its box-office figures show, and why its record-breaking run matters.",
     publishedDate: "2026-08-04",
@@ -55,6 +57,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "spider-man-brand-new-day-box-office-record-avengers-endgame",
+    relatedMovieIds: [969681],
     title: "Spider-Man: Brand New Day Beat Avengers: Endgame's Domestic Opening Record",
     description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record means, and what it does not mean.",
     publishedDate: "2026-08-04",
@@ -77,6 +80,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "where-to-watch-the-odyssey-obsession-avatar-aang-devils-mouth-2026",
+    relatedMovieIds: [1368337],
     title: "Where to Watch The Odyssey, Obsession, Avatar Aang and The Devil's Mouth",
     description: "A refreshed guide to the official home-viewing options for four 2026 releases, with a reminder that streaming catalogues differ by country.",
     publishedDate: "2026-08-03",
@@ -102,6 +106,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "where-to-watch-spider-man-brand-new-day-supergirl-2026",
+    relatedMovieIds: [969681, 1081003],
     title: "Where to Watch Spider-Man: Brand New Day and Supergirl at Home",
     description: "Both 2026 superhero films have moved beyond their opening theatrical windows. Here are the officially announced digital options and the regional availability caveats.",
     publishedDate: "2026-08-03",
@@ -124,6 +129,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "best-public-domain-horror-movies-free-legal",
+    relatedMovieIds: [963, 964, 16093],
     title: "3 Horror Classics with Documented Public-Domain Histories in the US",
     description: "A careful guide to three classic horror films with documented US public-domain histories, and why the exact version and country still matter.",
     publishedDate: "2026-08-03",
@@ -169,6 +175,10 @@ export function getRelatedPosts(currentSlug: string, limit = 6): BlogPost[] {
     .sort((a, b) => b.relevance - a.relevance || new Date(b.post.publishedDate).getTime() - new Date(a.post.publishedDate).getTime())
     .slice(0, limit)
     .map(({ post }) => post);
+}
+
+export function getPostsForMovie(tmdbId: number): BlogPost[] {
+  return getAllPosts().filter((post) => post.relatedMovieIds?.includes(tmdbId));
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
