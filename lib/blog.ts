@@ -136,6 +136,24 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Library of Congress: public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" }
     ],
   },
+  {
+    slug: "avengers-doomsday-release-date-cast-story",
+    title: "Avengers: Doomsday: Release Date, Cast, Doctor Doom and What the MCU Needs to Get Right",
+    description: "A researched guide to Avengers: Doomsday, including its confirmed release date, Robert Downey Jr. as Doctor Doom, returning heroes, multiverse story and what to watch before the film.",
+    publishedDate: "2026-12-02",
+    updatedDate: "2026-12-02",
+    category: "Film & Entertainment",
+    tags: ["avengers", "marvel", "avengers doomsday", "doctor doom", "superhero movies", "film analysis"],
+    featureMovieId: 1003596,
+    relatedMovieIds: [1003596],
+    sources: [
+      { title: "Disney: Avengers: Doomsday official movie page", url: "https://movies.disney.com/avengers-doomsday" },
+      { title: "Disney+: Avengers: Doomsday release date, trailer, cast and viewing guide", url: "https://www.disneyplus.com/explore/articles/avengers-doomsday" },
+      { title: "The Walt Disney Company: Marvel Studios announces the Avengers: Doomsday cast", url: "https://thewaltdisneycompany.com/news/marvel-studios-avengers-doomsday-cast/" },
+      { title: "TheWrap: Russo brothers discuss the opening of Avengers: Doomsday", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-opening-highest-stakes-russo-brothers/" },
+      { title: "Variety: Disney moves Avengers: Doomsday and Secret Wars to December 2026 and 2027", url: "https://au.variety.com/2025/film/news/avengers-delayed-doomsday-secret-wars-december-2-22910/" }
+    ],
+  },
 ];
 
 export function getAllPosts(): BlogPost[] {
