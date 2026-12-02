@@ -94,6 +94,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Amazon: The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
       { title: "Peacock: Obsession", url: "https://www.peacocktv.com/stream-movies/obsession" },
       { title: "What's on Netflix: Obsession US streaming date", url: "https://www.whats-on-netflix.com/news/obsession-netflix-release-date/" },
+      { title: "UPI: Obsession starts streaming on Netflix", url: "https://www.upi.com/Entertainment_News/Movies/2026/11/17/obsession-streaming-netflix/1971794933502/" },
       { title: "Paramount Press Express: Avatar Aang release announcement", url: "https://www.paramountpressexpress.com/paramount-plus/shows/avatar-aang-the-last-airbender/releases/?view=113032-yip-yip-avatar-aang-the-last-airbender-premieres-july-25-globally-on-paramount" },
       { title: "Prime Video: The Devil's Mouth", url: "https://www.primevideo.com/detail/0STZE8PTP4X3KY6LTBU93B8OE1" }
     ],
@@ -116,7 +117,8 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
       { title: "Sony Pictures CEEMA: regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
       { title: "Supergirl: official movie site", url: "https://www.supergirlmovie.com/" },
-      { title: "Warner Bros. Entertainment: Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" }
+      { title: "Warner Bros. Entertainment: Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" },
+      { title: "Screen-Connections: Warner Bros. Supergirl home-entertainment release details", url: "https://screen-connections.com/2026/07/23/supergirl-2026-4k-uhd-blu-ray-dvd-digital-release-details/" }
     ],
   },
   {
