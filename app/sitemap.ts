@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/config';
 import { REVIEWS } from '@/lib/reviews';
-import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
+import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 export const revalidate = 3600;
 
@@ -59,19 +59,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ];
     });
 
-  const archiveRoutes = getArchives().flatMap((item) => {
-    const matchingPosts = posts.filter((post) => {
-      const date = new Date(post.publishedDate);
-      return date.getUTCFullYear() === Number(item.year) && date.getUTCMonth() + 1 === Number(item.month);
-    });
-    const lastModified = latestUpdate(matchingPosts);
-    const path = `/blog/archive/${item.year}/${item.month}`;
-    return [
-      { url: `${SITE.url}${path}`, lastModified },
-      ...getAdditionalPageRoutes(path, matchingPosts.length, lastModified),
-    ];
-  });
-
   const blogPaginationRoutes = getAdditionalPageRoutes('/blog', posts.length);
 
   return [
@@ -81,6 +68,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...blogPaginationRoutes,
     ...categoryRoutes,
     ...tagRoutes,
-    ...archiveRoutes,
   ];
 }

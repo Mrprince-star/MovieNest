@@ -15,11 +15,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const [{ year, month }, { page: pageParam }] = await Promise.all([params, searchParams]);
   const currentPage = getArchivePageNumber(pageParam);
   const exists = getArchives().some((item) => item.year === year && item.month === month);
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, 1));
-  const label = date.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const label = new Date(Date.UTC(Number(year), Number(month) - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   return exists ? {
     title: currentPage > 1 ? `Archive: ${label}, Page ${currentPage}` : `Archive: ${label}`,
     description: `MovieNest articles published in ${label}.`,
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: { index: false, follow: true },
+    },
     alternates: { canonical: currentPage > 1 ? `/blog/archive/${year}/${month}?page=${currentPage}` : `/blog/archive/${year}/${month}` },
   } : {};
 }

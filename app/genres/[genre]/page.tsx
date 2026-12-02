@@ -11,7 +11,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const name = GENRES[Number(genre)] ?? 'Genre';
   return {
     title: `${name} Movies & TV Series`,
-    description: `Browse ${name.toLowerCase()} movies and TV series reviews, trailers, and downloads on MovieNest.`,
+    description: `Browse ${name.toLowerCase()} films and television series using TMDB-powered catalogue information, including titles, release details and ratings. MovieNest's original reviews and guides are published separately on the blog.`,
+    robots: { index: false, follow: true },
     alternates: {
       canonical: `/genres/${genre}`,
     },
