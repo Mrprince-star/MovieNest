@@ -111,7 +111,7 @@ export default async function MovieDetailPage({ params }: Props) {
               {year && <span>{year}</span>}
               {movie.runtime ? <span>· {movie.runtime} min</span> : null}
               {movie.vote_average ? (
-                <span className="text-gold">· ★ {movie.vote_average.toFixed(1)}</span>
+                <span className="text-gold">TMDB rating · ★ {movie.vote_average.toFixed(1)}</span>
               ) : null}
               {movie.genres?.length ? (
                 <span>· {movie.genres.map((g: any) => g.name).join(', ')}</span>
