@@ -92,7 +92,8 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       { title: "Universal Pictures Home Entertainment: The Odyssey release announcement", url: "https://www.universalpicturesathome.com/press-release/the-odyssey-press-release" },
       { title: "Amazon: The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
-      { title: "Peacock: Obsession", url: "https://www.peacocktv.com/stream-movies/obsession" },
+      { title: "Peacock: Obsession streaming debut (July 17, 2026)", url: "https://www.peacocktv.com/blog/obsession-on-peacock-everything-to-know" },
+      { title: "Peacock: Obsession current title page", url: "https://www.peacocktv.com/stream-movies/obsession" },
       { title: "What's on Netflix: Obsession US streaming date", url: "https://www.whats-on-netflix.com/news/obsession-netflix-release-date/" },
       { title: "UPI: Obsession starts streaming on Netflix", url: "https://www.upi.com/Entertainment_News/Movies/2026/11/17/obsession-streaming-netflix/1971794933502/" },
       { title: "Paramount Press Express: Avatar Aang release announcement", url: "https://www.paramountpressexpress.com/paramount-plus/shows/avatar-aang-the-last-airbender/releases/?view=113032-yip-yip-avatar-aang-the-last-airbender-premieres-july-25-globally-on-paramount" },
