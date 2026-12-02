@@ -10,7 +10,7 @@ export type CatalogEntry = {
   tmdbId: number;
   mediaType: 'movie' | 'tv';
   archiveUrl: string;
-  source: string;
+  sourceLabel: string;
 };
 
 export const ARCHIVE_REFERENCE_CATALOG: CatalogEntry[] = [
