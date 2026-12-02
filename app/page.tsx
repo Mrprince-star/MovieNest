@@ -38,7 +38,7 @@ export default async function HomePage() {
       <Shelf heading="Popular TV Series" items={popularTV} seeAllHref="/tv" fallbackMediaType="tv" />
       <GenreChips />
 
-      <Shelf heading="Recently Added" items={popularMovies} seeAllHref="/movies" fallbackMediaType="movie" />
+      <Shelf heading="Popular Movies" items={popularMovies} seeAllHref="/movies" fallbackMediaType="movie" />
     </>
   );
 }

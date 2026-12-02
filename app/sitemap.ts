@@ -1,10 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { SITE } from '@/lib/config';
-import { GENRE_LIST, getPopular, getTrending } from '@/lib/tmdb';
+import { REVIEWS } from '@/lib/reviews';
 import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, MIN_INDEXABLE_ARCHIVE_POSTS } from '@/lib/blog';
 
 export const revalidate = 3600;
-
 
 function getAdditionalPageRoutes(path: string, postCount: number, lastModified?: Date): MetadataRoute.Sitemap {
   const totalPages = Math.ceil(postCount / BLOG_PAGE_SIZE);
@@ -20,38 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     (path) => ({ url: `${SITE.url}${path}` })
   );
 
-  const genreRoutes = GENRE_LIST.map((g) => ({
-    url: `${SITE.url}/genres/${g.id}`,
+  // Only movie detail pages with MovieNest-authored reviews are indexable.
+  // TV detail pages and other TMDB-only movie pages are noindex, so keep
+  // them out of the sitemap rather than sending conflicting indexing signals.
+  const reviewedMovieRoutes: MetadataRoute.Sitemap = Object.keys(REVIEWS).map((id) => ({
+    url: `${SITE.url}/movies/${id}`,
   }));
-
-  const [trending, popularMovies, popularTV] = await Promise.all([
-    getTrending('all'),
-    getPopular('movie'),
-    getPopular('tv'),
-  ]);
-
-  const seenMovies = new Set<number>();
-  const seenTV = new Set<number>();
-  const titleRoutes: MetadataRoute.Sitemap = [];
-
-  const addMovie = (id: number) => {
-    if (seenMovies.has(id)) return;
-    seenMovies.add(id);
-    titleRoutes.push({ url: `${SITE.url}/movies/${id}` });
-  };
-
-  const addTV = (id: number) => {
-    if (seenTV.has(id)) return;
-    seenTV.add(id);
-    titleRoutes.push({ url: `${SITE.url}/tv/${id}` });
-  };
-
-  for (const item of trending) {
-    if (item.media_type === 'movie') addMovie(item.id);
-    else if (item.media_type === 'tv') addTV(item.id);
-  }
-  for (const movie of popularMovies) addMovie(movie.id);
-  for (const show of popularTV) addTV(show.id);
 
   const posts = getAllPosts();
   const blogRoutes = posts.map((post) => ({
@@ -103,8 +76,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     ...staticRoutes,
-    ...genreRoutes,
-    ...titleRoutes,
+    ...reviewedMovieRoutes,
     ...blogRoutes,
     ...blogPaginationRoutes,
     ...categoryRoutes,
