@@ -29,6 +29,21 @@ for (const slug of duplicates(metadataSlugs)) errors.push('Duplicate article met
 for (const slug of duplicates(mdxSlugs)) errors.push('Duplicate MDX filename slug: ' + slug);
 for (const slug of duplicates(registry.map((entry) => entry.slug))) errors.push('Duplicate article registry key: ' + slug);
 
+const postsMatch = metadataSource.match(/export const BLOG_POSTS: BlogPost\\[\\] = \\[([\\s\\S]*?)\\n\\];/);
+if (!postsMatch) errors.push('Could not find the BLOG_POSTS metadata array.');
+else {
+  const postBlocks = [...postsMatch[1].matchAll(/^  \\{\\n([\\s\\S]*?)^  \\},?$/gm)].map((match) => match[1]);
+  for (const block of postBlocks) {
+    const slug = block.match(/^\\s*slug:\\s*["']([^"']+)["'],?/m)?.[1] ?? 'unknown';
+    const sourcesMatch = block.match(/^    sources:\\s*\\[([\\s\\S]*?)^    \\],?$/m);
+    if (!sourcesMatch) continue;
+    const sourceUrls = [...sourcesMatch[1].matchAll(/url:\\s*["']([^"']+)["']/g)].map((match) => match[1]);
+    for (const url of duplicates(sourceUrls)) {
+      errors.push('Duplicate source URL in article ' + slug + ': ' + url);
+    }
+  }
+}
+
 const metadataSet = new Set(metadataSlugs);
 const mdxSet = new Set(mdxSlugs);
 const importMap = new Map(imports.map((entry) => [entry.slug, entry.component]));
