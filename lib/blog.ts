@@ -55,7 +55,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Box Office Mojo: Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
       { title: "Associated Press: Review of Michael", url: "https://apnews.com/article/c1c8ba4f0a10421e507934b2d6c92358" },
       { title: "RogerEbert.com: Michael review", url: "https://www.rogerebert.com/reviews/michael-jackson-biopic-film-review-2026" },
-      { title: "The Numbers: Michael theatrical performance and video release", url: "https://www.the-numbers.com/movie/Michael-%282026%29" }
+      { title: "UPI: Michael Jackson biopic to start streaming Aug. 10 on STARZ", url: "https://www.upi.com/Entertainment_News/Movies/2026/07/27/Michael-Jackson-biopic-to-start-streaming-Aug-10-on-Starz/4941785176202/" }
     ],
   },
   {
