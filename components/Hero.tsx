@@ -21,11 +21,11 @@ export default function Hero({ backdropPath, title, overview }: Props) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/20" />
       </div>
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
-        <p className="font-mono text-xs tracking-[0.3em] text-gold uppercase mb-4">
+      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-32 lg:px-8">
+        <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-gold">
           {SITE.brandTagline}
         </p>
-        <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl leading-[0.95] max-w-2xl">
+        <h1 className="max-w-2xl font-display text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
           {title ?? (
             <>
               Movies worth <span className="gold-text">talking about.</span>
@@ -33,20 +33,22 @@ export default function Hero({ backdropPath, title, overview }: Props) {
           )}
         </h1>
         {overview && (
-          <p className="mt-6 max-w-xl text-bone/70 line-clamp-3">{overview}</p>
+          <p className="mt-6 max-w-2xl whitespace-normal break-words text-bone/70 sm:max-w-xl">
+            {overview}
+          </p>
         )}
         <div className="mt-8 flex flex-wrap gap-4">
           <a
             href={SITE.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-gold text-ink px-6 py-3 font-medium hover:bg-gold-light transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-3 font-medium text-ink transition-colors hover:bg-gold-light"
           >
             Join our Telegram
           </a>
           <a
             href="#trending"
-            className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-3 font-medium text-bone hover:border-gold transition-colors"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-3 font-medium text-bone transition-colors hover:border-gold"
           >
             Browse trending
           </a>
