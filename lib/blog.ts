@@ -36,9 +36,9 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "michael-jackson-biopic-starz-streaming-date-billion-dollar-record",
     relatedMovieIds: [936075],
     title: "Michael: Where to Stream the Biopic and How It Became a Billion-Dollar Hit",
-    description: "Where to watch Michael (2026), what its box-office figures show, and why its record-breaking run matters.",
+    description: "Where to watch Michael (2026), how its box-office totals compare across trackers, and what its commercial success and critical debate reveal.",
     publishedDate: "2026-08-04",
-    updatedDate: "2026-12-01",
+    updatedDate: "2026-12-03",
     category: "Film & Box Office",
     tags: ["where to watch", "biopic", "box office"],
     coverImage: {
@@ -49,19 +49,22 @@ export const BLOG_POSTS: BlogPost[] = [
     },
     sources: [
       { title: "STARZ: Michael", url: "https://www.starz.com/us/en/movies/michael-67321" },
+      { title: "Tom's Guide: Michael's STARZ streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" },
       { title: "Box Office Mojo: Michael (2026) box office", url: "https://www.boxofficemojo.com/title/tt11378946/" },
-      { title: "Box Office Mojo: Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
       { title: "The Numbers: Michael (2026) box-office and home-entertainment data", url: "https://www.the-numbers.com/movie/Michael-%282026%29" },
-      { title: "Tom's Guide: Michael's Starz streaming debut", url: "https://www.tomsguide.com/entertainment/movies/michael-makes-its-exclusive-streaming-debut-on-starz-today-heres-how-to-watch-it" }
+      { title: "Box Office Mojo: Bohemian Rhapsody box office", url: "https://www.boxofficemojo.com/title/tt1727824/" },
+      { title: "Associated Press: Review of Michael", url: "https://apnews.com/article/c1c8ba4f0a10421e507934b2d6c92358" },
+      { title: "RogerEbert.com: Michael review", url: "https://www.rogerebert.com/reviews/michael-jackson-biopic-film-review-2026" },
+      { title: "The Numbers: Michael theatrical performance and video release", url: "https://www.the-numbers.com/movie/Michael-%282026%29" }
     ],
   },
   {
     slug: "spider-man-brand-new-day-box-office-record-avengers-endgame",
     relatedMovieIds: [969681],
     title: "Spider-Man: Brand New Day Beat Avengers: Endgame's Domestic Opening Record",
-    description: "Sony reported a $360 million North American opening for Spider-Man: Brand New Day, narrowly passing Avengers: Endgame. Here is what the record means, and what it does not mean.",
+    description: "How Spider-Man: Brand New Day passed Avengers: Endgame's unadjusted North American opening record, what its worldwide debut meant, and how its final box-office run compares.",
     publishedDate: "2026-08-04",
-    updatedDate: "2026-12-02",
+    updatedDate: "2026-12-03",
     category: "Film & Box Office",
     tags: ["box office", "spider-man", "news"],
     coverImage: {
@@ -71,20 +74,23 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/969681-spider-man-brand-new-day',
     },
     sources: [
-      { title: "Reuters: Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
       { title: "Sony Group: Spider-Man: Brand New Day box-office announcement", url: "https://www.sony.com/en/SonyInfo/blog/2026/08/04/" },
-      { title: "Associated Press: final North American opening-weekend report", url: "https://apnews.com/article/40c065a34256c04f9b977eba64ad6d50" },
+      { title: "Reuters: Spider-Man: Brand New Day domestic opening record", url: "https://www.reuters.com/lifestyle/spider-man-brand-new-day-opens-355-million-us-canada-2026-08-02/" },
+      { title: "The Guardian: final opening-weekend figures and worldwide debut", url: "https://www.theguardian.com/film/2026/aug/03/spiderman-brand-new-day-global-box-office" },
+      { title: "Box Office Mojo: Spider-Man: Brand New Day worldwide and domestic totals", url: "https://www.boxofficemojo.com/title/tt22084616/" },
       { title: "Box Office Mojo: Avengers: Endgame", url: "https://www.boxofficemojo.com/title/tt4154796/" },
-      { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" }
+      { title: "TheWrap: Spider-Man passes Endgame's domestic opening", url: "https://www.thewrap.com/creative-content/movies/spider-man-brand-new-day-opening-weekend-box-office-record/" },
+      { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
+      { title: "Associated Press: final North American opening-weekend report", url: "https://apnews.com/article/40c065a34256c04f9b977eba64ad6d50" }
     ],
   },
   {
     slug: "where-to-watch-six-2026-movies-at-home",
     relatedMovieIds: [1368337, 969681, 1081003],
     title: "Where to Watch Six Major 2026 Movies at Home",
-    description: "Confirmed digital purchase, rental and subscription options for Spider-Man: Brand New Day, Supergirl, The Odyssey, Obsession, Avatar Aang and The Devil's Mouth, with regional availability cautions.",
+    description: "Updated home-viewing guide for Spider-Man: Brand New Day, Supergirl, The Odyssey, Obsession, Avatar Aang and The Devil's Mouth, with confirmed release windows and regional cautions.",
     publishedDate: "2026-08-03",
-    updatedDate: "2026-12-02",
+    updatedDate: "2026-12-03",
     category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide", "digital release"],
     coverImage: {
@@ -96,9 +102,10 @@ export const BLOG_POSTS: BlogPost[] = [
     sources: [
       { title: "Sony Pictures: Spider-Man: Brand New Day", url: "https://www.sonypictures.com/movies/spidermanbrandnewday" },
       { title: "Sony Pictures CEEMA: regional digital retailers", url: "https://ceema.sonypictures.com/mena/movies/spider-man-brand-new-day" },
+      { title: "Warner Bros. Discovery: HBO Max media releases", url: "https://press.wbd.com/us/brands/hbo-max/media-releases" },
+      { title: "HBO Max: Supergirl title page", url: "https://www.hbomax.com/movie/c9f565d4-be87-4f55-8a5d-6fa138b41c8f" },
       { title: "Supergirl: official movie site", url: "https://www.supergirlmovie.com/" },
       { title: "Warner Bros. Entertainment: Supergirl available on digital (July 28, 2026)", url: "https://www.youtube.com/watch?v=KWhznSyr5zo" },
-      { title: "Screen-Connections: Supergirl home-entertainment release details", url: "https://screen-connections.com/2026/07/23/supergirl-2026-4k-uhd-blu-ray-dvd-digital-release-details/" },
       { title: "Universal Pictures Home Entertainment: The Odyssey release announcement", url: "https://www.universalpicturesathome.com/press-release/the-odyssey-press-release" },
       { title: "Amazon: The Odyssey on Prime Video", url: "https://www.aboutamazon.com/news/entertainment/the-odyssey-christopher-nolan-prime-video" },
       { title: "Peacock: Obsession streaming debut (July 17, 2026)", url: "https://www.peacocktv.com/blog/obsession-on-peacock-everything-to-know" },
@@ -106,6 +113,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "What's on Netflix: Obsession US streaming date", url: "https://www.whats-on-netflix.com/news/obsession-netflix-release-date/" },
       { title: "UPI: Obsession starts streaming on Netflix", url: "https://www.upi.com/Entertainment_News/Movies/2026/11/17/obsession-streaming-netflix/1971794933502/" },
       { title: "Paramount Press Express: Avatar Aang release announcement", url: "https://www.paramountpressexpress.com/paramount-plus/shows/avatar-aang-the-last-airbender/releases/?view=113032-yip-yip-avatar-aang-the-last-airbender-premieres-july-25-globally-on-paramount" },
+      { title: "Paramount+: Avatar Aang streaming guide", url: "https://www.paramountplus.com/sneak-peak/the-legend-of-aang-the-last-airbender-everything-you-need-to-know/" },
       { title: "Prime Video: The Devil's Mouth", url: "https://www.primevideo.com/detail/0STZE8PTP4X3KY6LTBU93B8OE1" }
     ],
   },
@@ -113,9 +121,9 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "best-public-domain-horror-movies-free-legal",
     relatedMovieIds: [963, 964, 16093],
     title: "3 Horror Classics with Documented Public-Domain Histories in the US",
-    description: "A careful guide to three classic horror films with documented US public-domain histories, and why the exact version and country still matter.",
+    description: "A careful guide to three classic horror films with documented US public-domain histories, Nigeria's separate copyright framework, and why the exact version matters.",
     publishedDate: "2026-08-03",
-    updatedDate: "2026-12-01",
+    updatedDate: "2026-12-03",
     category: "Film History",
     tags: ["public domain", "horror", "classic movies"],
     coverImage: {
@@ -132,6 +140,8 @@ export const BLOG_POSTS: BlogPost[] = [
       { title: "Maryland State Library Resource Center: Public-domain movies and copyright basics", url: "https://www.slrc.info/research/guides/movie-public-performance-rights/public-domain-movies" },
       { title: "Library of Congress: The Phantom of the Opera (1925) record", url: "https://www.loc.gov/item/91732008/" },
       { title: "AFI Catalog: The Phantom of the Opera", url: "https://catalog.afi.com/Film/11345-THE-PHANTOM-OF-THE-OPERA?cxt=ymal" },
+      { title: "Nigerian Copyright Commission: Copyright Act 2022", url: "https://www.copyright.gov.ng/CopyrightAct/CopyrightAct2023FinalPublication1.pdf" },
+      { title: "Nigerian Copyright Commission: copyright duration FAQ", url: "https://www.eregistration.copyright.gov.ng/ncc/faq" },
       { title: "US Copyright Office: How to Investigate the Copyright Status of a Work", url: "https://www.copyright.gov/circs/circ22.pdf" },
       { title: "Library of Congress: public-domain film guidance", url: "https://ask.loc.gov/film-tv-video/faq/302791" }
     ],
