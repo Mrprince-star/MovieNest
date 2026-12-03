@@ -175,72 +175,66 @@ export default function CookieConsent() {
   return (
     <>
       {open && (
-        <div className="fixed inset-x-0 bottom-0 z-[70] px-3 pb-3 sm:px-5 sm:pb-5" role="presentation">
+        <div className="fixed inset-x-0 bottom-0 z-[70] px-2 pb-2 sm:px-5 sm:pb-5" role="presentation">
           <section
             role="dialog"
             aria-modal="false"
             aria-labelledby="cookie-consent-title"
             aria-describedby="cookie-consent-description"
-            className="mx-auto max-w-3xl rounded-2xl border border-gold/30 bg-[#12161f] p-5 shadow-2xl sm:p-6"
+            className="mx-auto max-h-[calc(100dvh-1rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-gold/30 bg-[#12161f] p-4 shadow-2xl sm:p-6"
           >
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div className="max-w-xl">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">Your privacy choices</p>
-                <h2 id="cookie-consent-title" className="font-display text-2xl tracking-wide text-bone">
+                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">Your privacy choices</p>
+                <h2 id="cookie-consent-title" className="font-display text-xl tracking-wide text-bone sm:text-2xl">
                   Cookie preferences
                 </h2>
-                <p id="cookie-consent-description" className="mt-2 text-sm leading-relaxed text-bone/75">
-                  MovieNest stores your privacy choice and titles you deliberately add to your
-                  watchlist on this device. With your permission, Google Analytics helps us understand
-                  how the website is used.
-                  You can reject optional analytics and still use the site.
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-slate-soft">
-                  Advertising cookies are not currently enabled on MovieNest. If advertising is introduced,
-                  we will update this notice and implement the consent solution required for the relevant regions.
+                <p id="cookie-consent-description" className="mt-1.5 text-xs leading-relaxed text-bone/75 sm:mt-2 sm:text-sm">
+                  MovieNest saves your privacy choice and watchlist on this device. If you allow it,
+                  Google Analytics measures site usage. You can reject analytics and still use the site.
                 </p>
               </div>
-              <Link href="/cookies" className="shrink-0 text-xs text-gold underline underline-offset-4 hover:text-bone">
+              <Link href="/cookies" className="w-fit shrink-0 text-xs text-gold underline underline-offset-4 hover:text-bone">
                 Read Cookie Policy
               </Link>
             </div>
 
-            <div className="mt-5 divide-y divide-gold/10 rounded-xl border border-gold/15">
-              <div className="flex items-center justify-between gap-4 p-4">
+            <div className="mt-3 divide-y divide-gold/10 rounded-xl border border-gold/15 sm:mt-5">
+              <div className="flex items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
                 <div>
                   <p className="text-sm font-medium text-bone">Essential storage</p>
-                  <p className="mt-1 text-xs text-slate-soft">Required for core site features and saving your choices.</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Required for core site features and saving your choices.</p>
                 </div>
-                <span className="rounded-full bg-gold/10 px-3 py-1 text-xs text-gold">Always on</span>
+                <span className="shrink-0 rounded-full bg-gold/10 px-3 py-1 text-[11px] text-gold sm:text-xs">Always on</span>
               </div>
-              <label className="flex cursor-pointer items-center justify-between gap-4 p-4">
+              <label className="flex cursor-pointer items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
                 <span>
                   <span className="block text-sm font-medium text-bone">Analytics</span>
-                  <span className="mt-1 block text-xs text-slate-soft">Allows Google Analytics 4 to measure visits and site usage.</span>
+                  <span className="mt-0.5 block text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Allows Google Analytics 4 to measure visits and site usage.</span>
                 </span>
                 <input
                   type="checkbox"
                   checked={analyticsChoice}
                   onChange={(event) => setAnalyticsChoice(event.target.checked)}
-                  className="h-5 w-5 accent-[#c9a15c]"
+                  className="h-5 w-5 shrink-0 accent-[#c9a15c]"
                   aria-label="Allow analytics"
                 />
               </label>
-              <div className="flex items-center justify-between gap-4 p-4">
+              <div className="flex items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
                 <div>
                   <p className="text-sm font-medium text-bone">Advertising</p>
-                  <p className="mt-1 text-xs text-slate-soft">No advertising cookies or ad personalisation are currently active.</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Advertising cookies and ad personalisation are not currently active.</p>
                 </div>
-                <span className="rounded-full bg-white/5 px-3 py-1 text-xs text-slate-soft">Not active</span>
+                <span className="shrink-0 rounded-full bg-white/5 px-3 py-1 text-[11px] text-slate-soft sm:text-xs">Not active</span>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
+            <div className="mt-3 flex flex-col-reverse gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:justify-end">
               <button
                 type="button"
                 onClick={() => savePreferences(false)}
                 disabled={saving}
-                className="rounded-full border border-bone/20 px-5 py-2.5 text-sm text-bone hover:border-gold/60 hover:text-gold disabled:opacity-50"
+                className="rounded-full border border-bone/20 px-5 py-2 text-sm text-bone hover:border-gold/60 hover:text-gold disabled:opacity-50 sm:py-2.5"
               >
                 Reject optional
               </button>
@@ -248,7 +242,7 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => savePreferences(analyticsChoice)}
                 disabled={saving}
-                className="rounded-full border border-gold/50 px-5 py-2.5 text-sm text-gold hover:bg-gold/10 disabled:opacity-50"
+                className="rounded-full border border-gold/50 px-5 py-2 text-sm text-gold hover:bg-gold/10 disabled:opacity-50 sm:py-2.5"
               >
                 Save my choices
               </button>
@@ -256,12 +250,12 @@ export default function CookieConsent() {
                 type="button"
                 onClick={() => savePreferences(true)}
                 disabled={saving}
-                className="rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-[#0b0e14] hover:bg-[#e4c989] disabled:opacity-50"
+                className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-[#0b0e14] hover:bg-[#e4c989] disabled:opacity-50 sm:py-2.5"
               >
                 Allow analytics
               </button>
             </div>
-            <p className="mt-4 text-[11px] leading-relaxed text-slate-soft">
+            <p className="mt-3 text-[10px] leading-relaxed text-slate-soft sm:mt-4 sm:text-[11px]">
               You can change your choice at any time using Cookie settings in the footer. See our{' '}
               <Link href="/privacy" className="text-gold underline">Privacy Policy</Link>.
             </p>
