@@ -129,8 +129,8 @@ export default async function BlogPostPage({ params }: Props) {
         </figure>
       )}
 
-      <article className={`mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 ${heroImage ? '-mt-12 relative sm:-mt-16' : 'pt-10 sm:pt-12'}`}>
-        <Link href="/blog" className="back-link mb-6">
+      <article className={`mx-auto max-w-3xl px-4 pt-6 sm:px-6 sm:pt-8 lg:px-8 ${heroImage ? 'relative' : 'pt-10 sm:pt-12'}`}>
+        <Link href="/blog" className="back-link mb-6 inline-flex">
           <span aria-hidden="true">←</span> Back to blog
         </Link>
 
