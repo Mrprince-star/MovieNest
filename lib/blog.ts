@@ -39,6 +39,12 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedDate: "2026-12-04",
     category: "Film History",
     tags: ["nollywood", "film history", "classic movies", "film industry"],
+    coverImage: {
+      src: '/artwork/nollywood-history.svg',
+      alt: 'Illustration of a film camera, VHS cassette and digital screen representing the evolution of Nigerian cinema.',
+      caption: 'Original editorial illustration by MovieNest.',
+      sourceUrl: '/artwork/nollywood-history.svg',
+    },
     sources: [
       { title: "Journal of African Cultural Studies: Nollywood Cinema's Character of Recurrence", url: "https://www.tandfonline.com/doi/full/10.1080/13696815.2020.1780905" },
       { title: "University of Kansas: Digital Nollywood project", url: "https://digitalnollywood.ku.edu/about" },
@@ -55,6 +61,12 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedDate: "2026-12-04",
     category: "Film & Box Office",
     tags: ["nollywood", "box office", "film industry"],
+    coverImage: {
+      src: '/artwork/nollywood-box-office.svg',
+      alt: 'Illustration of a cinema ticket, naira symbol and conceptual revenue bars.',
+      caption: 'Original editorial illustration by MovieNest.',
+      sourceUrl: '/artwork/nollywood-box-office.svg',
+    },
     sources: [
       { title: "FilmOne: 2025 Nigeria Box Office Yearbook", url: "https://fliphtml5.com/ogfbg/abpz/" },
       { title: "The Open University: The business of film", url: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=101323&section=_unit3.3.2" },
