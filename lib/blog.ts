@@ -33,6 +33,22 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "history-of-nollywood-from-video-to-streaming",
+    title: "The History of Nollywood: From Travelling Theatre and Home Video to Modern Cinema",
+    description: "Explore Nigerian cinema's roots, the significance of Living in Bondage, regional film traditions and the evolution of home video, cinema and digital viewing.",
+    publishedDate: "2026-12-04",
+    category: "Film History",
+    tags: ["nollywood", "film history", "classic movies", "film industry"],
+    sources: [
+      { title: "Journal of African Cultural Studies: Nollywood Cinema's Character of Recurrence", url: "https://www.tandfonline.com/doi/full/10.1080/13696815.2020.1780905" },
+      { title: "University of Kansas: Digital Nollywood project", url: "https://digitalnollywood.ku.edu/about" },
+      { title: "MUBI Notebook: Nollywood Unlimited and Living in Bondage", url: "https://mubi.com/en/notebook/posts/mubi-podcast-expanded-nollywood-unlimited-and-living-in-bondage" },
+      { title: "Jonathan Haynes: Living in Bondage: Money and Values", url: "https://academic.oup.com/chicago-scholarship-online/book/18664/chapter-abstract/176869060" },
+      { title: "Open University: Nollywood project outline", url: "https://university.open.ac.uk/arts/research/ferguson-centre/research-projects/completed-research-projects/nollywood-film-industry-and-african-diaspora-uk-3" },
+      { title: "SAGE Open: From Living in Bondage to Queen Amina", url: "https://journals.sagepub.com/doi/full/10.1177/21582440211032620" }
+    ],
+  },
+  {
     slug: "nollywood-box-office-revenue-vs-profit",
     title: "Understanding Nollywood Box Office: Why Cinema Revenue Is Not the Same as Profit",
     description: "Learn how Nigerian cinema ticket sales, admissions, distribution costs and film budgets relate to profit, with a worked example in naira.",
