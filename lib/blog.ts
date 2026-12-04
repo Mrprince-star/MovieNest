@@ -33,6 +33,19 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "nollywood-box-office-revenue-vs-profit",
+    title: "Understanding Nollywood Box Office: Why Cinema Revenue Is Not the Same as Profit",
+    description: "Learn how Nigerian cinema ticket sales, admissions, distribution costs and film budgets relate to profit, with a worked example in naira.",
+    publishedDate: "2026-12-04",
+    category: "Film & Box Office",
+    tags: ["nollywood", "box office", "film industry"],
+    sources: [
+      { title: "FilmOne: 2025 Nigeria Box Office Yearbook", url: "https://fliphtml5.com/ogfbg/abpz/" },
+      { title: "The Open University: The business of film", url: "https://www.open.edu/openlearn/mod/oucontent/view.php?id=101323&section=_unit3.3.2" },
+      { title: "UK Parliament: Film distribution industry written evidence", url: "https://committees.parliament.uk/writtenevidence/125245/html/" }
+    ],
+  },
+  {
     slug: "michael-jackson-biopic-starz-streaming-date-billion-dollar-record",
     relatedMovieIds: [936075],
     title: "Michael: Where to Stream the Biopic and How It Became a Billion-Dollar Hit",
