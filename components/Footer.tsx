@@ -29,6 +29,7 @@ export default function Footer() {
           <ul className="space-y-2 text-bone/70">
             <li><Link href="/about" className="hover:text-gold">About</Link></li>
             <li><Link href="/blog" className="hover:text-gold">Blog</Link></li>
+            <li><Link href="/sitemap" className="hover:text-gold">Sitemap</Link></li>
             <li><Link href="/author/prince-theophilus" className="hover:text-gold">Author</Link></li>
             <li><Link href="/contact" className="hover:text-gold">Contact</Link></li>
             <li>
