@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -16,6 +17,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'dune-part-three-release-date-cast-dune-messiah': DunePartThreeArticle,
   'history-of-nollywood-from-video-to-streaming': NollywoodHistoryArticle,
   'nollywood-box-office-revenue-vs-profit': NollywoodBoxOfficeArticle,
   'avengers-doomsday-release-date-cast-story': AvengersDoomsdayArticle,

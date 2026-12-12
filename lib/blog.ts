@@ -33,6 +33,30 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "dune-part-three-release-date-cast-dune-messiah",
+    title: "Dune: Part Three: Release Date, Cast, Dune Messiah and the Cost of Paul's Victory",
+    description: "A spoiler-conscious preview of Dune: Part Three, its December 2026 release, returning cast, Nigerian cinema availability and the consequences of Paul Atreides' rise to power.",
+    publishedDate: "2026-12-12",
+    category: "Film & Entertainment",
+    tags: ["dune", "science fiction", "film analysis", "film adaptation", "2026 movies"],
+    relatedMovieIds: [1170608],
+    coverImage: {
+      src: "https://www.dunemovie.com/toolkit/media/official_art/DUNE3_INSTA_STANDOFF_1936x1936_DOM.jpg",
+      alt: "Official Dune: Part Three promotional artwork with figures standing amid the golden desert landscape.",
+      caption: "Official promotional artwork via the Dune: Part Three social toolkit. Warner Bros. Pictures and Legendary.",
+      sourceUrl: "https://www.dunemovie.com/toolkit/",
+    },
+    sources: [
+      { title: "Warner Bros. and Legendary: Dune: Part Three official synopsis, cast and release", url: "https://www.dunemovie.com/" },
+      { title: "Warner Bros.: Official trailer", url: "https://www.dunemovie.com/trailer/" },
+      { title: "Hachette: Dune Messiah by Frank Herbert", url: "https://www.johnmurraygroup.co.uk/titles/frank-herbert-2/dune-messiah/9781399764933/" },
+      { title: "Oxford Academic: Frank Herbert, Dune (1965)", url: "https://academic.oup.com/book/56332/chapter-abstract/445459308" },
+      { title: "Image Nation Studios: Dune: Part Three production and Abu Dhabi filming", url: "https://imagenationstudios.ae/en/media-center/unveiling-dune%3A-part-three-trailer-and-behind-the-scenes-images-showcasing-abu-dhabi-as-arrakis/" },
+      { title: "Starlight Cinemas Nigeria: Dune: Part Three listing", url: "https://starlightcinemas.ng/movies/dune-part-three-1794078820" },
+      { title: "Disney: Avengers: Doomsday official film information", url: "https://movies.disney.com/avengers-doomsday" }
+    ],
+  },
+  {
     slug: "history-of-nollywood-from-video-to-streaming",
     title: "The History of Nollywood: From Travelling Theatre and Home Video to Modern Cinema",
     description: "Explore Nigerian cinema's roots, the significance of Living in Bondage, regional film traditions and the evolution of home video, cinema and digital viewing.",
