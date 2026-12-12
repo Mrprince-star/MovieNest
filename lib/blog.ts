@@ -33,6 +33,31 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "clayface-2026-where-to-watch-body-horror",
+    title: "Clayface (2026): Where to Watch, Critical Reception and Why DC Turned a Batman Villain Into Body Horror",
+    description: "Explore Clayface's December digital release, its body-horror premise, James Watkins' creative approach and contrasting critical responses, with regional viewing guidance.",
+    publishedDate: "2026-12-12",
+    category: "Film & Entertainment",
+    tags: ["dc", "horror", "film analysis", "where to watch", "2026 movies"],
+    coverImage: {
+      src: "https://cms-corp.paramount.com/sites/g/files/dxjhpe411/files/CorpDotCom/News/Clayface_Q%20and%20A/clayface-qa-alt-1800x1000.jpg",
+      alt: "Tom Rhys Harries as Matt Hagen smiling in front of bright lights and a crowd.",
+      caption: "Tom Rhys Harries as Matt Hagen in Clayface. Film still courtesy of Warner Bros. Pictures via Skydance.",
+      sourceUrl: "https://cms-corp.paramount.com/news/the-gnarly-new-face-of-dc-super-villains",
+    },
+    sources: [
+      { title: "Warner Bros.: Clayface official synopsis and credits", url: "https://www.clayfacemovie.com/synopsis/" },
+      { title: "Skydance: Interview with James Watkins, Tom Rhys Harries and Jim Lee", url: "https://cms-corp.paramount.com/news/the-gnarly-new-face-of-dc-super-villains" },
+      { title: "UPI: Clayface home video release announcement", url: "https://www.upi.com/Entertainment_News/Movies/2026/12/01/Clayface-digital-DVD-Blu-ray-4K/9521796150611/" },
+      { title: "When To Stream: Warner Bros. digital release announcement", url: "https://whentostream.com/warner-bros-confirms-digital-streaming-release-date-for-clayface-sets-4k-blu-ray-dvd-launch/" },
+      { title: "Apple TV: Clayface US title listing", url: "https://tv.apple.com/us/movie/clayface/umc.cmc.56mz6mpp2rr4knrdvkv2xinxh" },
+      { title: "Rotten Tomatoes: Clayface first reviews", url: "https://editorial.rottentomatoes.com/article/clayface-first-reviews/" },
+      { title: "RogerEbert.com: Clayface critical review", url: "https://www.rogerebert.com/reviews/clayface-dc-movie-review-2026" },
+      { title: "Decider: Clayface digital release and viewing options", url: "https://decider.com/2026/12/07/clayface-movie-streaming-release-date-hbo-max-watch-clayface-at-home/" },
+      { title: "Decider: Clayface critical review", url: "https://decider.com/2026/12/08/clayface-streaming-prime-video-review/" }
+    ],
+  },
+  {
     slug: "dune-part-three-release-date-cast-dune-messiah",
     title: "Dune: Part Three: Release Date, Cast, Dune Messiah and the Cost of Paul's Victory",
     description: "A spoiler-conscious preview of Dune: Part Three, its December 2026 release, returning cast, Nigerian cinema availability and the consequences of Paul Atreides' rise to power.",
