@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.mdx';
 import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
@@ -17,6 +18,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'clayface-2026-where-to-watch-body-horror': ClayfaceArticle,
   'dune-part-three-release-date-cast-dune-messiah': DunePartThreeArticle,
   'history-of-nollywood-from-video-to-streaming': NollywoodHistoryArticle,
   'nollywood-box-office-revenue-vs-profit': NollywoodBoxOfficeArticle,
