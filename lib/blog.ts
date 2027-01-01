@@ -35,6 +35,34 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "doctor-doom-avengers-doomsday-motives-powers-plan",
+    title: "Doctor Doom in Avengers: Doomsday Explained: His Motives, Powers and Real Plan",
+    description: "Why does Doctor Doom blame Steve Rogers? Explore Victor von Doom's motives, powers, plan and the unanswered questions behind his rise to authority.",
+    publishedDate: "2027-01-01",
+    category: "Film & Entertainment",
+    tags: ["avengers", "marvel", "avengers doomsday", "doctor doom", "film analysis"],
+    relatedMovieIds: [1003596],
+    tmdbArtwork: { title: "Avengers: Doomsday", year: 2026, movieId: 1003596 },
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+      alt: 'Avengers: Doomsday film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1003596',
+    },
+    sources: [
+      { title: "Disney: Avengers: Doomsday official film information", url: "https://movies.disney.com/avengers-doomsday/" },
+      { title: "SlashFilm: Russo brothers discuss Doctor Doom and Steve Rogers theory", url: "https://www.slashfilm.com/2355754/avengers-doomsday-directors-doctor-doom-steve-rogers-theory/" },
+      { title: "GamesRadar+: Joe Russo discusses Doom's responsibility for the accident", url: "https://www.gamesradar.com/entertainment/marvel-movies/joe-russo-all-but-confirms-that-doctor-doom-is-to-blame-for-the-death-of-his-family-and-not-steve-rogers/" },
+      { title: "The Ringer: Robert Downey Jr. and Doctor Doom's comic-book history", url: "https://www.theringer.com/2026/12/21/marvel/avengers-doomsday-doctor-doom-robert-downey-jr-mcu" },
+      { title: "TheWrap: Avengers: Doomsday ending and Battleworld", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-ending-explained-secret-wars/" },
+      { title: "Entertainment Weekly: Avengers: Doomsday ending explained", url: "https://ew.com/avengers-doomsday-ending-explained-12386899" },
+      { title: "Entertainment Weekly: Russo brothers discuss Doom's acquired power", url: "https://ew.com/avengers-doomsday-thor-ant-man-deaths-explained-russos-12393127" },
+      { title: "The Playlist: Empire interview coverage on Doctor Doom's motivations", url: "https://theplaylist.net/avengers-doomsday-robert-downey-jr-doctor-doom-scary-russos-20261112/" },
+      { title: "TheWrap: Russo brothers discuss unanswered questions", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-russo-brothers-answer-questions/" },
+      { title: "ComicBookMovie: Directors discuss Doom and Iron Man's connection", url: "https://comicbookmovie.com/avengers/avengers-doomsday/avengers-doomsday-directors-on-stark-solutions-and-whether-doctor-doom-is-an-iron-man-variant-spoilers-a231675" }
+    ],
+  },
+  {
     slug: "why-captain-america-cant-lift-mjolnir-doomsday",
     title: "Why Can't Captain America Lift Mjolnir in Avengers: Doomsday?",
     description: "Did Steve Rogers lose his worthiness, or does he only believe he is unworthy? Explore Odin's enchantment, Thor's death and our MCU theory.",
