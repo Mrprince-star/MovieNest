@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SecretWarsEndingArticle from '@/content/avengers-doomsday-ending-explained-secret-wars.mdx';
 import DoctorDoomArticle from '@/content/doctor-doom-avengers-doomsday-motives-powers-plan.mdx';
 import CaptainAmericaMjolnirArticle from '@/content/why-captain-america-cant-lift-mjolnir-doomsday.mdx';
 import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.mdx';
@@ -21,6 +22,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'avengers-doomsday-ending-explained-secret-wars': SecretWarsEndingArticle,
   'doctor-doom-avengers-doomsday-motives-powers-plan': DoctorDoomArticle,
   'why-captain-america-cant-lift-mjolnir-doomsday': CaptainAmericaMjolnirArticle,
   'clayface-2026-where-to-watch-body-horror': ClayfaceArticle,

@@ -35,6 +35,32 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "avengers-doomsday-ending-explained-secret-wars",
+    title: "Avengers: Doomsday Ending Explained: How It Sets Up Avengers: Secret Wars",
+    description: "Understand the Doomsday ending, Battleworld, Nomad, the alternate Tony Stark and the unanswered questions shaping Avengers: Secret Wars.",
+    publishedDate: "2027-01-01",
+    category: "Film & Entertainment",
+    tags: ["avengers", "marvel", "avengers doomsday", "secret wars", "battleworld", "film analysis"],
+    relatedMovieIds: [1003596],
+    tmdbArtwork: { title: "Avengers: Doomsday", year: 2026, movieId: 1003596 },
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+      alt: 'Avengers: Doomsday film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1003596',
+    },
+    sources: [
+      { title: "TheWrap: Avengers: Doomsday ending and Secret Wars", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-ending-explained-secret-wars/" },
+      { title: "Entertainment Weekly: Doomsday ending and credits explained", url: "https://ew.com/avengers-doomsday-ending-explained-12386899" },
+      { title: "Radio Times: Doomsday ending explained", url: "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers/" },
+      { title: "SYFY: What Doomsday's ending means for Secret Wars", url: "https://www.syfy.com/syfy-wire/what-avengers-doomsdays-ending-means-ahead-of-avengers-secret-wars" },
+      { title: "Marvel Comics: Secret Wars (2015) official reading list", url: "https://share.marvel.com/comics/discover/508/secret-wars" },
+      { title: "GamesRadar+: Disney's Secret Wars release schedule", url: "https://www.gamesradar.com/entertainment/marvel-movies/after-rumors-of-a-delay-disney-confirms-avengers-secret-wars-release-date/" },
+      { title: "Tom's Guide: Ending, credits and sequel release date", url: "https://www.tomsguide.com/entertainment/movies/avengers-doomsday-ending-and-post-credits-scene-explained-what-it-means-for-secret-wars" },
+      { title: "TheWrap: Disney's revised 2026 and 2027 Avengers schedule", url: "https://www.thewrap.com/marvel-pushes-avengers-doomsday-secret-wars-to-winter-2026-27/" }
+    ],
+  },
+  {
     slug: "doctor-doom-avengers-doomsday-motives-powers-plan",
     title: "Doctor Doom in Avengers: Doomsday Explained: His Motives, Powers and Real Plan",
     description: "Why does Doctor Doom blame Steve Rogers? Explore Victor von Doom's motives, powers, plan and the unanswered questions behind his rise to authority.",
