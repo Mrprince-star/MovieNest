@@ -1,3 +1,4 @@
+import { resolveArticleArtwork } from '@/lib/article-artwork';
 import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
@@ -7,12 +8,12 @@ type Props = {
   title?: string;
 };
 
-export default function RelatedArticles({ posts, title = 'Related Articles' }: Props) {
+export default async function RelatedArticles({ posts, title = 'Related Articles' }: Props) {
   if (posts.length === 0) return null;
 
-  const cards = posts.slice(0, 6).map((post) => ({
-    ...post,
-    image: post.coverImage?.src ?? '/placeholder-backdrop.svg',
+  const cards = await Promise.all(posts.slice(0, 6).map(async (post) => {
+    const cover = await resolveArticleArtwork(post);
+    return { ...post, image: cover?.src ?? '/placeholder-backdrop.svg', alternateSrc: cover?.fallbackSrc };
   }));
 
   return (
@@ -30,6 +31,7 @@ export default function RelatedArticles({ posts, title = 'Related Articles' }: P
             <div className="relative aspect-[16/10] bg-panel">
               <SafeImage
                 src={post.image}
+                alternateSrc={post.alternateSrc}
                 alt=""
                 fill
                 sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 280px"

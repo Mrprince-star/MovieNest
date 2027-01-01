@@ -3,6 +3,7 @@
 
 export type ArticleImage = {
   src: string;
+  fallbackSrc?: string;
   alt: string;
   caption?: string;
   creator?: string;
@@ -21,6 +22,7 @@ export type BlogPost = {
   tags: string[];
   sources?: { title: string; url: string }[];
   coverImage?: ArticleImage;
+  tmdbArtwork?: { title: string; year: number; movieId?: number };
   /** Legacy TMDB image fallback; remove after editorial cover art is supplied. */
   featureMovieId?: number;
   relatedMovieIds?: number[];
@@ -39,12 +41,7 @@ export const BLOG_POSTS: BlogPost[] = [
     publishedDate: "2026-12-12",
     category: "Film & Entertainment",
     tags: ["dc", "horror", "film analysis", "where to watch", "2026 movies"],
-    coverImage: {
-      src: "https://static.dc.com/2026-10/Clayface_ProdPage_Gallery_16x9_05.jpg?w=1200",
-      alt: "Promotional film still from the official Clayface gallery.",
-      caption: "Clayface promotional film still via DC Studios.",
-      sourceUrl: "https://www.dc.com/movies/clayface-2026",
-    },
+    tmdbArtwork: { title: "Clayface", year: 2026 },
     sources: [
       { title: "Warner Bros.: Clayface official synopsis and credits", url: "https://www.clayfacemovie.com/synopsis/" },
       { title: "Skydance: Interview with James Watkins, Tom Rhys Harries and Jim Lee", url: "https://cms-corp.paramount.com/news/the-gnarly-new-face-of-dc-super-villains" },
@@ -65,12 +62,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Film & Entertainment",
     tags: ["dune", "science fiction", "film analysis", "film adaptation", "2026 movies"],
     relatedMovieIds: [1170608],
-    coverImage: {
-      src: "https://www.dunemovie.com/toolkit/media/official_art/DUNE3_INSTA_STANDOFF_1936x1936_DOM.jpg",
-      alt: "Official Dune: Part Three promotional artwork with figures standing amid the golden desert landscape.",
-      caption: "Official promotional artwork via the Dune: Part Three social toolkit. Warner Bros. Pictures and Legendary.",
-      sourceUrl: "https://www.dunemovie.com/toolkit/",
-    },
+    tmdbArtwork: { title: "Dune: Part Three", year: 2026, movieId: 1170608 },
     sources: [
       { title: "Warner Bros. and Legendary: Dune: Part Three official synopsis, cast and release", url: "https://www.dunemovie.com/" },
       { title: "Warner Bros.: Official trailer", url: "https://www.dunemovie.com/trailer/" },
@@ -131,6 +123,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-03",
     category: "Film & Box Office",
     tags: ["where to watch", "biopic", "box office"],
+    tmdbArtwork: { title: "Michael", year: 2026, movieId: 936075 },
     coverImage: {
       src: 'https://image.tmdb.org/t/p/w1280/ufSwlnECLoUbBjPrFqEQcWBzHwc.jpg',
       alt: 'Michael (2026) film backdrop featuring Jaafar Jackson as Michael Jackson',
@@ -157,6 +150,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-03",
     category: "Film & Box Office",
     tags: ["box office", "spider-man", "news"],
+    tmdbArtwork: { title: "Spider-Man: Brand New Day", year: 2026, movieId: 969681 },
     coverImage: {
       src: 'https://image.tmdb.org/t/p/w1280/jenQoCLJ4FEfFGZS13op91jlxjy.jpg',
       alt: 'Spider-Man in an action scene from Spider-Man: Brand New Day',
@@ -183,6 +177,7 @@ export const BLOG_POSTS: BlogPost[] = [
     updatedDate: "2026-12-03",
     category: "Streaming Guides",
     tags: ["where to watch", "2026 movies", "streaming guide", "digital release"],
+    tmdbArtwork: { title: "Supergirl", year: 2026, movieId: 1081003 },
     coverImage: {
       src: 'https://image.tmdb.org/t/p/w1280/54KIfdTEzOliHDKx0OkzYGqAICx.jpg',
       alt: 'Supergirl (2026) film artwork, one of the six releases covered in this guide',
@@ -246,6 +241,7 @@ export const BLOG_POSTS: BlogPost[] = [
     tags: ["avengers", "marvel", "avengers doomsday", "doctor doom", "superhero movies", "film analysis"],
     featureMovieId: 1003596,
     relatedMovieIds: [1003596],
+    tmdbArtwork: { title: "Avengers: Doomsday", year: 2026, movieId: 1003596 },
     coverImage: {
       src: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
       alt: 'Avengers: Doomsday film backdrop',
