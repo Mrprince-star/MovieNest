@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
 
@@ -10,7 +10,7 @@ export default function BlogArchiveList({ posts }: Props) {
     return (
     <Link key={post.slug} href={`/blog/${post.slug}`} className="glass-card group flex min-w-0 gap-3 overflow-hidden rounded-xl p-3 transition-colors hover:border-gold/30 sm:gap-5 sm:p-4">
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-panel sm:h-32 sm:w-44">
-        <Image src={image} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+        <SafeImage src={image} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center">
         <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">

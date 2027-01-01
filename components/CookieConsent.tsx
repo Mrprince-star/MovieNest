@@ -42,6 +42,7 @@ export default function CookieConsent() {
   const [preferences, setPreferences] = useState<ConsentPreferences | null>(null);
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   const [analyticsChoice, setAnalyticsChoice] = useState(false);
   const [saving, setSaving] = useState(false);
   const analyticsLoaded = useRef(false);
@@ -49,6 +50,7 @@ export default function CookieConsent() {
 
   const openSettings = useCallback(() => {
     setAnalyticsChoice(preferences?.analytics ?? false);
+    setExpanded(true);
     setOpen(true);
   }, [preferences]);
 
@@ -167,101 +169,42 @@ export default function CookieConsent() {
     setPreferences(next);
     setAnalyticsChoice(analytics);
     setOpen(false);
+    setExpanded(false);
     setSaving(false);
   }, []);
 
-  if (!ready) return null;
+  if (!ready || !open) return null;
+
+  const choiceClass = 'min-h-11 rounded-lg border border-gold/50 px-3 py-2 text-sm font-semibold text-bone hover:bg-gold/10 disabled:opacity-50';
 
   return (
-    <>
-      {open && (
-        <div className="fixed inset-x-0 bottom-0 z-[70] px-2 pb-2 sm:px-5 sm:pb-5" role="presentation">
-          <section
-            role="dialog"
-            aria-modal="false"
-            aria-labelledby="cookie-consent-title"
-            aria-describedby="cookie-consent-description"
-            className="mx-auto max-h-[calc(100dvh-1rem)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-gold/30 bg-[#12161f] p-4 shadow-2xl sm:p-6"
-          >
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
-              <div className="max-w-xl">
-                <p className="mb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gold sm:text-xs">Your privacy choices</p>
-                <h2 id="cookie-consent-title" className="font-display text-xl tracking-wide text-bone sm:text-2xl">
-                  Cookie preferences
-                </h2>
-                <p id="cookie-consent-description" className="mt-1.5 text-xs leading-relaxed text-bone/75 sm:mt-2 sm:text-sm">
-                  MovieNest saves your privacy choice and watchlist on this device. If you allow it,
-                  Google Analytics measures site usage. You can reject analytics and still use the site.
-                </p>
-              </div>
-              <Link href="/cookies" className="w-fit shrink-0 text-xs text-gold underline underline-offset-4 hover:text-bone">
-                Read Cookie Policy
-              </Link>
-            </div>
-
-            <div className="mt-3 divide-y divide-gold/10 rounded-xl border border-gold/15 sm:mt-5">
-              <div className="flex items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
-                <div>
-                  <p className="text-sm font-medium text-bone">Essential storage</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Required for core site features and saving your choices.</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-gold/10 px-3 py-1 text-[11px] text-gold sm:text-xs">Always on</span>
-              </div>
-              <label className="flex cursor-pointer items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
-                <span>
-                  <span className="block text-sm font-medium text-bone">Analytics</span>
-                  <span className="mt-0.5 block text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Allows Google Analytics 4 to measure visits and site usage.</span>
-                </span>
-                <input
-                  type="checkbox"
-                  checked={analyticsChoice}
-                  onChange={(event) => setAnalyticsChoice(event.target.checked)}
-                  className="h-5 w-5 shrink-0 accent-[#c9a15c]"
-                  aria-label="Allow analytics"
-                />
-              </label>
-              <div className="flex items-center justify-between gap-3 p-3 sm:gap-4 sm:p-4">
-                <div>
-                  <p className="text-sm font-medium text-bone">Advertising</p>
-                  <p className="mt-0.5 text-[11px] leading-snug text-slate-soft sm:mt-1 sm:text-xs">Advertising cookies and ad personalisation are not currently active.</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-white/5 px-3 py-1 text-[11px] text-slate-soft sm:text-xs">Not active</span>
-              </div>
-            </div>
-
-            <div className="mt-3 flex flex-col-reverse gap-2 sm:mt-5 sm:flex-row sm:flex-wrap sm:justify-end">
-              <button
-                type="button"
-                onClick={() => savePreferences(false)}
-                disabled={saving}
-                className="rounded-full border border-bone/20 px-5 py-2 text-sm text-bone hover:border-gold/60 hover:text-gold disabled:opacity-50 sm:py-2.5"
-              >
-                Reject optional
-              </button>
-              <button
-                type="button"
-                onClick={() => savePreferences(analyticsChoice)}
-                disabled={saving}
-                className="rounded-full border border-gold/50 px-5 py-2 text-sm text-gold hover:bg-gold/10 disabled:opacity-50 sm:py-2.5"
-              >
-                Save my choices
-              </button>
-              <button
-                type="button"
-                onClick={() => savePreferences(true)}
-                disabled={saving}
-                className="rounded-full bg-gold px-5 py-2 text-sm font-semibold text-[#0b0e14] hover:bg-[#e4c989] disabled:opacity-50 sm:py-2.5"
-              >
-                Allow analytics
-              </button>
-            </div>
-            <p className="mt-3 text-[10px] leading-relaxed text-slate-soft sm:mt-4 sm:text-[11px]">
-              You can change your choice at any time using Cookie settings in the footer. See our{' '}
-              <Link href="/privacy" className="text-gold underline">Privacy Policy</Link>.
-            </p>
-          </section>
+    <div className="fixed inset-x-0 bottom-0 z-[70] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-5 sm:pb-5">
+      <section role="dialog" aria-modal="false" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description"
+        className="mx-auto max-h-[55dvh] max-w-xl overflow-y-auto overscroll-contain rounded-xl border border-gold/30 bg-[#12161f] p-3 shadow-2xl sm:p-4">
+        <h2 id="cookie-consent-title" className="font-semibold text-sm text-bone sm:text-base">Cookie preferences</h2>
+        <p id="cookie-consent-description" className="mt-1 text-xs leading-relaxed text-bone/80 sm:text-sm">
+          We use essential storage and optional Google Analytics to measure site usage. Analytics is your choice.
+        </p>
+        {expanded && (
+          <div className="mt-3 space-y-2 rounded-lg border border-gold/15 p-3 text-xs text-bone/80">
+            <div className="flex justify-between gap-3"><span>Essential storage</span><span>Always on</span></div>
+            <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3">
+              <span>Allow analytics</span>
+              <input type="checkbox" checked={analyticsChoice} onChange={(event) => setAnalyticsChoice(event.target.checked)} className="h-5 w-5 accent-[#c9a15c]" />
+            </label>
+            <div className="flex justify-between gap-3"><span>Advertising</span><span>Not active</span></div>
+          </div>
+        )}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => savePreferences(false)} disabled={saving} className={choiceClass}>Reject optional</button>
+          <button type="button" onClick={() => savePreferences(true)} disabled={saving} className={choiceClass}>Allow analytics</button>
+          {expanded && <button type="button" onClick={() => savePreferences(analyticsChoice)} disabled={saving} className={choiceClass + ' col-span-2'}>Save choices</button>}
         </div>
-      )}
-    </>
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3 text-xs text-gold">
+          <button type="button" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)} className="min-h-8 underline underline-offset-4">{expanded ? 'Hide settings' : 'Settings'}</button>
+          <Link href="/cookies" className="inline-flex min-h-8 items-center underline underline-offset-4">Cookie policy</Link>
+        </div>
+      </section>
+    </div>
   );
 }

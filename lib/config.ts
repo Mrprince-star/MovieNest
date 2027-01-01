@@ -9,6 +9,6 @@ export const SITE = {
   // Sign up free at https://formspree.io, create a form, and paste its endpoint URL here.
   // It will look like: https://formspree.io/f/xxxxxxxx
   formspreeEndpoint: 'https://formspree.io/f/xnjeeqbk',
-  url: 'https://movienest.faithfulbiz.com.ng',
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://movienest.faithfulbiz.com.ng').replace(/\/+$/, ''),
   gaMeasurementId: 'G-63MN4270TB',
 };

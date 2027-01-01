@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { IMG } from '@/lib/tmdb';
 import { SITE } from '@/lib/config';
 
@@ -12,7 +12,7 @@ export default function Hero({ backdropPath, title, overview }: Props) {
   return (
     <section className="relative overflow-hidden nest-texture">
       <div className="absolute inset-0">
-        <Image
+        <SafeImage
           src={IMG.backdrop(backdropPath, 'w1280')}
           alt=""
           fill

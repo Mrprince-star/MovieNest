@@ -40,10 +40,10 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Film & Entertainment",
     tags: ["dc", "horror", "film analysis", "where to watch", "2026 movies"],
     coverImage: {
-      src: "https://cms-corp.paramount.com/sites/g/files/dxjhpe411/files/CorpDotCom/News/Clayface_Q%20and%20A/clayface-qa-alt-1800x1000.jpg",
-      alt: "Tom Rhys Harries as Matt Hagen smiling in front of bright lights and a crowd.",
-      caption: "Tom Rhys Harries as Matt Hagen in Clayface. Film still courtesy of Warner Bros. Pictures via Skydance.",
-      sourceUrl: "https://cms-corp.paramount.com/news/the-gnarly-new-face-of-dc-super-villains",
+      src: "https://static.dc.com/2026-10/Clayface_ProdPage_Gallery_16x9_05.jpg?w=1200",
+      alt: "Promotional film still from the official Clayface gallery.",
+      caption: "Clayface promotional film still via DC Studios.",
+      sourceUrl: "https://www.dc.com/movies/clayface-2026",
     },
     sources: [
       { title: "Warner Bros.: Clayface official synopsis and credits", url: "https://www.clayfacemovie.com/synopsis/" },

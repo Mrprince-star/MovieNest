@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { notFound } from 'next/navigation';
 import BlogArchivePagination from '@/components/BlogArchivePagination';
 import { BLOG_PAGE_SIZE, getAllPosts, getCategories, getTags, getArchives, type BlogPost } from '@/lib/blog';
@@ -52,7 +52,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-gold">Featured story</p>
               <Link href={`/blog/${featured.slug}`} className="glass-card group grid overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                 <div className="relative aspect-[16/9] bg-panel md:aspect-auto md:min-h-[260px]">
-                  <Image src={featuredImage ?? '/placeholder-backdrop.svg'} alt="" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                  <SafeImage src={featuredImage ?? '/placeholder-backdrop.svg'} alt="" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-col justify-center p-5 sm:p-7">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">{featured.category ?? 'MovieNest'}</p>
@@ -98,7 +98,7 @@ function ArticleRow({ post, image }: { post: BlogPost; image?: string }) {
   return (
     <Link href={`/blog/${post.slug}`} className="glass-card group flex min-w-0 gap-3 overflow-hidden rounded-xl p-3 transition-colors hover:border-gold/30 sm:gap-5 sm:p-4">
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-panel sm:h-32 sm:w-44">
-        <Image src={image ?? '/placeholder-backdrop.svg'} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+        <SafeImage src={image ?? '/placeholder-backdrop.svg'} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center">
         <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">

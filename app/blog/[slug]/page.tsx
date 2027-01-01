@@ -3,7 +3,7 @@ import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.
 import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import NollywoodBoxOfficeArticle from '@/content/nollywood-box-office-revenue-vs-profit.mdx';
 import NollywoodHistoryArticle from '@/content/history-of-nollywood-from-video-to-streaming.mdx';
 import AvengersDoomsdayArticle from '@/content/avengers-doomsday-release-date-cast-story.mdx';
@@ -120,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
       {heroImage && (
         <figure>
           <div className="relative h-56 w-full overflow-hidden bg-panel sm:h-80 lg:h-96">
-            <Image src={heroImage} alt={post.coverImage?.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
+            <SafeImage src={heroImage} alt={post.coverImage?.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
           </div>
           {post.coverImage && (post.coverImage.caption || post.coverImage.creator || post.coverImage.licenseName) && (
@@ -143,7 +143,7 @@ export default async function BlogPostPage({ params }: Props) {
         </Link>
 
         <div className="mb-5 flex items-center gap-3">
-          <Image
+          <SafeImage
             src={AUTHOR.imageUrl}
             alt=""
             width={40}

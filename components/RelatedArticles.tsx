@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import type { BlogPost } from '@/lib/blog';
 
@@ -28,7 +28,7 @@ export default function RelatedArticles({ posts, title = 'Related Articles' }: P
             className="glass-card rounded-lg overflow-hidden min-w-0 group"
           >
             <div className="relative aspect-[16/10] bg-panel">
-              <Image
+              <SafeImage
                 src={post.image}
                 alt=""
                 fill
