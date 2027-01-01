@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import CaptainAmericaMjolnirArticle from '@/content/why-captain-america-cant-lift-mjolnir-doomsday.mdx';
 import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.mdx';
 import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
 import { notFound } from 'next/navigation';
@@ -19,6 +20,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'why-captain-america-cant-lift-mjolnir-doomsday': CaptainAmericaMjolnirArticle,
   'clayface-2026-where-to-watch-body-horror': ClayfaceArticle,
   'dune-part-three-release-date-cast-dune-messiah': DunePartThreeArticle,
   'history-of-nollywood-from-video-to-streaming': NollywoodHistoryArticle,

@@ -35,6 +35,31 @@ export const MIN_INDEXABLE_ARCHIVE_POSTS = 3;
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: "why-captain-america-cant-lift-mjolnir-doomsday",
+    title: "Why Can't Captain America Lift Mjolnir in Avengers: Doomsday?",
+    description: "Did Steve Rogers lose his worthiness, or does he only believe he is unworthy? Explore Odin's enchantment, Thor's death and our MCU theory.",
+    publishedDate: "2027-01-01",
+    category: "Film & Entertainment",
+    tags: ["avengers", "marvel", "avengers doomsday", "captain america", "mjolnir", "fan theory", "film analysis"],
+    relatedMovieIds: [1003596],
+    tmdbArtwork: { title: "Avengers: Doomsday", year: 2026, movieId: 1003596 },
+    coverImage: {
+      src: 'https://image.tmdb.org/t/p/w1280/6KDDoTq8Vq3HuQHULzuvPiCJbMI.jpg',
+      alt: 'Avengers: Doomsday film backdrop',
+      caption: 'Film artwork via TMDB.',
+      sourceUrl: 'https://www.themoviedb.org/movie/1003596',
+    },
+    sources: [
+      { title: "Disney: Avengers: Doomsday official movie information", url: "https://movies.disney.com/avengers-doomsday" },
+      { title: "SlashFilm: Joe Russo on Steve Rogers and Mjolnir, December 26, 2026", url: "https://www.slashfilm.com/2356556/what-happened-steve-rogers-mjolnir-avengers-doomsday-ending/" },
+      { title: "TheWrap: Russo brothers discuss Doomsday and Secret Wars", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-russo-brothers-answer-questions/" },
+      { title: "Radio Times: Avengers: Doomsday ending explained", url: "https://www.radiotimes.com/movies/scifi/avengers-doomsday-ending-explained-spoilers" },
+      { title: "Den of Geek: The MCU history of Mjolnir", url: "https://www.denofgeek.com/movies/avengers-doomsday-what-happened-to-mjolnir/" },
+      { title: "Inverse: Thor's powers and Mjolnir in Ragnarok", url: "https://www.inverse.com/article/35945-thor-ragnarok-mjolnir-destroyed-hela-powers-lightning-thunder" },
+      { title: "SlashFilm: Avengers: Endgame final battle oral history", url: "https://www.slashfilm.com/570137/avengers-endgame-final-battle-oral-history/" }
+    ],
+  },
+  {
     slug: "clayface-2026-where-to-watch-body-horror",
     title: "Clayface (2026): Where to Watch, Critical Reception and Why DC Turned a Batman Villain Into Body Horror",
     description: "Explore Clayface's December digital release, its body-horror premise, James Watkins' creative approach and contrasting critical responses, with regional viewing guidance.",
