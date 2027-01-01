@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import DoctorDoomArticle from '@/content/doctor-doom-avengers-doomsday-motives-powers-plan.mdx';
 import CaptainAmericaMjolnirArticle from '@/content/why-captain-america-cant-lift-mjolnir-doomsday.mdx';
 import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.mdx';
 import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
@@ -20,6 +21,7 @@ import ShareButtons from '@/components/ShareButtons';
 import RelatedArticles from '@/components/RelatedArticles';
 
 const articleContent = {
+  'doctor-doom-avengers-doomsday-motives-powers-plan': DoctorDoomArticle,
   'why-captain-america-cant-lift-mjolnir-doomsday': CaptainAmericaMjolnirArticle,
   'clayface-2026-where-to-watch-body-horror': ClayfaceArticle,
   'dune-part-three-release-date-cast-dune-messiah': DunePartThreeArticle,
