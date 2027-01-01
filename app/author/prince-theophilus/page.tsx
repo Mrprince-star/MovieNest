@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import Link from 'next/link';
 import { getAllPosts } from '@/lib/blog';
 import RelatedArticles from '@/components/RelatedArticles';
@@ -48,7 +48,7 @@ export default function AuthorPage() {
         <Link href="/blog" className="back-link"><span aria-hidden="true">←</span> Back to blog</Link>
         <section className="mt-8 rounded-2xl border border-gold/15 bg-panel/50 p-6 sm:p-9">
           <div className="flex flex-col sm:flex-row items-start gap-6">
-            <Image
+            <SafeImage
               src={AUTHOR.imageUrl}
               alt="Portrait of Prince Theophilus"
               width={160}

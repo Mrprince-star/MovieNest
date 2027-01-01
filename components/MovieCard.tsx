@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { IMG } from '@/lib/tmdb';
 
 type Props = {
@@ -19,8 +19,7 @@ export default function MovieCard({ id, title, posterPath, date, rating, mediaTy
       className="glass-card rounded-xl overflow-hidden block group"
     >
       <div className="relative aspect-[2/3] bg-panel">
-        <Image
-          src={IMG.poster(posterPath, 'w342')}
+        <SafeImage fallbackSrc="/placeholder-poster.svg" src={IMG.poster(posterPath, 'w342')}
           alt={title}
           fill
           sizes="(max-width: 768px) 45vw, 200px"

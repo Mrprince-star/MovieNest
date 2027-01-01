@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import SafeImage from '@/components/SafeImage';
 import { getWatchlist, removeFromWatchlist, type WatchlistItem } from '@/lib/watchlist';
 import { IMG } from '@/lib/tmdb';
 
@@ -46,8 +46,7 @@ export default function WatchlistPage() {
                 className="glass-card rounded-xl overflow-hidden block"
               >
                 <div className="relative aspect-[2/3] bg-panel">
-                  <Image
-                    src={IMG.poster(item.posterPath, 'w342')}
+                  <SafeImage fallbackSrc="/placeholder-poster.svg" src={IMG.poster(item.posterPath, 'w342')}
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 45vw, 200px"
