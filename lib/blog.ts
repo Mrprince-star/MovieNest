@@ -258,10 +258,10 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "avengers-doomsday-release-date-cast-story",
-    title: "Avengers: Doomsday: Release Date, Cast, Doctor Doom and What the MCU Needs to Get Right",
-    description: "A researched guide to Avengers: Doomsday, including its confirmed release date, Robert Downey Jr. as Doctor Doom, returning heroes, multiverse story and what to watch before the film.",
+    title: "Avengers: Doomsday (2026): Cast, Story, Box Office and Where to Watch",
+    description: "A spoiler-free Avengers: Doomsday guide covering the cast, story, box office, critical reception, Nigerian cinemas and Disney+ release updates.",
     publishedDate: "2026-12-02",
-    updatedDate: "2026-12-02",
+    updatedDate: "2027-01-01",
     category: "Film & Entertainment",
     tags: ["avengers", "marvel", "avengers doomsday", "doctor doom", "superhero movies", "film analysis"],
     featureMovieId: 1003596,
@@ -274,11 +274,17 @@ export const BLOG_POSTS: BlogPost[] = [
       sourceUrl: 'https://www.themoviedb.org/movie/1003596',
     },
     sources: [
-      { title: "Disney: Avengers: Doomsday official movie page", url: "https://movies.disney.com/avengers-doomsday" },
-      { title: "Disney+: Avengers: Doomsday release date, trailer, cast and viewing guide", url: "https://www.disneyplus.com/explore/articles/avengers-doomsday" },
-      { title: "The Walt Disney Company: Marvel Studios announces the Avengers: Doomsday cast", url: "https://thewaltdisneycompany.com/news/marvel-studios-avengers-doomsday-cast/" },
-      { title: "TheWrap: Russo brothers discuss the opening of Avengers: Doomsday", url: "https://www.thewrap.com/creative-content/movies/avengers-doomsday-opening-highest-stakes-russo-brothers/" },
-      { title: "Variety: Disney moves Avengers: Doomsday and Secret Wars to December 2026 and 2027", url: "https://au.variety.com/2025/film/news/avengers-delayed-doomsday-secret-wars-december-2-22910/" }
+      { title: "Disney: Avengers: Doomsday official film information", url: "https://movies.disney.com/avengers-doomsday" },
+      { title: "Box Office Mojo: Avengers: Doomsday daily and worldwide box office", url: "https://www.boxofficemojo.com/release/rl2479981313/?sort=grossToDate" },
+      { title: "Boxoffice Pro: New Year weekend preview and second-weekend results", url: "https://www.boxofficepro.com/weekend-preview-doomsday-to-ring-in-the-new-year-on-top/" },
+      { title: "Boxoffice Pro: Christmas weekend performance", url: "https://www.boxofficepro.com/weekend-box-office-doomsday-delivers-a-very-green-christmas/" },
+      { title: "Associated Press: Avengers leads Christmas weekend box office", url: "https://apnews.com/article/7b9788518b04a9642e8fc959bfa364e9" },
+      { title: "Rotten Tomatoes: Avengers: Doomsday first reviews", url: "https://editorial.rottentomatoes.com/article/avengers-doomsday-first-reviews/" },
+      { title: "Silverbird Cinemas: Avengers: Doomsday", url: "https://silverbirdcinemas.com/movie/avengers-doomsday/" },
+      { title: "Starlight Cinemas: Avengers: Doomsday", url: "https://starlightcinemas.ng/movies/avengers-doomsday-1781542834" },
+      { title: "Nile Cinemas: Avengers: Doomsday", url: "https://nilecinemas.com/movies/dd391c0e-e371-4176-b017-2d2ae5c874c2" },
+      { title: "Tom's Guide: Disney+ release estimates", url: "https://www.tomsguide.com/entertainment/disney-plus/when-is-avengers-doomsday-streaming-on-disney-heres-our-best-guess" },
+      { title: "The Independent: Holiday box office and Russo comments on the sequel", url: "https://www.the-independent.com/arts-entertainment/films/news/avengers-doomsday-box-office-jumanji-b3108901.html" }
     ],
   },
 ];
