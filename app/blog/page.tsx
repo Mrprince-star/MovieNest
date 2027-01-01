@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
+import { resolveArticleArtwork } from '@/lib/article-artwork';
 import SafeImage from '@/components/SafeImage';
 import { notFound } from 'next/navigation';
 import BlogArchivePagination from '@/components/BlogArchivePagination';
@@ -27,9 +28,8 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   const pagePosts = posts.slice((currentPage - 1) * BLOG_PAGE_SIZE, currentPage * BLOG_PAGE_SIZE);
   const featured = currentPage === 1 ? pagePosts[0] : undefined;
   const listPosts = featured ? pagePosts.slice(1) : pagePosts;
-  // Blog archives use editorial cover art when supplied, otherwise a local placeholder.
-  // They do not need per-article TMDB detail requests to render.
-  const images = pagePosts.map((post) => post.coverImage?.src ?? '/placeholder-backdrop.svg');
+  const covers = await Promise.all(pagePosts.map(resolveArticleArtwork));
+  const images = covers.map((cover) => cover?.src ?? '/placeholder-backdrop.svg');
   const featuredImage = featured ? images[0] : undefined;
   const listImages = featured ? images.slice(1) : images;
 
@@ -52,7 +52,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.18em] text-gold">Featured story</p>
               <Link href={`/blog/${featured.slug}`} className="glass-card group grid overflow-hidden rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
                 <div className="relative aspect-[16/9] bg-panel md:aspect-auto md:min-h-[260px]">
-                  <SafeImage src={featuredImage ?? '/placeholder-backdrop.svg'} alt="" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                  <SafeImage src={featuredImage ?? '/placeholder-backdrop.svg'} alternateSrc={covers[0]?.fallbackSrc} alt="" fill priority sizes="(max-width: 767px) 100vw, 50vw" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
                 </div>
                 <div className="flex flex-col justify-center p-5 sm:p-7">
                   <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-gold">{featured.category ?? 'MovieNest'}</p>
@@ -71,7 +71,7 @@ export default async function BlogIndexPage({ searchParams }: Props) {
               <span className="text-xs font-mono text-slate-soft">{posts.length} {posts.length === 1 ? 'article' : 'articles'}</span>
             </div>
             <div className="space-y-3 sm:space-y-4">
-              {listPosts.map((post, index) => <ArticleRow key={post.slug} post={post} image={listImages[index]} />)}
+              {listPosts.map((post, index) => <ArticleRow key={post.slug} post={post} image={listImages[index]} alternateSrc={covers[index + (featured ? 1 : 0)]?.fallbackSrc} />)}
             </div>
           </section>
 
@@ -94,11 +94,11 @@ export default async function BlogIndexPage({ searchParams }: Props) {
   );
 }
 
-function ArticleRow({ post, image }: { post: BlogPost; image?: string }) {
+function ArticleRow({ post, image, alternateSrc }: { post: BlogPost; image?: string; alternateSrc?: string }) {
   return (
     <Link href={`/blog/${post.slug}`} className="glass-card group flex min-w-0 gap-3 overflow-hidden rounded-xl p-3 transition-colors hover:border-gold/30 sm:gap-5 sm:p-4">
       <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg bg-panel sm:h-32 sm:w-44">
-        <SafeImage src={image ?? '/placeholder-backdrop.svg'} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
+        <SafeImage src={image ?? '/placeholder-backdrop.svg'} alternateSrc={alternateSrc} alt="" fill sizes="(max-width: 639px) 112px, 176px" className="object-cover transition-transform duration-300 group-hover:scale-105" />
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-center">
         <div className="mb-1 flex flex-wrap items-center gap-x-3 gap-y-1">

@@ -3,6 +3,7 @@ import ClayfaceArticle from '@/content/clayface-2026-where-to-watch-body-horror.
 import DunePartThreeArticle from '@/content/dune-part-three-release-date-cast-dune-messiah.mdx';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { resolveArticleArtwork } from '@/lib/article-artwork';
 import SafeImage from '@/components/SafeImage';
 import NollywoodBoxOfficeArticle from '@/content/nollywood-box-office-revenue-vs-profit.mdx';
 import NollywoodHistoryArticle from '@/content/history-of-nollywood-from-video-to-streaming.mdx';
@@ -40,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  const imageUrl = post.coverImage?.src;
+  const imageUrl = (await resolveArticleArtwork(post))?.src;
 
   return {
     title: post.title,
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: 'article',
       publishedTime: post.publishedDate,
       modifiedTime: post.updatedDate ?? post.publishedDate,
-      images: imageUrl ? [{ url: imageUrl, width: 1280, height: 720 }] : undefined,
+      images: imageUrl ? [{ url: imageUrl }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
@@ -79,7 +80,8 @@ export default async function BlogPostPage({ params }: Props) {
   const relatedPosts = getRelatedPostsForArticle(post.slug);
 
   // Only show an article hero when an editorial image with known provenance exists.
-  const heroImage: string | null = post.coverImage?.src ?? null;
+  const coverImage = await resolveArticleArtwork(post);
+  const heroImage: string | null = coverImage?.src ?? null;
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -91,7 +93,7 @@ export default async function BlogPostPage({ params }: Props) {
     inLanguage: 'en',
     headline: post.title,
     description: post.description,
-    image: heroImage ? [heroImage] : undefined,
+    image: heroImage ? [new URL(heroImage, SITE.url).href] : undefined,
     datePublished: post.publishedDate,
     dateModified: post.updatedDate ?? post.publishedDate,
     author: {
@@ -120,18 +122,18 @@ export default async function BlogPostPage({ params }: Props) {
       {heroImage && (
         <figure>
           <div className="relative h-56 w-full overflow-hidden bg-panel sm:h-80 lg:h-96">
-            <SafeImage src={heroImage} alt={post.coverImage?.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
+            <SafeImage src={heroImage} alternateSrc={coverImage?.fallbackSrc} alt={coverImage?.alt ?? ''} fill priority sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
           </div>
-          {post.coverImage && (post.coverImage.caption || post.coverImage.creator || post.coverImage.licenseName) && (
+          {coverImage && (coverImage.caption || coverImage.creator || coverImage.licenseName) && (
             <figcaption className="mx-auto max-w-3xl px-4 pt-2 text-xs leading-relaxed text-bone/55 sm:px-6 lg:px-8">
-              {post.coverImage.caption && <span>{post.coverImage.caption} </span>}
-              {post.coverImage.creator && <span>Image: {post.coverImage.creator}. </span>}
-              {post.coverImage.sourceUrl && <a href={post.coverImage.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Source</a>}
-              {post.coverImage.licenseName && <span> · </span>}
-              {post.coverImage.licenseName && (post.coverImage.licenseUrl
-                ? <a href={post.coverImage.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">{post.coverImage.licenseName}</a>
-                : <span>{post.coverImage.licenseName}</span>)}
+              {coverImage.caption && <span>{coverImage.caption} </span>}
+              {coverImage.creator && <span>Image: {coverImage.creator}. </span>}
+              {coverImage.sourceUrl && <a href={coverImage.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">Source</a>}
+              {coverImage.licenseName && <span> · </span>}
+              {coverImage.licenseName && (coverImage.licenseUrl
+                ? <a href={coverImage.licenseUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-gold">{coverImage.licenseName}</a>
+                : <span>{coverImage.licenseName}</span>)}
             </figcaption>
           )}
         </figure>

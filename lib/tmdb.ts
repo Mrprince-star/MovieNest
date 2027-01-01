@@ -100,3 +100,23 @@ export async function getByGenre(mediaType: 'movie' | 'tv', genreId: string) {
 export function isConfigured() {
   return Boolean(API_KEY);
 }
+
+export async function getMovieArtwork(title: string, year: number, movieId?: number) {
+  const normalize = (value: unknown) => typeof value === 'string' ? value.toLowerCase().replace(/[^a-z0-9]/g, '') : '';
+  const matches = (movie: any) => movie && typeof movie.release_date === 'string' &&
+    movie.release_date.slice(0, 4) === String(year) &&
+    [movie.title, movie.original_title].some((name) => normalize(name) === normalize(title));
+  let movie = movieId ? await tmdb('/movie/' + movieId) : null;
+  if (!matches(movie)) {
+    const response = await tmdb('/search/movie', { query: title, year: String(year), include_adult: 'false' });
+    const candidates = (response?.results ?? []).filter(matches);
+    if (candidates.length !== 1) return null;
+    movie = candidates[0];
+  }
+  if (!Number.isSafeInteger(movie.id) || movie.id <= 0) return null;
+  const validPath = (path: unknown): path is string => typeof path === 'string' && /^\/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$/i.test(path);
+  const backdrop = validPath(movie.backdrop_path) ? IMG.backdrop(movie.backdrop_path) : null;
+  const poster = validPath(movie.poster_path) ? IMG.poster(movie.poster_path) : null;
+  if (!backdrop && !poster) return null;
+  return { id: movie.id as number, src: backdrop ?? poster!, poster: poster ?? undefined };
+}
